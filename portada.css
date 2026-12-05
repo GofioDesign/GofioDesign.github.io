@@ -239,6 +239,44 @@ h2 {
 .cookie-reject { background: transparent; border: 2px solid var(--crema); color: var(--crema); }
 .cookie-actions button:hover { text-decoration: underline; }
 
+/* ---------- Menú de secciones (herramientas/menu.py) ---------- */
+.barra { flex-wrap: wrap; column-gap: clamp(1rem, 3vw, 2.5rem); }
+.nav-secciones { margin-right: auto; }
+.nav-secciones ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem clamp(0.6rem, 2vw, 1.6rem); }
+.nav-secciones a {
+  display: inline-block; padding: 0.55rem 0.2rem; line-height: 1.2;
+  font-weight: 700; color: var(--crema-viva); text-decoration: none;
+}
+.nav-secciones a:hover { text-decoration: underline; }
+.nav-secciones a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.boton-tema {
+  min-height: 2.75rem; padding: 0.4rem 1rem;
+  font: inherit; font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+  color: var(--crema); background: transparent; border: 2px solid var(--crema); border-radius: 999px; cursor: pointer;
+}
+.boton-tema:hover { background: var(--crema); color: var(--barro); }
+.boton-tema[aria-pressed="true"]::before { content: "✓ "; }
+
+/* ---------- Fondo blanco y tinta negra (para quien no tolera el barro) ---------- */
+:root[data-tema="claro"] {
+  --barro: #ffffff;
+  --barro-hondo: #ffffff;
+  --crema: #1a1a1a;
+  --crema-viva: #000000;
+  --ambar: #000000;
+  --marron: #1a1a1a;
+  color-scheme: light;
+}
+[data-tema="claro"] .friso { background-image: url("assets/pintaderas/friso-tinta.svg"); }
+[data-tema="claro"] .friso-fino { background-image: url("assets/pintaderas/friso-fino-tinta.svg"); }
+[data-tema="claro"] .capas li + li { background-image: url("assets/pintaderas/separador-tinta.svg"); }
+[data-tema="claro"] .boton-whatsapp { color: #ffffff; }
+[data-tema="claro"] .boton-whatsapp:hover { background: #333333; }
+[data-tema="claro"] .skip-link { color: #ffffff; }
+[data-tema="claro"] .cookie-banner { border-bottom: 2px solid #1a1a1a; }
+[data-tema="claro"] .cookie-accept { color: #ffffff; }
+[data-tema="claro"] .boton-tema:hover { color: #ffffff; }
+
 /* ---------- Modo de alto contraste del sistema ---------- */
 @media (forced-colors: active) {
   .boton-whatsapp, .cookie-actions button { border: 2px solid ButtonText; }
@@ -251,6 +289,7 @@ h2 {
   .capas-detalle { grid-template-columns: 1fr; }
 }
 @media (max-width: 48rem) {
+  .nav-secciones { order: 3; flex-basis: 100%; margin-right: 0; }
   .frente { grid-template-columns: 1fr; }
   .boton-whatsapp { justify-self: start; }
   .capas { grid-template-columns: 1fr; padding-block: 1rem; }

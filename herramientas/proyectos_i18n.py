@@ -2,10 +2,11 @@
 También ajusta la navegación de idiomas y los hreflang en las cuatro versiones."""
 import io, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import seo_lib
+import seo_lib, menu
 repo = sys.argv[1]
 os.chdir(repo)
 FILES = {"es": "proyectos.html", "en": "projects.html", "de": "projekte.html", "fr": "projets.html"}
+EXT = {"es": "extensiones.html", "en": "extensions.html", "de": "erweiterungen.html", "fr": "extensions-fr.html"}
 HOME = {"es": "index.html", "en": "en.html", "de": "de.html", "fr": "fr.html"}
 LOCALE = {"es": "es_ES", "en": "en_GB", "de": "de_DE", "fr": "fr_FR"}
 BACK = {"es": "← Inicio", "en": "← Home", "de": "← Startseite", "fr": "← Accueil"}
@@ -44,7 +45,6 @@ T = [
   "Voir le projet<span class=\"solo-lector\"> (s’ouvre dans un nouvel onglet)</span>"),
  ('ficha-pronto">Próximamente', 'ficha-pronto">Coming soon', 'ficha-pronto">Demnächst', 'ficha-pronto">Bientôt'),
  ('ficha-pronto">Trabajo para cliente', 'ficha-pronto">Client work', 'ficha-pronto">Kundenauftrag', 'ficha-pronto">Travail pour un client'),
- ('ficha-pronto">Privada', 'ficha-pronto">Private', 'ficha-pronto">Privat', 'ficha-pronto">Privée'),
  # etiquetas
  ("Cliente · Optimización web", "Client · Web optimisation", "Kunde · Web-Optimierung", "Client · Optimisation web"),
  ("Cliente · Bienestar", "Client · Wellbeing", "Kunde · Wohlbefinden", "Client · Bien-être"),
@@ -59,7 +59,6 @@ T = [
  ("Herramientas abiertas · Seguridad digital", "Open tools · Digital security", "Offene Werkzeuge · Digitale Sicherheit", "Outils ouverts · Sécurité numérique"),
  ("Idea · En desarrollo", "Idea · In progress", "Idee · In Arbeit", "Idée · En cours"),
  ("Herramienta · En desarrollo", "Tool · In progress", "Werkzeug · In Arbeit", "Outil · En cours"),
- ("App privada · En desarrollo", "Private app · In progress", "Private App · In Arbeit", "Appli privée · En cours"),
  # títulos traducibles
  ("<h3>Dossier de visitas escolares</h3>", "<h3>School visit dossier</h3>", "<h3>Dossier für Schulbesuche</h3>", "<h3>Dossier des visites scolaires</h3>"),
  ("<h3>Guías y materiales</h3>", "<h3>Guides and materials</h3>", "<h3>Führer und Materialien</h3>", "<h3>Guides et supports</h3>"),
@@ -125,18 +124,12 @@ T = [
  ("Registrar la jornada laboral sin papeles ni hojas de cálculo.", "Recording working hours without paper or spreadsheets.", "Arbeitszeit erfassen, ohne Papier und Tabellen.", "Enregistrer le temps de travail sans papier ni tableur."),
  ("Una aplicación web que se use en segundos.", "A web app you can use in seconds.", "Eine Web-App, die in Sekunden bedient ist.", "Une application web qui s’utilise en quelques secondes."),
  ("Registro sencillo de entradas, salidas y horas trabajadas. En desarrollo.", "Simple logging of clock-ins, clock-outs and hours worked. In progress.", "Einfache Erfassung von Kommen, Gehen und Arbeitsstunden. In Arbeit.", "Enregistrement simple des arrivées, départs et heures travaillées. En cours."),
- # Akashicos
- ("El manual de sanación akáshica no se lleva a todas partes.", "The Akashic healing manual isn’t something you can carry everywhere.", "Das Handbuch der Akasha-Heilung hat man nicht überall dabei.", "Le manuel de guérison akashique ne se transporte pas partout."),
- ("Tener el manual siempre a mano, en el móvil.", "Keep the manual always to hand, on your phone.", "Das Handbuch immer griffbereit auf dem Handy.", "Avoir le manuel toujours sous la main, sur son téléphone."),
- ("Aplicación personal con acceso por cuenta; sin versión pública por ahora.", "A personal app with account access; no public version for now.", "Persönliche App mit Kontozugang; vorerst keine öffentliche Version.", "Application personnelle avec accès par compte ; pas de version publique pour l’instant."),
  # App de meditación
  ("<dd>En estudio.</dd>", "<dd>Under study.</dd>", "<dd>In Prüfung.</dd>", "<dd>À l’étude.</dd>"),
  ("Una aplicación de meditación, en fase de idea.", "A meditation app, at the idea stage.", "Eine Meditations-App, noch in der Ideenphase.", "Une application de méditation, au stade de l’idée."),
  ("Muy pronto, más detalles.", "More details soon.", "Bald mehr dazu.", "Plus de détails très bientôt."),
- # Enlace a las extensiones de Chrome
- ('<h2 id="h-extensiones">Extensiones para Chrome</h2>', '<h2 id="h-extensiones">Chrome extensions</h2>', '<h2 id="h-extensiones">Chrome-Erweiterungen</h2>', '<h2 id="h-extensiones">Extensions pour Chrome</h2>'),
- ("También hago pequeñas herramientas gratuitas para el navegador.", "I also make small free tools for the browser.", "Ich entwickle auch kleine kostenlose Werkzeuge für den Browser.", "Je crée aussi de petits outils gratuits pour le navigateur."),
- ('<a href="extensiones.html">Ver las extensiones →</a>', '<a href="extensions.html">See the extensions →</a>', '<a href="erweiterungen.html">Zu den Erweiterungen →</a>', '<a href="extensions-fr.html">Voir les extensions →</a>'),
+ # Enlace a la página de extensiones (las fichas se copian de cada extensiones*.html)
+ ('<a href="extensiones.html">Más sobre las extensiones de Chrome y cómo apoyarlas →</a>', '<a href="extensions.html">More about the Chrome extensions and how to support them →</a>', '<a href="erweiterungen.html">Mehr zu den Chrome-Erweiterungen und wie man sie unterstützt →</a>', '<a href="extensions-fr.html">En savoir plus sur les extensions Chrome et comment les soutenir →</a>'),
 ]
 
 
@@ -145,8 +138,7 @@ def between(s, a, b):
 
 
 def nav(lang):
-    out = ['        <nav class="nav-lenguas" aria-label="%s">' % NAV[lang],
-           '          <a class="volver" href="%s">%s</a>' % (HOME[lang], BACK[lang])]
+    out = ['        <nav class="nav-lenguas" aria-label="%s">' % NAV[lang]]
     for i, l in enumerate(("es", "en", "de", "fr")):
         if i: out.append('          <span class="punto" aria-hidden="true">·</span>')
         attrs = ' hreflang="%s"' % l + ('' if l == lang else ' lang="%s"' % l) + (' aria-current="page"' if l == lang else '')
@@ -182,9 +174,16 @@ for lang in ("es", "en", "de", "fr"):
         s = re.sub(r'<a class="boton-whatsapp".*?</a>', lambda m: re.search(r'<a class="boton-whatsapp".*?</a>', home, re.S).group(0), s, flags=re.S)
         s = re.sub(r'<a class="sello-gd".*?</a>', lambda m: re.search(r'<a class="sello-gd".*?</a>', home, re.S).group(0), s, count=1, flags=re.S)
         s = re.sub(r'(?<=<a class="sello-gd" href=")[^"]+', HOME[lang], s)
+    # fichas de las extensiones, tal como están en la página de extensiones de ese idioma
+    ext = io.open(EXT[lang], encoding="utf-8").read()
+    for n in ("1", "2"):
+        pat = r'          <article class="ficha" id="ext-%s">.*?</article>\n' % n
+        nueva = re.search(pat, ext, re.S).group(0)
+        s = re.sub(pat, lambda m: nueva, s, count=1, flags=re.S)
     title = re.search(r"<title>(.*?)</title>", s).group(1)
     ogdesc = re.search(r'property="og:description" content="([^"]*)"', s).group(1)
     blk = seo_lib.block(lang, FILES[lang], title, ogdesc, "assets/og/proyectos-%s.png" % lang, seo_lib.ALT_PROJ[lang], "CollectionPage")
     s = seo_lib.poner_bloque(s, blk)
+    s = menu.aplicar(s, FILES[lang])
     io.open(FILES[lang], "w", encoding="utf-8", newline="\n").write(s)
     print(lang, FILES[lang])

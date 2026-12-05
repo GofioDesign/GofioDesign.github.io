@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - "herramientas/sembrando.py"
+      - "herramientas/menu.py"
       - "herramientas/datos/sembrando-*.json"
       - "proyectos.html"
       - "projects.html"

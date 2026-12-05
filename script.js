@@ -14,7 +14,22 @@ document.addEventListener("DOMContentLoaded", function () {
     container.innerHTML = `<a href="mailto:${email}" class="contact-link">${email}</a>`;
   }
 
-  // 3. CONSENTIMIENTO RGPD
+  // 3. FONDO BLANCO: el tema se aplica en <head> antes de pintar; aquí solo el botón
+  const botonTema = document.querySelector(".boton-tema");
+  if (botonTema) {
+    const raiz = document.documentElement;
+    const marcar = () => botonTema.setAttribute("aria-pressed", raiz.dataset.tema === "claro" ? "true" : "false");
+    marcar();
+    botonTema.hidden = false;
+    botonTema.addEventListener("click", function () {
+      if (raiz.dataset.tema === "claro") delete raiz.dataset.tema;
+      else raiz.dataset.tema = "claro";
+      try { localStorage.setItem("tema", raiz.dataset.tema === "claro" ? "claro" : "color"); } catch (e) {}
+      marcar();
+    });
+  }
+
+  // 4. CONSENTIMIENTO RGPD
   const consent = localStorage.getItem("cookieConsent");
   const banner = document.getElementById("cookie-banner");
 

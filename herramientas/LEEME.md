@@ -82,3 +82,15 @@ La Action `.github/workflows/sembrando.yml` lo ejecuta cada mañana y sube los c
 python -I herramientas/sembrando.py "$PWD"            # descarga y escribe
 python -I herramientas/sembrando.py "$PWD" --sin-red  # solo caché y entradas a mano
 ```
+
+## Menú de secciones y «Fondo blanco»
+
+`menu.py` escribe en todas las páginas el menú (Inicio, Proyectos, Qué hacemos, Dónde sembramos) y el botón «Fondo blanco», entre `<!-- menu -->` y `<!-- /menu -->`, más un script mínimo en `<head>` que aplica el tema guardado antes de pintar. `portadas.py`, `proyectos_i18n.py` y `sembrando.py` lo llaman solos; para las páginas hechas a mano (extensiones, kit, privacidad):
+
+```sh
+python -I herramientas/menu.py "$PWD"
+```
+
+Para añadir una sección al menú, edita `TEXTO` y `bloque()` en `menu.py` y vuelve a ejecutar todos los generadores. El tema claro son variables en `portada.css` (`[data-tema="claro"]`) y los frisos `assets/pintaderas/*-tinta.svg`. Se activa solo si el sistema pide más contraste y la persona no ha elegido nada.
+
+Las fichas de las extensiones en Proyectos se copian de `extensiones.html` (y sus traducciones) al ejecutar `proyectos_i18n.py`: se editan allí.
