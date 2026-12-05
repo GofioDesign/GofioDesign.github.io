@@ -67,3 +67,18 @@ chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-
   python -I herramientas/sello.py "$PWD" herramientas/datos
   ```
   **No cambies las rutas de `assets/sello/`.** Otras webs enlazan esos archivos directamente, y es así como el sello se actualiza solo.
+
+## Dónde estamos sembrando (novedades de las otras webs)
+
+`sembrando.py` junta lo último de las otras webs y de los procesos abiertos y escribe `sembrando.html`, `sowing.html`, `aussaat.html`, `semailles.html` y el feed `sembrando.xml`. Toma la cabecera, el pie y el `<head>` de las páginas de proyectos de cada idioma, así que hay que ejecutarlo después de `proyectos_i18n.py` si cambian. No edites a mano las cuatro páginas ni el feed.
+
+La Action `.github/workflows/sembrando.yml` lo ejecuta cada mañana y sube los cambios a `main`. También corre al cambiar los datos y se puede lanzar a mano desde la pestaña Actions.
+
+- `datos/sembrando-fuentes.json`: webs que se leen solas. `"tipo": "feed"` para RSS o Atom; `"tipo": "sitemap"` para webs sin feed (Diez Claves), que toma las páginas con `lastmod` más reciente que pasen `filtro` y saca el título y la descripción de cada página.
+- `datos/sembrando-manual.json`: entradas escritas a mano (procesos en el territorio, webs sin feed ni sitemap). Cada una lleva `fecha` (AAAA-MM-DD), `proyecto`, `web`, `url` (o `null`), `titulo` y `resumen` por idioma (`{"es": …, "en": …}`). Lo que no esté traducido se muestra en el idioma original con su etiqueta. Con `"publicado": false` la entrada se guarda pero no sale.
+- `datos/sembrando-cache.json`: lo último que se leyó de cada fuente. Si una web no responde se usa esto, así que la página nunca se queda vacía.
+
+```sh
+python -I herramientas/sembrando.py "$PWD"            # descarga y escribe
+python -I herramientas/sembrando.py "$PWD" --sin-red  # solo caché y entradas a mano
+```

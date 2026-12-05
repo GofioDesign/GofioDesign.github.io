@@ -1,0 +1,12 @@
+[
+ {"fecha": "2026-12-02", "proyecto": "AYAREA", "web": "https://ayarea.com/", "url": "https://ayarea.com/",
+  "titulo": {"es": "Viaje de autor a Glastonbury, otoño de 2027", "en": "Author-led journey to Glastonbury, autumn 2027"},
+  "resumen": {"es": "Cuatro noches con guía y acompañamiento de coaching psico-espiritual. Ya se puede pedir información, sin reserva ni pago.",
+              "en": "Four nights with a guide and psycho-spiritual coaching. You can now ask for information, with no booking or payment."}},
+ {"fecha": "2026-12-05", "proyecto": "La Alpispa", "web": "https://alpispa.org.es/", "url": null, "publicado": false,
+  "titulo": {"es": "La Alpispa: lo que el sol y la sal nos enseñaron"},
+  "resumen": {}},
+ {"fecha": "2026-12-05", "proyecto": "Gofio Design", "web": "https://gofiodesign.eu/", "url": null, "publicado": false,
+  "titulo": {"es": "Por qué no te enseñamos obras terminadas"},
+  "resumen": {}}
+]

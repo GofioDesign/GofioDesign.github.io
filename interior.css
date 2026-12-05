@@ -100,3 +100,14 @@
 
 .enlace-extensiones p { margin: 0; max-width: 62ch; font-size: 1.1rem; }
 .enlace-extensiones a { font-weight: 800; color: var(--crema-viva); }
+
+/* Dónde estamos sembrando */
+.sembrado-aviso { margin: 0 0 1.5rem; max-width: 62ch; font-style: italic; }
+.sembrado { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+.sembrado-entrada { padding-block: 1.25rem; border-top: 1px solid var(--crema); }
+.sembrado-entrada:first-child { border-top: 0; padding-top: 0; }
+.sembrado-meta { margin: 0; font-size: 0.95rem; }
+.sembrado-proyecto { font-weight: 700; }
+.sembrado-entrada h3 { margin: 0.3rem 0 0; font-size: 1.25rem; line-height: 1.3; color: var(--crema-viva); text-wrap: balance; }
+.sembrado-entrada h3 a { color: inherit; }
+.sembrado-entrada h3 + p { margin: 0.4rem 0 0; max-width: 62ch; line-height: 1.55; }

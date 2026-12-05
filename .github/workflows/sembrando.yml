@@ -1,0 +1,47 @@
+# Rehace «Dónde estamos sembrando» con las novedades de las otras webs.
+# Corre cada día, al cambiar las entradas a mano y cuando se lanza a mano desde Actions.
+name: Dónde estamos sembrando
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 06:17 UTC, 06:17 en Canarias en invierno
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "herramientas/sembrando.py"
+      - "herramientas/datos/sembrando-*.json"
+      - "proyectos.html"
+      - "projects.html"
+      - "projekte.html"
+      - "projets.html"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sembrando
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generar páginas y feed
+        run: python -I herramientas/sembrando.py "$PWD"
+      - name: Subir si hay cambios
+        run: |
+          git add sembrando.html sowing.html aussaat.html semailles.html sembrando.xml herramientas/datos/sembrando-cache.json
+          if git diff --cached --quiet; then
+            echo "Sin novedades."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dónde estamos sembrando: novedades del $(date -u +%F)"
+          git push

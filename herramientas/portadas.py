@@ -10,6 +10,14 @@ V_CSS = "20261122b"
 V_FAVICON = "20261122"
 GD_OLD = '<path d="M64 99.1887V171.876C27.0639 161.429 0 127.47 0 87.1886C0 42.6581 33.0758 5.85272 76 0V87.1886H38V99.1887H64Z"/><path d="M100 1.52588e-05C142.924 5.85274 176 42.6581 176 87.1887C176 131.719 142.924 168.525 100 174.377L100 1.52588e-05Z"/>'
 
+# Enlace a «Dónde estamos sembrando» (herramientas/sembrando.py), debajo de los proyectos
+SEMBRANDO = {
+ "es": ("sembrando.html", "Dónde estamos sembrando: lo último de nuestras webs y procesos"),
+ "en": ("sowing.html", "Where we are sowing: the latest from our websites and processes"),
+ "de": ("aussaat.html", "Wo wir gerade säen: Neues aus unseren Websites und Prozessen"),
+ "fr": ("semailles.html", "Là où nous semons : les nouveautés de nos sites et processus"),
+}
+
 PAGES = {
  "es": dict(file="index.html", locale="es_ES",
    title="Gofio Design | Cultivamos soluciones",
@@ -241,6 +249,7 @@ def page(lang):
     out.append("\n".join(tiles))
     out.append('        </ul>')
     out.append('        <p class="ver-todos"><a href="%s">%s</a></p>' % (p["pfile"], p["all"]))
+    out.append('        <p class="ver-todos"><a href="%s">%s</a></p>' % SEMBRANDO[lang])
     out.append('      </section>')
     out.append('')
     out.append('      <div class="friso-fino" aria-hidden="true"></div>')
