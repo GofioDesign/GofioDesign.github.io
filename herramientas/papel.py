@@ -57,7 +57,7 @@ def color_fondo(d):
 
 def color_sombra(d):
     # blanco en las facetas iluminadas o planas; gris suave solo en las que miran lejos de la luz
-    v = int(255 - 48 * max(0.0, 0.55 - d))
+    v = int(255 - 26 * max(0.0, 0.55 - d))
     return "#%02x%02x%02x" % (v, v, v)
 
 
