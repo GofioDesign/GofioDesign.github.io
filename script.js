@@ -14,19 +14,24 @@ document.addEventListener("DOMContentLoaded", function () {
     container.innerHTML = `<a href="mailto:${email}" class="contact-link">${email}</a>`;
   }
 
-  // 3. FONDO BLANCO: el tema se aplica en <head> antes de pintar; aquí solo el botón
-  const botonTema = document.querySelector(".boton-tema");
-  if (botonTema) {
+  // 3. FONDO (oscuro, claro, papel, liso): se aplica en <head> antes de pintar; aquí solo el selector
+  const selectorFondo = document.querySelector(".selector-fondo");
+  if (selectorFondo) {
     const raiz = document.documentElement;
-    const marcar = () => botonTema.setAttribute("aria-pressed", raiz.dataset.tema === "claro" ? "true" : "false");
-    marcar();
-    botonTema.hidden = false;
-    botonTema.addEventListener("click", function () {
-      if (raiz.dataset.tema === "claro") delete raiz.dataset.tema;
-      else raiz.dataset.tema = "claro";
-      try { localStorage.setItem("tema", raiz.dataset.tema === "claro" ? "claro" : "color"); } catch (e) {}
-      marcar();
+    const actual = () => raiz.dataset.tema === "papel" ? ("liso" in raiz.dataset ? "liso" : "papel") : (raiz.dataset.tema || "oscuro");
+    const radios = selectorFondo.querySelectorAll('input[name="fondo"]');
+    radios.forEach(function (r) {
+      r.checked = r.value === actual();
+      r.addEventListener("change", function () {
+        delete raiz.dataset.tema; delete raiz.dataset.liso;
+        if (r.value === "claro" || r.value === "papel") raiz.dataset.tema = r.value;
+        else if (r.value === "liso") { raiz.dataset.tema = "papel"; raiz.dataset.liso = ""; }
+        try { localStorage.setItem("tema", r.value); } catch (e) {}
+      });
     });
+    selectorFondo.hidden = false;
+    document.addEventListener("click", function (e) { if (!selectorFondo.contains(e.target)) selectorFondo.open = false; });
+    selectorFondo.addEventListener("keydown", function (e) { if (e.key === "Escape") { selectorFondo.open = false; selectorFondo.querySelector("summary").focus(); } });
   }
 
   // 4. CONSENTIMIENTO RGPD

@@ -33,7 +33,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://gofiodesign.eu/sembrando.html#pagina","url":"https://gofiodesign.eu/sembrando.html","name":"Dónde estamos sembrando | Gofio Design","description":"Lo último de las webs y los procesos de Gofio Design: Macaronesico, Diez Claves, AYAREA, arte y trabajos en el territorio.","inLanguage":"es","primaryImageOfPage":"https://gofiodesign.eu/assets/og/inicio-es.png","isPartOf":{"@id":"https://gofiodesign.eu/#web"},"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"WebSite","@id":"https://gofiodesign.eu/#web","url":"https://gofiodesign.eu/","name":"Gofio Design","inLanguage":["es","en","de","fr"],"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"ProfessionalService","@id":"https://gofiodesign.eu/#estudio","name":"Gofio Design","url":"https://gofiodesign.eu/","logo":"https://gofiodesign.eu/assets/brand/icon-512.png","image":"https://gofiodesign.eu/assets/og/inicio-es.png","description":"Proyectos y consultoría para la transformación ecosocial desde Tenerife: tecnología, diseño, agricultura y talleres.","foundingDate":"2005","email":"hola@gofiodesign.eu","telephone":"+34623760960","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressRegion":"Canarias","addressCountry":"ES"},"areaServed":["Tenerife","Islas Canarias"],"knowsLanguage":["es","en","de","fr"]}]}</script>
 <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css?v=20261205k" />
+    <link rel="stylesheet" href="portada.css?v=20261205m" />
     <link rel="stylesheet" href="interior.css?v=20261205e" />
     <link rel="icon" href="/favicon.ico?v=20261122" sizes="any" />
     <link rel="icon" href="/assets/brand/favicon.svg?v=20261122" type="image/svg+xml" />
@@ -41,7 +41,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#8b421e" />
     <link rel="alternate" type="application/rss+xml" title="Dónde estamos sembrando (RSS)" href="https://gofiodesign.eu/sembrando.xml" />
-    <script>/*tema*/try{if(/[?&]tema=papel/.test(location.search))document.documentElement.dataset.tema="papel";else{var t=localStorage.getItem("tema");if(t==="claro"||(!t&&matchMedia("(prefers-contrast: more)").matches))document.documentElement.dataset.tema="claro"}}catch(e){}</script>
+    <script>/*tema*/try{var r=document.documentElement,m=/[?&]tema=(claro|papel|liso|oscuro)/.exec(location.search),t=m?m[1]:localStorage.getItem("tema");if(!t&&matchMedia("(prefers-contrast: more)").matches)t="claro";if(t==="claro"||t==="papel")r.dataset.tema=t;else if(t==="liso"){r.dataset.tema="papel";r.dataset.liso=""}}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#principal">Saltar al contenido</a>
@@ -83,7 +83,15 @@
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
-        <button type="button" class="boton-tema" aria-pressed="false" hidden>Fondo blanco</button>
+        <details class="selector-fondo" hidden>
+          <summary>Fondo</summary>
+          <fieldset aria-label="Fondo">
+            <label><input type="radio" name="fondo" value="oscuro"> Oscuro</label>
+            <label><input type="radio" name="fondo" value="claro"> Claro</label>
+            <label><input type="radio" name="fondo" value="papel"> Papel</label>
+            <label><input type="radio" name="fondo" value="liso"> Liso</label>
+          </fieldset>
+        </details>
         <!-- /menu -->
         <nav class="nav-lenguas" aria-label="Navegación">
           <a href="sembrando.html" hreflang="es" aria-current="page" aria-label="ES, Español">ES</a>
@@ -225,7 +233,7 @@
       </p>
     </footer>
 
-    <script src="script.js?v=20261205b"></script>
+    <script src="script.js?v=20261205c"></script>
     <noscript
       ><iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-55DKZ9C5"

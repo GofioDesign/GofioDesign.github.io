@@ -259,13 +259,34 @@ h2 {
 }
 .nav-secciones a:hover { text-decoration: underline; }
 .nav-secciones a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
-.boton-tema {
-  min-height: 2.75rem; padding: 0.4rem 1rem;
-  font: inherit; font-size: 0.95rem; font-weight: 700; line-height: 1.2;
-  color: var(--crema); background: transparent; border: 2px solid var(--crema); border-radius: 999px; cursor: pointer;
+/* Selector de fondo: oscuro, claro, papel, liso */
+.selector-fondo { position: relative; }
+.selector-fondo summary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 2.75rem; padding: 0.4rem 1rem; list-style: none;
+  font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+  color: var(--crema); border: 2px solid var(--crema); border-radius: 999px; cursor: pointer;
 }
-.boton-tema:hover { background: var(--crema); color: var(--barro); }
-.boton-tema[aria-pressed="true"]::before { content: "✓ "; }
+.selector-fondo summary::-webkit-details-marker { display: none; }
+.selector-fondo summary::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.15em) rotate(45deg); }
+.selector-fondo[open] summary::after { transform: translateY(0.1em) rotate(-135deg); }
+.selector-fondo summary:hover { background: var(--crema); color: var(--barro); }
+.selector-fondo fieldset {
+  position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20;
+  min-width: 10rem; margin: 0; padding: 0.4rem;
+  background: var(--barro); border: 2px solid var(--crema); border-radius: 0.6rem;
+}
+.selector-fondo label {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 0.6rem;
+  color: var(--crema); font-weight: 600; cursor: pointer; border-radius: 0.4rem;
+}
+.selector-fondo label:hover { background: var(--barro-hondo); }
+.selector-fondo input {
+  appearance: none; flex: none; width: 1.15rem; height: 1.15rem; margin: 0;
+  border: 2px solid currentColor; border-radius: 50%; background: transparent;
+}
+.selector-fondo input:checked { box-shadow: inset 0 0 0 0.2rem var(--barro); background: currentColor; }
+.selector-fondo input:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
 
 /* ---------- Fondo blanco y tinta negra (para quien no tolera el barro) ---------- */
 :root[data-tema="claro"] {
@@ -285,9 +306,10 @@ h2 {
 [data-tema="claro"] .skip-link { color: #ffffff; }
 [data-tema="claro"] .cookie-banner { border-bottom: 2px solid #1a1a1a; }
 [data-tema="claro"] .cookie-accept { color: #ffffff; }
-[data-tema="claro"] .boton-tema:hover { color: #ffffff; }
+[data-tema="claro"] .selector-fondo summary:hover { color: #ffffff; }
+[data-tema="claro"] .selector-fondo label:hover { background: #ededed; }
 
-/* ---------- Prueba «papel y bic» (?tema=papel): marfil arrugado, texto en bic azul, pintaderas en bic rojo ---------- */
+/* ---------- Fondo «papel» (arrugado) y «liso» (mismos colores sin textura): marfil, texto en bic azul, pintaderas en bic rojo ---------- */
 :root[data-tema="papel"] {
   --barro: #f6f4ee;
   --barro-hondo: #f6f4ee;
@@ -300,17 +322,17 @@ h2 {
 }
 /* El papel va detrás; encima solo sus sombras, en «multiplicar»: la tinta se oscurece en las facetas
    en sombra como sobre un papel arrugado, pero nunca se aclara ni pierde opacidad */
-[data-tema="papel"] { background: #f2f0ea url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; }
+[data-tema="papel"]:not([data-liso]) { background: #f2f0ea url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; }
 /* el contenido (no el papel) se tuerce un poco con cada faceta, como la tinta sobre un pliegue */
 /* el papel va en el body (dentro del filtro) para que las capas de luz y sombra tengan con qué mezclarse */
-[data-tema="papel"] body { position: relative; min-height: 100vh; background: #f2f0ea url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; filter: url("#papel-pliegue"); }
-[data-tema="papel"] body::after {
+[data-tema="papel"]:not([data-liso]) body { position: relative; min-height: 100vh; background: #f2f0ea url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; filter: url("#papel-pliegue"); }
+[data-tema="papel"]:not([data-liso]) body::after {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
   background: url("assets/papel/papel-sombra.svg") 0 0 / 900px 900px;
   mix-blend-mode: multiply;
 }
 /* y las luces de las facetas, en «trama» (screen): aclaran igual el papel, la tinta y las capturas */
-[data-tema="papel"] body::before {
+[data-tema="papel"]:not([data-liso]) body::before {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
   background: url("assets/papel/papel-luz.svg") 0 0 / 900px 900px;
   mix-blend-mode: screen;
@@ -323,7 +345,8 @@ h2 {
 [data-tema="papel"] .ficha-vacia { border-color: var(--bic-rojo); }
 [data-tema="papel"] .boton-whatsapp { color: #f6f4ee; }
 [data-tema="papel"] .boton-whatsapp:hover { background: #0d2260; }
-[data-tema="papel"] .skip-link, [data-tema="papel"] .cookie-accept, [data-tema="papel"] .boton-tema:hover { color: #f6f4ee; }
+[data-tema="papel"] .skip-link, [data-tema="papel"] .cookie-accept, [data-tema="papel"] .selector-fondo summary:hover { color: #f6f4ee; }
+[data-tema="papel"] .selector-fondo label:hover { background: #e6e2d8; }
 [data-tema="papel"] .cookie-banner { border-bottom: 2px solid var(--bic-rojo); }
 [data-tema="papel"] .pieza-vista { background: #8b421e; }
 [data-tema="papel"] .pieza-clara { background: #efe4cf; }

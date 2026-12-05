@@ -23,20 +23,20 @@ INICIO = {"es": "index.html", "en": "en.html", "de": "de.html", "fr": "fr.html"}
 PROY = {"es": "proyectos.html", "en": "projects.html", "de": "projekte.html", "fr": "projets.html"}
 SEMB = {"es": "sembrando.html", "en": "sowing.html", "de": "aussaat.html", "fr": "semailles.html"}
 TEXTO = {
-    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Fondo blanco",
+    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Fondo", temas=("Oscuro", "Claro", "Papel", "Liso"),
                lead="Cuéntame qué necesitas. Te respondo en persona, desde Tenerife.", wa="Escríbeme por WhatsApp",
                tel="Teléfono", correo="Correo", lugar="Tenerife, Canarias. Hablo español, inglés, alemán y francés."),
-    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="White background",
+    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="Background", temas=("Dark", "Light", "Paper", "Plain"),
                lead="Tell me what you need. I reply in person, from Tenerife.", wa="Message me on WhatsApp",
                tel="Phone", correo="Email", lugar="Tenerife, Canary Islands. I speak Spanish, English, German and French."),
-    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Weißer Hintergrund",
+    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Hintergrund", temas=("Dunkel", "Hell", "Papier", "Glatt"),
                lead="Erzählen Sie mir, was Sie brauchen. Ich antworte persönlich, von Teneriffa aus.", wa="Schreiben Sie mir auf WhatsApp",
                tel="Telefon", correo="E-Mail", lugar="Teneriffa, Kanarische Inseln. Ich spreche Spanisch, Englisch, Deutsch und Französisch."),
-    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Fond blanc",
+    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Fond", temas=("Sombre", "Clair", "Papier", "Uni"),
                lead="Dites-moi ce dont vous avez besoin. Je réponds en personne, depuis Tenerife.", wa="Écrivez-moi sur WhatsApp",
                tel="Téléphone", correo="E-mail", lugar="Tenerife, îles Canaries. Je parle espagnol, anglais, allemand et français."),
 }
-V_JS = "20261205b"
+V_JS = "20261205c"
 # Prueba «papel y bic»: desplaza un poco lo que hay en la página según la inclinación de cada faceta
 # del papel (assets/papel/papel-relieve.svg, de papel.py). Solo se usa con [data-tema="papel"].
 FILTRO_PAPEL = ('<filter id="papel-pliegue" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" '
@@ -49,9 +49,11 @@ NOMBRE_LENGUA = {"es": "Español", "en": "English", "de": "Deutsch", "fr": "Fran
 # Las pintaderas (símbolos SVG) salen de datos/symbols.txt, que escribe pintaderas.py
 SIMBOLOS = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "symbols.txt"), encoding="utf-8").read().strip()
 # Tema guardado, o fondo blanco si el sistema pide más contraste y no se ha elegido nada
-CABEZA = ("<script>/*tema*/try{if(/[?&]tema=papel/.test(location.search))document.documentElement.dataset.tema=\"papel\";else{var t=localStorage.getItem(\"tema\");"
-          "if(t===\"claro\"||(!t&&matchMedia(\"(prefers-contrast: more)\").matches))"
-          "document.documentElement.dataset.tema=\"claro\"}}catch(e){}</script>")
+# Fondos: oscuro (sin data-tema), claro, papel (arrugado) y liso (colores del papel sin textura:
+# data-tema="papel" + data-liso). ?tema=… en la URL manda sobre lo guardado, sin guardarlo.
+CABEZA = ("<script>/*tema*/try{var r=document.documentElement,m=/[?&]tema=(claro|papel|liso|oscuro)/.exec(location.search),"
+          "t=m?m[1]:localStorage.getItem(\"tema\");if(!t&&matchMedia(\"(prefers-contrast: more)\").matches)t=\"claro\";"
+          "if(t===\"claro\"||t===\"papel\")r.dataset.tema=t;else if(t===\"liso\"){r.dataset.tema=\"papel\";r.dataset.liso=\"\"}}catch(e){}</script>")
 
 
 def bloque(lang, actual, sangria="        "):
@@ -64,7 +66,12 @@ def bloque(lang, actual, sangria="        "):
         cur = ' aria-current="page"' if clave == actual else ""
         L.append('    <li><a href="%s"%s>%s</a></li>' % (href, cur, txt))
     L += ["  </ul>", "</nav>",
-          '<button type="button" class="boton-tema" aria-pressed="false" hidden>%s</button>' % t["tema"],
+          '<details class="selector-fondo" hidden>',
+          '  <summary>%s</summary>' % t["tema"],
+          '  <fieldset aria-label="%s">' % t["tema"]]
+    for valor, txt in zip(("oscuro", "claro", "papel", "liso"), t["temas"]):
+        L.append('    <label><input type="radio" name="fondo" value="%s"> %s</label>' % (valor, txt))
+    L += ["  </fieldset>", "</details>",
           "<!-- /menu -->"]
     return "\n".join(sangria + x for x in L) + "\n"
 
