@@ -197,7 +197,7 @@ def recoger():
     todas = []
     for f in fuentes:
         for e in nueva_cache.get(f["id"], []):
-            todas.append(dict(e, proyecto=f["proyecto"], web=f["web"]))
+            todas.append(dict(e, proyecto=f["proyecto"], web=f["web"], pintadera=f.get("pintadera", "cuadrado")))
     for e in leer_json("sembrando-manual.json", []):
         if e.get("publicado", True):
             todas.append(e)
@@ -236,8 +236,9 @@ def lista(entradas, lang):
         a_lang = ' lang="%s"' % lt if lt != lang else ""
         r_lang = ' lang="%s"' % lr if lr != lang else ""
         etiqueta = EN_IDIOMA[lang].get(lt, "") if lt != lang else ""
-        meta = '<time datetime="%s">%s</time> · <span class="sembrado-proyecto">%s</span>' % (
-            e["fecha"], fecha_legible(e["fecha"], lang), html.escape(e["proyecto"]))
+        meta = ('<svg class="sembrado-pintadera" aria-hidden="true" focusable="false"><use href="#p-%s" /></svg>'
+                '<time datetime="%s">%s</time> · <span class="sembrado-proyecto">%s</span>') % (
+            e.get("pintadera", "cuadrado"), e["fecha"], fecha_legible(e["fecha"], lang), html.escape(e["proyecto"]))
         if etiqueta:
             meta += ' · <span class="sembrado-idioma">%s</span>' % etiqueta
         L.append('          <li class="sembrado-entrada">')
@@ -277,6 +278,7 @@ def pagina(entradas, lang):
     for l in ORDEN:
         nav = nav.replace('href="%s"' % PROYECTOS[l], 'href="%s"' % TEXTOS[l]["file"])
     resto = resto[:nav_ini] + nav + resto[nav_fin:]
+    resto = resto.replace('<use href="#p-recinto" /></svg>\n        <h1 class="titulo">', '<use href="#p-espiral" /></svg>\n        <h1 class="titulo">', 1)
     resto = re.sub(r'<h1 class="titulo">.*?</h1>', '<h1 class="titulo">%s</h1>' % t["title"], resto, count=1)
     resto = re.sub(r'(<div class="frente frente-interior contenedor">.*?<p class="gancho">).*?(</p>)',
                    lambda m: m.group(1) + t["hook"] + m.group(2), resto, count=1, flags=re.S)

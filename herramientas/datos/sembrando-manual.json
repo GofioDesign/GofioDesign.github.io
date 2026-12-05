@@ -11,7 +11,8 @@
   "resumen": {
    "es": "Cuatro noches con guía y acompañamiento de coaching psico-espiritual. Ya se puede pedir información, sin reserva ni pago.",
    "en": "Four nights with a guide and psycho-spiritual coaching. You can now ask for information, with no booking or payment."
-  }
+  },
+  "pintadera": "sol"
  },
  {
   "fecha": "2026-11-22",
@@ -29,7 +30,8 @@
    "en": "Free extension that hides recommendations, trends and promoted posts on X, YouTube, Instagram, Facebook, TikTok and other networks. No data collection.",
    "de": "Kostenlose Erweiterung, die Empfehlungen, Trends und Werbung auf X, YouTube, Instagram, Facebook, TikTok und anderen Netzwerken ausblendet. Ohne Datenerfassung.",
    "fr": "Extension gratuite qui masque recommandations, tendances et contenus sponsorisés sur X, YouTube, Instagram, Facebook, TikTok et d’autres réseaux. Sans collecte de données."
-  }
+  },
+  "pintadera": "mariposa"
  },
  {
   "fecha": "2026-11-22",
@@ -47,7 +49,8 @@
    "en": "Free extension to save chats from ChatGPT, Claude, Gemini, Copilot and other AIs without menus or sidebars, keeping code, tables and formulas. No data collection.",
    "de": "Kostenlose Erweiterung, um Chats aus ChatGPT, Claude, Gemini, Copilot und anderen KIs ohne Menüs und Leisten zu speichern, mit Code, Tabellen und Formeln. Ohne Datenerfassung.",
    "fr": "Extension gratuite pour enregistrer les échanges avec ChatGPT, Claude, Gemini, Copilot et d’autres IA sans menus ni barres, avec code, tableaux et formules. Sans collecte de données."
-  }
+  },
+  "pintadera": "mariposa"
  },
  {
   "fecha": "2026-12-05",
@@ -58,7 +61,8 @@
   "titulo": {
    "es": "La Alpispa: lo que el sol y la sal nos enseñaron"
   },
-  "resumen": {}
+  "resumen": {},
+  "pintadera": "triangulo"
  },
  {
   "fecha": "2026-12-05",
@@ -69,6 +73,7 @@
   "titulo": {
    "es": "Por qué no te enseñamos obras terminadas"
   },
-  "resumen": {}
+  "resumen": {},
+  "pintadera": "cuadrado"
  }
 ]

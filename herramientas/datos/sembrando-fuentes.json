@@ -5,7 +5,8 @@
   "web": "https://macaronesico.com/",
   "tipo": "feed",
   "url": "https://macaronesico.com/feed.xml",
-  "max": 8
+  "max": 8,
+  "pintadera": "ecos"
  },
  {
   "id": "diezclaves",
@@ -21,7 +22,8 @@
    "· Diez Claves",
    "— Diez Claves",
    "- Diez Claves"
-  ]
+  ],
+  "pintadera": "recinto"
  },
  {
   "id": "juanalbglz",
@@ -29,6 +31,7 @@
   "web": "https://juanalbglz.eu/",
   "tipo": "feed",
   "url": "https://juanalbglz.eu/rss.xml",
-  "max": 5
+  "max": 5,
+  "pintadera": "espiral"
  }
 ]

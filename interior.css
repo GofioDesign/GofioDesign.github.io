@@ -118,3 +118,16 @@
 [data-tema="claro"] .pieza-vista { background: #8b421e; }
 [data-tema="claro"] .pieza-clara { background: #efe4cf; }
 [data-tema="claro"] .sello-uso pre { border: 1px solid #1a1a1a; }
+
+/* Pintadera junto al título de la página */
+.frente-interior:has(.frente-pintadera) { grid-template-columns: auto 1fr; column-gap: clamp(1.25rem, 3vw, 2.25rem); }
+.frente-interior:has(.frente-pintadera) .titulo,
+.frente-interior:has(.frente-pintadera) .gancho { grid-column: 2; }
+.frente-pintadera { grid-row: 1 / span 2; align-self: start; width: clamp(64px, 10vw, 120px); height: clamp(64px, 10vw, 120px); color: var(--crema); }
+@media (max-width: 48rem) {
+  .frente-interior:has(.frente-pintadera) { grid-template-columns: 1fr; }
+  .frente-interior:has(.frente-pintadera) .titulo,
+  .frente-interior:has(.frente-pintadera) .gancho { grid-column: 1; }
+  .frente-pintadera { grid-row: auto; }
+}
+.sembrado-pintadera { display: inline-block; width: 1.6em; height: 1.6em; margin-right: 0.5em; vertical-align: -0.45em; color: var(--crema); }

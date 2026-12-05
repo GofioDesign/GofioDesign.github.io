@@ -29,6 +29,8 @@ TEXTO = {
     "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", tema="Fond blanc"),
 }
 V_JS = "20261205"
+# Las pintaderas (símbolos SVG) salen de datos/symbols.txt, que escribe pintaderas.py
+SIMBOLOS = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "symbols.txt"), encoding="utf-8").read().strip()
 # Tema guardado, o fondo blanco si el sistema pide más contraste y no se ha elegido nada
 CABEZA = ("<script>/*tema*/try{var t=localStorage.getItem(\"tema\");"
           "if(t===\"claro\"||(!t&&matchMedia(\"(prefers-contrast: more)\").matches))"
@@ -61,6 +63,9 @@ def aplicar(s, archivo):
     i = s.index('<nav class="nav-lenguas"')
     i = s.rindex("\n", 0, i) + 1
     s = s[:i] + bloque(lang, actual) + s[i:]
+    # sprite de pintaderas al día en todas las páginas
+    sprite = '<svg class="sprite" aria-hidden="true" focusable="false">\n      ' + SIMBOLOS.replace("\n", "\n      ") + "\n    </svg>"
+    s = re.sub(r'<svg class="sprite" aria-hidden="true" focusable="false">.*?\n    </svg>', lambda m: sprite, s, count=1, flags=re.S)
     # script.js con versión, para que el botón nuevo no dependa de la caché
     s = re.sub(r'<script src="script\.js(\?v=[^"]*)?"></script>', '<script src="script.js?v=%s"></script>' % V_JS, s)
     return s
