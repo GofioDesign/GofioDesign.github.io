@@ -289,8 +289,8 @@ h2 {
 
 /* ---------- Prueba «papel y bic» (?tema=papel): marfil arrugado, texto en bic azul, pintaderas en bic rojo ---------- */
 :root[data-tema="papel"] {
-  --barro: #f8f1e0;
-  --barro-hondo: #f8f1e0;
+  --barro: #f6f4ee;
+  --barro-hondo: #f6f4ee;
   --crema: #17327e;        /* bic azul */
   --crema-viva: #10286b;
   --ambar: #17327e;
@@ -298,16 +298,16 @@ h2 {
   --bic-rojo: #c0182a;
   color-scheme: light;
 }
-[data-tema="papel"] body { background: #f8f1e0 url("assets/papel/papel-arrugado.svg") 0 0 / 900px 900px; }
+[data-tema="papel"] body { background: #f6f4ee url("assets/papel/papel-arrugado.svg") 0 0 / 900px 900px; }
 [data-tema="papel"] .friso { background-image: url("assets/pintaderas/friso-bic.svg"); }
 [data-tema="papel"] .friso-fino { background-image: url("assets/pintaderas/friso-fino-bic.svg"); }
 [data-tema="papel"] .capas li + li { background-image: url("assets/pintaderas/separador-bic.svg"); }
 [data-tema="papel"] .pintadera, [data-tema="papel"] .sello-gd, [data-tema="papel"] .sello-pie,
 [data-tema="papel"] .ficha-vacia svg, [data-tema="papel"] .sembrado-pintadera { color: var(--bic-rojo); }
 [data-tema="papel"] .ficha-vacia { border-color: var(--bic-rojo); }
-[data-tema="papel"] .boton-whatsapp { color: #f8f1e0; }
+[data-tema="papel"] .boton-whatsapp { color: #f6f4ee; }
 [data-tema="papel"] .boton-whatsapp:hover { background: #0d2260; }
-[data-tema="papel"] .skip-link, [data-tema="papel"] .cookie-accept, [data-tema="papel"] .boton-tema:hover { color: #f8f1e0; }
+[data-tema="papel"] .skip-link, [data-tema="papel"] .cookie-accept, [data-tema="papel"] .boton-tema:hover { color: #f6f4ee; }
 [data-tema="papel"] .cookie-banner { border-bottom: 2px solid var(--bic-rojo); }
 [data-tema="papel"] .pieza-vista { background: #8b421e; }
 [data-tema="papel"] .pieza-clara { background: #efe4cf; }
