@@ -50,9 +50,15 @@ def luz(p, q, r):
 
 
 def color_fondo(d):
-    # el fondo solo pone las luces: las sombras las pone papel-sombra.svg encima, para no sumarlas dos veces
-    g = 0.985 + 0.06 * max(0.0, d - 0.55)
-    return "#%02x%02x%02x" % tuple(int(min(255, x * g)) for x in (246, 244, 238))
+    # el fondo es liso: luces (papel-luz.svg, screen) y sombras (papel-sombra.svg, multiply) van
+    # encima de todo, así iluminan igual el papel, el texto y las imágenes de los proyectos
+    return "#f2f0ea"
+
+
+def color_luz(d):
+    # negro (no cambia nada en screen) en las facetas planas o en sombra; gris en las que miran a la luz
+    v = int(255 * 0.13 * max(0.0, d - 0.55) / 0.45)
+    return "#%02x%02x%02x" % (v, v, v)
 
 
 def color_sombra(d):
@@ -87,6 +93,7 @@ fondo = svg(color_fondo,
             + '<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" stitchTiles="stitch"/>'
               '<feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.43  0 0 0 0 0.4  0 0 0 0.09 0"/></filter><rect width="900" height="900" filter="url(#g)"/>')
 sombra = svg(color_sombra, "")
+luz_svg = svg(color_luz, "")
 
 
 def color_relieve(nrm):
@@ -97,7 +104,7 @@ def color_relieve(nrm):
 
 
 relieve = svg(color_relieve, "", campo=2)
-for nombre, contenido in (("papel-fondo.svg", fondo), ("papel-sombra.svg", sombra), ("papel-relieve.svg", relieve)):
+for nombre, contenido in (("papel-fondo.svg", fondo), ("papel-luz.svg", luz_svg), ("papel-sombra.svg", sombra), ("papel-relieve.svg", relieve)):
     with open(os.path.join(carpeta, nombre), "w") as fh:
         fh.write(contenido)
     print(nombre, len(contenido))
