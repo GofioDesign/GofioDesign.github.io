@@ -4,7 +4,7 @@
 <title>Dónde estamos sembrando · Gofio Design</title>
 <link>https://gofiodesign.eu/sembrando.html</link>
 <atom:link href="https://gofiodesign.eu/sembrando.xml" rel="self" type="application/rss+xml" />
-<description>Lo último de las webs y los procesos de Gofio Design: Macaronesico, Diez Claves, AYAREA y trabajos en el territorio.</description>
+<description>Lo último de las webs y los procesos de Gofio Design: Macaronesico, Diez Claves, AYAREA, arte y trabajos en el territorio.</description>
 <language>es</language>
 <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
 <item>
@@ -62,6 +62,14 @@
 <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
 <category>Macaronesico</category>
 <description>La competitividad fiscal no explica por sí sola qué reciben las personas: contrastamos el ranking de Visual Capitalist con recaudación, bienestar, deuda y acceso a servicios.</description>
+</item>
+<item>
+<title>Juan Alberto González · arte · Una web propia, sin rastreadores</title>
+<link>https://juanalbglz.eu/blog/nueva-web/</link>
+<guid isPermaLink="false">https://juanalbglz.eu/blog/nueva-web/#2026-10-27</guid>
+<pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+<category>Juan Alberto González · arte</category>
+<description>Por qué he rehecho esta web como código abierto, sin cookies ni analítica, y con un blog.</description>
 </item>
 <item>
 <title>Macaronesico · Más de 140 millones al año: lo que pagamos de más por el combustible en Canarias antes de impuestos</title>

@@ -1,7 +1,34 @@
 [
- {"id": "macaronesico", "proyecto": "Macaronesico", "web": "https://macaronesico.com/",
-  "tipo": "feed", "url": "https://macaronesico.com/feed.xml", "max": 8},
- {"id": "diezclaves", "proyecto": "Diez Claves", "web": "https://diezclaves.com/",
-  "tipo": "sitemap", "url": "https://diezclaves.com/sitemap.xml", "max": 4, "idioma": "es",
-  "filtro": "/articulos/[^/]+/[^/]+\\.html$", "quitar_del_titulo": ["| Diez Claves", "· Diez Claves", "— Diez Claves", "- Diez Claves"]}
+ {
+  "id": "macaronesico",
+  "proyecto": "Macaronesico",
+  "web": "https://macaronesico.com/",
+  "tipo": "feed",
+  "url": "https://macaronesico.com/feed.xml",
+  "max": 8
+ },
+ {
+  "id": "diezclaves",
+  "proyecto": "Diez Claves",
+  "web": "https://diezclaves.com/",
+  "tipo": "sitemap",
+  "url": "https://diezclaves.com/sitemap.xml",
+  "max": 4,
+  "idioma": "es",
+  "filtro": "/articulos/[^/]+/[^/]+\\.html$",
+  "quitar_del_titulo": [
+   "| Diez Claves",
+   "· Diez Claves",
+   "— Diez Claves",
+   "- Diez Claves"
+  ]
+ },
+ {
+  "id": "juanalbglz",
+  "proyecto": "Juan Alberto González · arte",
+  "web": "https://juanalbglz.eu/",
+  "tipo": "feed",
+  "url": "https://juanalbglz.eu/rss.xml",
+  "max": 5
+ }
 ]
