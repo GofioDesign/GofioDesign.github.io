@@ -298,7 +298,14 @@ h2 {
   --bic-rojo: #c0182a;
   color-scheme: light;
 }
-[data-tema="papel"] body { background: #f6f4ee url("assets/papel/papel-arrugado.svg") 0 0 / 900px 900px; }
+/* La luz del papel va ENCIMA de todo en «luz fuerte»: las facetas iluminadas aclaran y las de sombra
+   oscurecen el fondo, el texto, las pintaderas y las capturas, como si estuvieran sobre el papel arrugado */
+[data-tema="papel"] body { position: relative; background: #f6f4ee; }
+[data-tema="papel"] body::after {
+  content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  background: url("assets/papel/papel-luz.svg") 0 0 / 900px 900px;
+  mix-blend-mode: hard-light;
+}
 [data-tema="papel"] .friso { background-image: url("assets/pintaderas/friso-bic.svg"); }
 [data-tema="papel"] .friso-fino { background-image: url("assets/pintaderas/friso-fino-bic.svg"); }
 [data-tema="papel"] .capas li + li { background-image: url("assets/pintaderas/separador-bic.svg"); }

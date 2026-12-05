@@ -1,8 +1,10 @@
-"""Textura de papel arrugado para la prueba de tema «papel y bic» (assets/papel/papel-arrugado.svg).
+"""Luz del papel arrugado para la prueba de tema «papel y bic» (assets/papel/papel-luz.svg).
+Es un gris centrado en el 50 % que va encima de toda la página con mix-blend-mode: hard-light,
+así que aclara y oscurece por igual el fondo, el texto y las pintaderas según la faceta.
 Malla de triángulos con relieve al azar, sombreada con una luz de arriba a la izquierda y difuminada,
 con los pliegues como líneas finas y un grano de papel encima. Es un mosaico de 900 px sin costuras.
 
-    python -I herramientas/papel.py assets/papel/papel-arrugado.svg [semilla]
+    python -I herramientas/papel.py assets/papel/papel-luz.svg [semilla]
 """
 import random, math, sys
 random.seed(int(sys.argv[2]) if len(sys.argv)>2 else 5)
@@ -22,9 +24,9 @@ def tono(p,q,r):
     nx=u[1]*v[2]-u[2]*v[1]; ny=u[2]*v[0]-u[0]*v[2]; nz=u[0]*v[1]-u[1]*v[0]
     if nz<0: nx,ny,nz=-nx,-ny,-nz
     m=math.sqrt(nx*nx+ny*ny+nz*nz); d=(nx*L[0]+ny*L[1]+nz*L[2])/m
-    g=0.905+0.095*d   # gris suave entre ~0,81 y 1
-    base=(246,244,238)
-    return "#%02x%02x%02x"%tuple(int(min(255,x*g+ (255-x)*0.0)) for x in base)
+    # gris centrado en el 50 %: por encima aclara, por debajo oscurece (se usa en «luz fuerte»)
+    v=int(max(0,min(255,132+38*(d-0.55))))
+    return "#%02x%02x%02x"%(v,v,v)
 F=lambda v:("%.1f"%v).rstrip('0').rstrip('.')
 polys=[]
 diag={(i,j):random.random()<0.5 for i in range(N) for j in range(N)}
@@ -41,10 +43,10 @@ for i in range(-2,N+2):
         lineas.append('M%s %sL%s %s'%(F(p[0]),F(p[1]),F(q[0]),F(q[1])))
 svg=('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">'
      '<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" stitchTiles="stitch"/>'
-     '<feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.43  0 0 0 0 0.4  0 0 0 0.09 0"/></filter>'
+     '<feColorMatrix values="0.5 0 0 0 0.25  0.5 0 0 0 0.25  0.5 0 0 0 0.25  0 0 0 0 0.22"/></filter>'
      '<filter id="s" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>'
      '<g filter="url(#s)">' + "".join(polys) + '</g>'
-     '<path d="%s" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round"/>' % "".join(lineas) +
-     '<path d="%s" fill="none" stroke="#8a857a" stroke-opacity="0.16" stroke-width="0.9" transform="translate(1.2 1.2)"/>' % "".join(lineas) +
+     '<path d="%s" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.1" stroke-linecap="round"/>' % "".join(lineas) +
+     '<path d="%s" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="0.9" transform="translate(1.2 1.2)"/>' % "".join(lineas) +
      '<rect width="900" height="900" filter="url(#g)"/></svg>')
 open(sys.argv[1],'w').write(svg); print(len(svg))
