@@ -33,14 +33,14 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://gofiodesign.eu/projects.html#pagina","url":"https://gofiodesign.eu/projects.html","name":"Web projects | Gofio Design","description":"Client websites, cultural platforms and open tools made by Gofio Design.","inLanguage":"en","primaryImageOfPage":"https://gofiodesign.eu/assets/og/proyectos-en.png","isPartOf":{"@id":"https://gofiodesign.eu/#web"},"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"WebSite","@id":"https://gofiodesign.eu/#web","url":"https://gofiodesign.eu/","name":"Gofio Design","inLanguage":["es","en","de","fr"],"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"ProfessionalService","@id":"https://gofiodesign.eu/#estudio","name":"Gofio Design","url":"https://gofiodesign.eu/","logo":"https://gofiodesign.eu/assets/brand/icon-512.png","image":"https://gofiodesign.eu/assets/og/inicio-es.png","description":"Proyectos y consultoría para la transformación ecosocial desde Tenerife: tecnología, diseño, agricultura y talleres.","foundingDate":"2005","email":"hola@gofiodesign.eu","telephone":"+34623760960","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressRegion":"Canarias","addressCountry":"ES"},"areaServed":["Tenerife","Islas Canarias"],"knowsLanguage":["es","en","de","fr"]}]}</script>
 <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css?v=20261205b" />
-    <link rel="stylesheet" href="interior.css?v=20261205d" />
+    <link rel="stylesheet" href="portada.css?v=20261205d" />
+    <link rel="stylesheet" href="interior.css?v=20261205e" />
     <link rel="icon" href="/favicon.ico?v=20261122" sizes="any" />
     <link rel="icon" href="/assets/brand/favicon.svg?v=20261122" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261122" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#8b421e" />
-    <script>/*tema*/try{var t=localStorage.getItem("tema");if(t==="claro"||(!t&&matchMedia("(prefers-contrast: more)").matches))document.documentElement.dataset.tema="claro"}catch(e){}</script>
+    <script>/*tema*/try{if(/[?&]tema=papel/.test(location.search))document.documentElement.dataset.tema="papel";else{var t=localStorage.getItem("tema");if(t==="claro"||(!t&&matchMedia("(prefers-contrast: more)").matches))document.documentElement.dataset.tema="claro"}}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#principal">Skip to content</a>
@@ -78,18 +78,19 @@
             <li><a href="projects.html" aria-current="page">Projects</a></li>
             <li><a href="en.html#h-servicios">What we do</a></li>
             <li><a href="sowing.html">Where we sow</a></li>
+            <li><a href="#contacto">Contact</a></li>
           </ul>
         </nav>
         <button type="button" class="boton-tema" aria-pressed="false" hidden>White background</button>
         <!-- /menu -->
         <nav class="nav-lenguas" aria-label="Navigation">
-          <a href="proyectos.html" hreflang="es" lang="es">ES</a>
+          <a href="proyectos.html" hreflang="es" lang="es" aria-label="ES, Español">ES</a>
           <span class="punto" aria-hidden="true">·</span>
-          <a href="projects.html" hreflang="en" aria-current="page">EN</a>
+          <a href="projects.html" hreflang="en" aria-current="page" aria-label="EN, English">EN</a>
           <span class="punto" aria-hidden="true">·</span>
-          <a href="projekte.html" hreflang="de" lang="de">DE</a>
+          <a href="projekte.html" hreflang="de" lang="de" aria-label="DE, Deutsch">DE</a>
           <span class="punto" aria-hidden="true">·</span>
-          <a href="projets.html" hreflang="fr" lang="fr">FR</a>
+          <a href="projets.html" hreflang="fr" lang="fr" aria-label="FR, Français">FR</a>
         </nav>
       </div>
       <div class="friso" aria-hidden="true"></div>
@@ -121,7 +122,7 @@
                 <div><dt>Idea</dt><dd>Move it to a lightweight site and optimise its assets.</dd></div>
                 <div><dt>Concept</dt><dd>A static site that is faster and cheaper to host. Proposal delivered to the client, not yet published.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://gofiodesign.eu/clinicadentaldharma_v2/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://gofiodesign.eu/clinicadentaldharma_v2/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
 
           <article class="ficha" id="mi-terapia-regresiva">
@@ -135,7 +136,7 @@
                 <div><dt>Idea</dt><dd>Explain it through articles and answers to common questions.</dd></div>
                 <div><dt>Concept</dt><dd>A site with articles, FAQs and direct contact on WhatsApp.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://miterapiaregresiva.com/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://miterapiaregresiva.com/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
 
           <article class="ficha">
@@ -149,7 +150,7 @@
                 <div><dt>Idea</dt><dd>A museum without a building, built by everyone.</dd></div>
                 <div><dt>Concept</dt><dd>The Atlantic Catalogue by Núnea Arqueología, open and collaborative.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://canarias.africa/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://canarias.africa/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
 
           <article class="ficha">
@@ -163,7 +164,7 @@
                 <div><dt>Idea</dt><dd>An open lab that brings together data and the voices of the people who live there.</dd></div>
                 <div><dt>Concept</dt><dd>Analysis, opinion and data on the Canary Islands and Macaronesia.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://macaronesico.com/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://macaronesico.com/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
 
           <article class="ficha" id="archipielago-vivo">
@@ -177,7 +178,7 @@
                 <div><dt>Idea</dt><dd>A collaborative network that puts them on the map.</dd></div>
                 <div><dt>Concept</dt><dd>A map, calendar and network connecting people, groups and initiatives.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://archipielagovivo.org/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://archipielagovivo.org/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
 
           <article class="ficha">
@@ -229,7 +230,7 @@
                 <div><dt>Idea</dt><dd>A static system that each branch sets up and federates with the others.</dd></div>
                 <div><dt>Concept</dt><dd>An open-source platform covering agreements, health and safety, and participation.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://gofiodesign.eu/sindical-federado/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://gofiodesign.eu/sindical-federado/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
 
           <article class="ficha">
@@ -243,7 +244,7 @@
                 <div><dt>Idea</dt><dd>Schedule videos from existing platforms by time slot.</dd></div>
                 <div><dt>Concept</dt><dd>A web TV engine with YouTube, Vimeo and PeerTube.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://gofiodesign.eu/TV-App/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://gofiodesign.eu/TV-App/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
 
           <article class="ficha">
@@ -257,7 +258,7 @@
                 <div><dt>Idea</dt><dd>Guided templates to write them well.</dd></div>
                 <div><dt>Concept</dt><dd>A kit to choose, review and copy clear, neutral reports.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://gofiodesign.eu/OpenPlayNetwork/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://gofiodesign.eu/OpenPlayNetwork/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
 
           <article class="ficha" id="diez-claves">
@@ -271,7 +272,7 @@
                 <div><dt>Idea</dt><dd>Explain it in plain Spanish, always in ten keys, with tools that send nothing to anyone.</dd></div>
                 <div><dt>Concept</dt><dd>95 guides across 9 topics and a password generator that handles ñ and accents, running in the browser, with no cookies and open code.</dd></div>
               </dl>
-              <p class="ficha-enlace"><a href="https://diezclaves.com/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace"><a href="https://diezclaves.com/" target="_blank" rel="noopener">View project<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
           <article class="ficha" id="ext-1">
             <a class="ficha-vista" tabindex="-1" aria-hidden="true" href="https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap" target="_blank" rel="noopener">
@@ -280,7 +281,7 @@
               <span class="ficha-etiqueta">Extension · Productivity</span>
               <h3>AI → PDF</h3>
               <dl><div><dt>Problem</dt><dd>Saving an AI conversation as PDF drags along menus, buttons and sidebars.</dd></div><div><dt>Idea</dt><dd>A clean view of the conversation, ready to print or save.</dd></div><div><dt>Plan</dt><dd>Works with ChatGPT, Claude, Gemini, Copilot and other AIs; goes through the whole chat and keeps code, tables and formulas.</dd></div><div><dt>Done</dt><dd>Published on the Chrome Web Store. Free, no data collection.</dd></div></dl>
-              <p class="ficha-enlace ext-enlaces"><a href="https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap" target="_blank" rel="noopener">Chrome Web Store<span class="solo-lector"> (opens in a new tab)</span> ↗</a><a href="https://github.com/GofioDesign/AI-PDF" target="_blank" rel="noopener">Code on GitHub<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace ext-enlaces"><a href="https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap" target="_blank" rel="noopener">Chrome Web Store<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a><a href="https://github.com/GofioDesign/AI-PDF" target="_blank" rel="noopener">Code on GitHub<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
           <article class="ficha" id="ext-2">
             <a class="ficha-vista" tabindex="-1" aria-hidden="true" href="https://chromewebstore.google.com/detail/fhajebegoleecljdhfokiokejdkalhji" target="_blank" rel="noopener">
@@ -289,10 +290,10 @@
               <span class="ficha-etiqueta">Extension · Social media</span>
               <h3>Dezombify</h3>
               <dl><div><dt>Problem</dt><dd>Social networks fill your home feed with “For you”, suggestions, viral videos and ads, burying what the people you follow post.</dd></div><div><dt>Idea</dt><dd>Kill the algorithm: see only what the accounts you chose to follow post.</dd></div><div><dt>Plan</dt><dd>Always opens the feed of people you follow and hides recommendations, trends and promoted posts on X, YouTube, Instagram, Facebook, TikTok, Threads, Bluesky, Twitch and LinkedIn. Per-network options: reposts, Reels, Shorts…</dd></div><div><dt>Done</dt><dd>Published on the Chrome Web Store. Free, no data collection.</dd></div></dl>
-              <p class="ficha-enlace ext-enlaces"><a href="https://chromewebstore.google.com/detail/fhajebegoleecljdhfokiokejdkalhji" target="_blank" rel="noopener">Chrome Web Store<span class="solo-lector"> (opens in a new tab)</span> ↗</a><a href="https://github.com/GofioDesign/dezombify" target="_blank" rel="noopener">Code on GitHub<span class="solo-lector"> (opens in a new tab)</span> ↗</a></p>
+              <p class="ficha-enlace ext-enlaces"><a href="https://chromewebstore.google.com/detail/fhajebegoleecljdhfokiokejdkalhji" target="_blank" rel="noopener">Chrome Web Store<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a><a href="https://github.com/GofioDesign/dezombify" target="_blank" rel="noopener">Code on GitHub<span class="solo-lector"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></p>
           </article>
         </div>
-        <p class="ver-todos"><a href="extensions.html">More about the Chrome extensions and how to support them →</a></p>
+        <p class="ver-todos"><a href="extensions.html">More about the Chrome extensions and how to support them<span aria-hidden="true"> →</span></a></p>
       </section>
 
       <div class="friso-fino" aria-hidden="true"></div>
@@ -350,20 +351,25 @@
         </div>
       </section>
 
-      <div class="friso-fino" aria-hidden="true"></div>
+    </main>
 
-      <section class="cierre contenedor" aria-labelledby="h-cierre">
-        <h2 id="h-cierre">Shall we talk about your website?</h2>
+    <div class="friso" aria-hidden="true"></div>
+    <footer class="pie">
+      <!-- contacto -->
+      <section class="contacto" id="contacto" aria-labelledby="h-contacto">
+        <h2 id="h-contacto">Contact</h2>
         <p>Tell me what you need. I reply in person, from Tenerife.</p>
         <a class="boton-whatsapp" href="https://wa.me/34623760960">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
           Message me on WhatsApp
         </a>
+        <ul class="contacto-datos">
+          <li>Phone: <a href="tel:+34623760960">+34 623 760 960</a></li>
+          <li>Email: <span id="email-placeholder">hola [arroba] gofiodesign.eu</span></li>
+          <li>Tenerife, Canary Islands. I speak Spanish, English, German and French.</li>
+        </ul>
       </section>
-    </main>
-
-    <div class="friso" aria-hidden="true"></div>
-    <footer class="pie">
+      <!-- /contacto -->
       <svg class="sello-pie" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.125" stroke-linejoin="round"><circle cx="60" cy="60" r="56.5"/><circle cx="60" cy="60" r="48"/><path d="M60 12 66.81 3.912 71.487 13.395 80.035 7.172 82.307 17.498 92.096 13.501 91.83 24.071 102.291 22.534 99.503 32.733 110.028 33.743 104.881 42.979 114.858 46.479 107.65 54.214 116.5 60 107.65 65.786 114.858 73.521 104.881 77.021 110.028 86.257 99.503 87.267 102.291 97.466 91.83 95.929 92.096 106.499 82.307 102.502 80.035 112.828 71.487 106.605 66.81 116.088 60 108 53.19 116.088 48.513 106.605 39.965 112.828 37.693 102.502 27.904 106.499 28.17 95.929 17.709 97.466 20.497 87.267 9.972 86.257 15.119 77.021 5.142 73.521 12.35 65.786 3.5 60 12.35 54.214 5.142 46.479 15.119 42.979 9.972 33.743 20.497 32.733 17.709 22.534 28.17 24.071 27.904 13.501 37.693 17.498 39.965 7.172 48.513 13.395 53.19 3.912 60 12"/></g><path d="M57.5 18.137A41.938 41.938 0 0 0 57.5 101.863V57.75H36.531V66.25H49V91.576A33.438 33.438 0 0 1 57.5 26.656Z" fill="currentColor"/><path d="M66.75 22.922A37.688 37.688 0 0 1 66.75 97.078Z" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linejoin="miter"/></svg>
       <p>
         &copy; 2005–<span id="current-year">2026</span>
@@ -371,10 +377,9 @@
         <a href="privacy.html">Legal &amp; Privacy</a>
         | <a href="marca.html">Brand kit</a>
       </p>
-      <div id="email-placeholder"></div>
     </footer>
 
-    <script src="script.js?v=20261205"></script>
+    <script src="script.js?v=20261205b"></script>
     <noscript
       ><iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-55DKZ9C5"

@@ -114,7 +114,7 @@ img { height: auto; }
 .sello-gd { display: block; flex: none; color: var(--crema); border-radius: 4px; }
 .sello-gd svg { width: 56px; height: 56px; }
 
-.nav-lenguas { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.15rem 0.6rem; }
+.nav-lenguas { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.15rem 0.35rem; }
 .nav-lenguas a {
   display: inline-block; min-width: 2.75rem; padding: 0.55rem 0.3rem;
   text-align: center; text-decoration: none; line-height: 1.2;
@@ -222,6 +222,16 @@ h2 {
 .pie p { margin: 0.5rem 0; }
 .pie a { display: inline-block; padding-block: 0.3rem; }
 
+/* ---------- Contacto, al principio del pie de todas las páginas (herramientas/menu.py) ---------- */
+.contacto { max-width: 46rem; margin: 0 auto 3rem; padding: 0; font-size: 1.0625rem; scroll-margin-top: 1rem; }
+.contacto h2 { margin-bottom: 1rem; }
+.pie .contacto .boton-whatsapp { display: inline-flex; }
+.contacto p { margin: 0 auto 1.75rem; max-width: 46ch; font-size: 1.2rem; line-height: 1.6; }
+.contacto-datos { list-style: none; margin: 1.75rem 0 0; padding: 0; line-height: 1.6; }
+.contacto-datos li + li { margin-top: 0.35rem; }
+.contacto-datos a { display: inline-block; padding-block: 0.3rem; }
+.pie .sello-pie { margin-top: 0; }
+
 /* ---------- Aviso de cookies: arriba y en el flujo, nunca tapa el foco ---------- */
 .cookie-banner { padding: 0.9rem 1rem; background: var(--barro-hondo); color: var(--crema); font-size: 0.95rem; }
 .cookie-banner .contenedor {
@@ -240,9 +250,9 @@ h2 {
 .cookie-actions button:hover { text-decoration: underline; }
 
 /* ---------- Menú de secciones (herramientas/menu.py) ---------- */
-.barra { flex-wrap: wrap; column-gap: clamp(1rem, 3vw, 2.5rem); }
+.barra { flex-wrap: wrap; column-gap: clamp(0.75rem, 2vw, 1.75rem); }
 .nav-secciones { margin-right: auto; }
-.nav-secciones ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem clamp(0.6rem, 2vw, 1.6rem); }
+.nav-secciones ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem clamp(0.6rem, 1.6vw, 1.25rem); }
 .nav-secciones a {
   display: inline-block; padding: 0.55rem 0.2rem; line-height: 1.2;
   font-weight: 700; color: var(--crema-viva); text-decoration: none;
@@ -276,6 +286,31 @@ h2 {
 [data-tema="claro"] .cookie-banner { border-bottom: 2px solid #1a1a1a; }
 [data-tema="claro"] .cookie-accept { color: #ffffff; }
 [data-tema="claro"] .boton-tema:hover { color: #ffffff; }
+
+/* ---------- Prueba «papel y bic» (?tema=papel): marfil arrugado, texto en bic azul, pintaderas en bic rojo ---------- */
+:root[data-tema="papel"] {
+  --barro: #f8f1e0;
+  --barro-hondo: #f8f1e0;
+  --crema: #17327e;        /* bic azul */
+  --crema-viva: #10286b;
+  --ambar: #17327e;
+  --marron: #17327e;
+  --bic-rojo: #c0182a;
+  color-scheme: light;
+}
+[data-tema="papel"] body { background: #f8f1e0 url("assets/papel/papel-arrugado.svg") 0 0 / 900px 900px; }
+[data-tema="papel"] .friso { background-image: url("assets/pintaderas/friso-bic.svg"); }
+[data-tema="papel"] .friso-fino { background-image: url("assets/pintaderas/friso-fino-bic.svg"); }
+[data-tema="papel"] .capas li + li { background-image: url("assets/pintaderas/separador-bic.svg"); }
+[data-tema="papel"] .pintadera, [data-tema="papel"] .sello-gd, [data-tema="papel"] .sello-pie,
+[data-tema="papel"] .ficha-vacia svg, [data-tema="papel"] .sembrado-pintadera { color: var(--bic-rojo); }
+[data-tema="papel"] .ficha-vacia { border-color: var(--bic-rojo); }
+[data-tema="papel"] .boton-whatsapp { color: #f8f1e0; }
+[data-tema="papel"] .boton-whatsapp:hover { background: #0d2260; }
+[data-tema="papel"] .skip-link, [data-tema="papel"] .cookie-accept, [data-tema="papel"] .boton-tema:hover { color: #f8f1e0; }
+[data-tema="papel"] .cookie-banner { border-bottom: 2px solid var(--bic-rojo); }
+[data-tema="papel"] .pieza-vista { background: #8b421e; }
+[data-tema="papel"] .pieza-clara { background: #efe4cf; }
 
 /* ---------- Modo de alto contraste del sistema ---------- */
 @media (forced-colors: active) {

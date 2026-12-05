@@ -30,11 +30,6 @@ T = [
   "Sites pour des clients, plateformes culturelles et outils ouverts, conçus et développés par Gofio Design."),
  ('<h2 id="publicados">Publicados</h2>', '<h2 id="publicados">Published</h2>', '<h2 id="publicados">Veröffentlicht</h2>', '<h2 id="publicados">Publiés</h2>'),
  ('<h2 id="en-desarrollo">En desarrollo</h2>', '<h2 id="en-desarrollo">In progress</h2>', '<h2 id="en-desarrollo">In Arbeit</h2>', '<h2 id="en-desarrollo">En cours</h2>'),
- ("¿Hablamos de tu web?", "Shall we talk about your website?", "Sprechen wir über Ihre Website?", "Parlons de votre site&#8239;?"),
- ("<p>Cuéntame qué necesitas. Te respondo en persona, desde Tenerife.</p>",
-  "<p>Tell me what you need. I reply in person, from Tenerife.</p>",
-  "<p>Erzählen Sie mir, was Sie brauchen. Ich antworte persönlich, von Teneriffa aus.</p>",
-  "<p>Dites-moi ce dont vous avez besoin. Je réponds en personne, depuis Tenerife.</p>"),
  ("Para añadir un proyecto", "To add a project (edit proyectos.html and regenerate)", "Projekt hinzufügen (proyectos.html bearbeiten und neu erzeugen)", "Ajouter un projet (modifier proyectos.html et régénérer)"),
  ("<dt>Problema</dt>", "<dt>Problem</dt>", "<dt>Problem</dt>", "<dt>Problème</dt>"),
  ("<dt>Idea</dt>", "<dt>Idea</dt>", "<dt>Idee</dt>", "<dt>Idée</dt>"),
@@ -129,7 +124,7 @@ T = [
  ("Una aplicación de meditación, en fase de idea.", "A meditation app, at the idea stage.", "Eine Meditations-App, noch in der Ideenphase.", "Une application de méditation, au stade de l’idée."),
  ("Muy pronto, más detalles.", "More details soon.", "Bald mehr dazu.", "Plus de détails très bientôt."),
  # Enlace a la página de extensiones (las fichas se copian de cada extensiones*.html)
- ('<a href="extensiones.html">Más sobre las extensiones de Chrome y cómo apoyarlas →</a>', '<a href="extensions.html">More about the Chrome extensions and how to support them →</a>', '<a href="erweiterungen.html">Mehr zu den Chrome-Erweiterungen und wie man sie unterstützt →</a>', '<a href="extensions-fr.html">En savoir plus sur les extensions Chrome et comment les soutenir →</a>'),
+ ('<a href="extensiones.html">Más sobre las extensiones de Chrome y cómo apoyarlas<span aria-hidden="true"> →</span></a>', '<a href="extensions.html">More about the Chrome extensions and how to support them<span aria-hidden="true"> →</span></a>', '<a href="erweiterungen.html">Mehr zu den Chrome-Erweiterungen und wie man sie unterstützt<span aria-hidden="true"> →</span></a>', '<a href="extensions-fr.html">En savoir plus sur les extensions Chrome et comment les soutenir<span aria-hidden="true"> →</span></a>'),
 ]
 
 

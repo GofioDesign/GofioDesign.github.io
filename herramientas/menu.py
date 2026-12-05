@@ -23,24 +23,35 @@ INICIO = {"es": "index.html", "en": "en.html", "de": "de.html", "fr": "fr.html"}
 PROY = {"es": "proyectos.html", "en": "projects.html", "de": "projekte.html", "fr": "projets.html"}
 SEMB = {"es": "sembrando.html", "en": "sowing.html", "de": "aussaat.html", "fr": "semailles.html"}
 TEXTO = {
-    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", tema="Fondo blanco"),
-    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", tema="White background"),
-    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", tema="Weißer Hintergrund"),
-    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", tema="Fond blanc"),
+    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Fondo blanco",
+               lead="Cuéntame qué necesitas. Te respondo en persona, desde Tenerife.", wa="Escríbeme por WhatsApp",
+               tel="Teléfono", correo="Correo", lugar="Tenerife, Canarias. Hablo español, inglés, alemán y francés."),
+    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="White background",
+               lead="Tell me what you need. I reply in person, from Tenerife.", wa="Message me on WhatsApp",
+               tel="Phone", correo="Email", lugar="Tenerife, Canary Islands. I speak Spanish, English, German and French."),
+    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Weißer Hintergrund",
+               lead="Erzählen Sie mir, was Sie brauchen. Ich antworte persönlich, von Teneriffa aus.", wa="Schreiben Sie mir auf WhatsApp",
+               tel="Telefon", correo="E-Mail", lugar="Teneriffa, Kanarische Inseln. Ich spreche Spanisch, Englisch, Deutsch und Französisch."),
+    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Fond blanc",
+               lead="Dites-moi ce dont vous avez besoin. Je réponds en personne, depuis Tenerife.", wa="Écrivez-moi sur WhatsApp",
+               tel="Téléphone", correo="E-mail", lugar="Tenerife, îles Canaries. Je parle espagnol, anglais, allemand et français."),
 }
-V_JS = "20261205"
+V_JS = "20261205b"
+WA = "M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
+NOMBRE_LENGUA = {"es": "Español", "en": "English", "de": "Deutsch", "fr": "Français"}
 # Las pintaderas (símbolos SVG) salen de datos/symbols.txt, que escribe pintaderas.py
 SIMBOLOS = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "symbols.txt"), encoding="utf-8").read().strip()
 # Tema guardado, o fondo blanco si el sistema pide más contraste y no se ha elegido nada
-CABEZA = ("<script>/*tema*/try{var t=localStorage.getItem(\"tema\");"
+CABEZA = ("<script>/*tema*/try{if(/[?&]tema=papel/.test(location.search))document.documentElement.dataset.tema=\"papel\";else{var t=localStorage.getItem(\"tema\");"
           "if(t===\"claro\"||(!t&&matchMedia(\"(prefers-contrast: more)\").matches))"
-          "document.documentElement.dataset.tema=\"claro\"}catch(e){}</script>")
+          "document.documentElement.dataset.tema=\"claro\"}}catch(e){}</script>")
 
 
 def bloque(lang, actual, sangria="        "):
     t = TEXTO[lang]
     items = [("inicio", INICIO[lang], t["inicio"]), ("proyectos", PROY[lang], t["proyectos"]),
-             ("servicios", INICIO[lang] + "#h-servicios", t["servicios"]), ("sembrando", SEMB[lang], t["sembrando"])]
+             ("servicios", INICIO[lang] + "#h-servicios", t["servicios"]), ("sembrando", SEMB[lang], t["sembrando"]),
+             ("contacto", "#contacto", t["contacto"])]
     L = ["<!-- menu -->", '<nav class="nav-secciones" aria-label="%s">' % t["nav"], "  <ul>"]
     for clave, href, txt in items:
         cur = ' aria-current="page"' if clave == actual else ""
@@ -49,6 +60,26 @@ def bloque(lang, actual, sangria="        "):
           '<button type="button" class="boton-tema" aria-pressed="false" hidden>%s</button>' % t["tema"],
           "<!-- /menu -->"]
     return "\n".join(sangria + x for x in L) + "\n"
+
+
+def contacto(lang):
+    t = TEXTO[lang]
+    L = ['<!-- contacto -->',
+         '<section class="contacto" id="contacto" aria-labelledby="h-contacto">',
+         '  <h2 id="h-contacto">%s</h2>' % t["contacto"],
+         '  <p>%s</p>' % t["lead"],
+         '  <a class="boton-whatsapp" href="https://wa.me/34623760960">',
+         '    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="%s"/></svg>' % WA,
+         '    %s' % t["wa"],
+         '  </a>',
+         '  <ul class="contacto-datos">',
+         '    <li>%s: <a href="tel:+34623760960">+34 623 760 960</a></li>' % t["tel"],
+         '    <li>%s: <span id="email-placeholder">hola [arroba] gofiodesign.eu</span></li>' % t["correo"],
+         '    <li>%s</li>' % t["lugar"],
+         '  </ul>',
+         '</section>',
+         '<!-- /contacto -->']
+    return "\n".join("      " + x for x in L) + "\n"
 
 
 def aplicar(s, archivo):
@@ -63,6 +94,17 @@ def aplicar(s, archivo):
     i = s.index('<nav class="nav-lenguas"')
     i = s.rindex("\n", 0, i) + 1
     s = s[:i] + bloque(lang, actual) + s[i:]
+    # contacto al principio del pie (el correo lo escribe script.js)
+    s = re.sub(r"[ \t]*<!-- contacto -->.*?<!-- /contacto -->\n", "", s, flags=re.S)
+    s = re.sub(r'[ \t]*<div id="email-placeholder"></div>\n', "", s)
+    s = s.replace('<footer class="pie">\n', '<footer class="pie">\n' + contacto(lang), 1)
+    # idiomas: «ES, Español» para lectores de pantalla, sin perder el texto visible en el nombre
+    for l, nombre in NOMBRE_LENGUA.items():
+        s = re.sub(r'(<a href="[^"]*" hreflang="%s"[^>]*?)(?: aria-label="[^"]*")?>%s</a>' % (l, l.upper()),
+                   lambda m: '%s aria-label="%s, %s">%s</a>' % (m.group(1), l.upper(), nombre, l.upper()), s)
+    # flechas decorativas fuera de los lectores de pantalla
+    s = re.sub(r'(?<!<span aria-hidden="true">) (↗|→)</a>', r'<span aria-hidden="true"> \1</span></a>', s)
+    s = re.sub(r'(</span>) ↗</a>', r'\1<span aria-hidden="true"> ↗</span></a>', s)
     # sprite de pintaderas al día en todas las páginas
     sprite = '<svg class="sprite" aria-hidden="true" focusable="false">\n      ' + SIMBOLOS.replace("\n", "\n      ") + "\n    </svg>"
     s = re.sub(r'<svg class="sprite" aria-hidden="true" focusable="false">.*?\n    </svg>', lambda m: sprite, s, count=1, flags=re.S)
