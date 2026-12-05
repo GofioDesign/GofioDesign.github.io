@@ -4,7 +4,7 @@ f = lambda v: f"{v:.1f}".rstrip('0').rstrip('.')
 dots = []
 for y in range(40, 101, 8):
     for x in range(40, 101, 8):
-        if x + y >= 148 and x <= 100 and y <= 100:
+        if x + y >= 144 and x <= 100 and y <= 100:  # primera fila pegada a la diagonal
             dots.append(f'<circle cx="{x}" cy="{y}" r="1.9"/>')
 cuadrado = ('<symbol id="p-cuadrado" viewBox="0 0 120 120">'
   '<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">'
@@ -26,16 +26,21 @@ circulo = ('<symbol id="p-circulo" viewBox="0 0 120 120">'
   '<circle cx="60" cy="60" r="5" fill="currentColor"/></symbol>')
 # Triangulo divino: triangulo con bandas horizontales y triangulo invertido liso en el centro
 segs = []
-for y in range(23, 98, 7):
-    hw = (y - 10) / 90 * 52 - 4.5
+# Bandas a paso constante, alineadas con el borde superior del triángulo
+# invertido (y=55) y con la base (y=101): 46/7 de separación en todo el dibujo.
+paso_t = 46 / 7
+for k in range(-7, 7):
+    y = 55 + k * paso_t
+    if k == 0: continue                       # ahí va el borde del triángulo invertido
+    hw = (y - 8) / 93 * 53 - 3                # medio ancho del triángulo exterior, con margen
     if hw <= 2: continue
     L, R = 60 - hw, 60 + hw
     if y > 55:
-        ihw = (100 - y) / 45 * 26 + 4.5
-        if L < 60 - ihw: segs.append(f'M{f(L)} {y}H{f(60 - ihw)}')
-        if 60 + ihw < R: segs.append(f'M{f(60 + ihw)} {y}H{f(R)}')
-    elif y < 51:
-        segs.append(f'M{f(L)} {y}H{f(R)}')
+        ihw = (101 - y) / 46 * 26 + 3         # medio ancho del triángulo invertido, con margen
+        if L < 60 - ihw: segs.append(f'M{f(L)} {f(y)}H{f(60 - ihw)}')
+        if 60 + ihw < R: segs.append(f'M{f(60 + ihw)} {f(y)}H{f(R)}')
+    else:
+        segs.append(f'M{f(L)} {f(y)}H{f(R)}')
 triangulo = ('<symbol id="p-triangulo" viewBox="0 0 120 120">'
   '<g fill="none" stroke="currentColor" stroke-linejoin="round">'
   '<path stroke-width="2.5" d="M60 8 113 101H7Z"/><path stroke-width="2.5" d="M34 55H86L60 101Z"/>'

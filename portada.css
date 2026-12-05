@@ -300,7 +300,9 @@ h2 {
 }
 /* El papel va detrás; encima solo sus sombras, en «multiplicar»: la tinta se oscurece en las facetas
    en sombra como sobre un papel arrugado, pero nunca se aclara ni pierde opacidad */
-[data-tema="papel"] body { position: relative; background: #f6f4ee url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; }
+[data-tema="papel"] { background: #f6f4ee url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; }
+/* el contenido (no el papel) se tuerce un poco con cada faceta, como la tinta sobre un pliegue */
+[data-tema="papel"] body { position: relative; background: transparent; filter: url("#papel-pliegue"); }
 [data-tema="papel"] body::after {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
   background: url("assets/papel/papel-sombra.svg") 0 0 / 900px 900px;

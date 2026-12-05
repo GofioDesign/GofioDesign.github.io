@@ -37,6 +37,13 @@ TEXTO = {
                tel="Téléphone", correo="E-mail", lugar="Tenerife, îles Canaries. Je parle espagnol, anglais, allemand et français."),
 }
 V_JS = "20261205b"
+# Prueba «papel y bic»: desplaza un poco lo que hay en la página según la inclinación de cada faceta
+# del papel (assets/papel/papel-relieve.svg, de papel.py). Solo se usa con [data-tema="papel"].
+FILTRO_PAPEL = ('<filter id="papel-pliegue" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" '
+                'x="0" y="0" width="4000" height="20000" color-interpolation-filters="sRGB">'
+                '<feImage href="assets/papel/papel-relieve.svg" x="0" y="0" width="900" height="900" preserveAspectRatio="none" result="m"/>'
+                '<feTile in="m" result="t"/>'
+                '<feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>')
 WA = "M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
 NOMBRE_LENGUA = {"es": "Español", "en": "English", "de": "Deutsch", "fr": "Français"}
 # Las pintaderas (símbolos SVG) salen de datos/symbols.txt, que escribe pintaderas.py
@@ -106,7 +113,8 @@ def aplicar(s, archivo):
     s = re.sub(r'(?<!<span aria-hidden="true">) (↗|→)</a>', r'<span aria-hidden="true"> \1</span></a>', s)
     s = re.sub(r'(</span>) ↗</a>', r'\1<span aria-hidden="true"> ↗</span></a>', s)
     # sprite de pintaderas al día en todas las páginas
-    sprite = '<svg class="sprite" aria-hidden="true" focusable="false">\n      ' + SIMBOLOS.replace("\n", "\n      ") + "\n    </svg>"
+    sprite = ('<svg class="sprite" aria-hidden="true" focusable="false">\n      ' + SIMBOLOS.replace("\n", "\n      ")
+              + "\n      " + FILTRO_PAPEL + "\n    </svg>")
     s = re.sub(r'<svg class="sprite" aria-hidden="true" focusable="false">.*?\n    </svg>', lambda m: sprite, s, count=1, flags=re.S)
     # script.js con versión, para que el botón nuevo no dependa de la caché
     s = re.sub(r'<script src="script\.js(\?v=[^"]*)?"></script>', '<script src="script.js?v=%s"></script>' % V_JS, s)
