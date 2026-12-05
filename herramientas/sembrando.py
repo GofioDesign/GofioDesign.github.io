@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import seo_lib
+import seo_lib, menu
 
 root = sys.argv[1]
 SIN_RED = "--sin-red" in sys.argv
@@ -295,7 +295,7 @@ def pagina(entradas, lang):
              '      </section>',
              '    </main>']
     resto = re.sub(r"    <main id=\"principal\">.*?</main>", lambda m: "\n".join(main), resto, count=1, flags=re.S)
-    return cab + "</head>" + resto
+    return menu.aplicar(cab + "</head>" + resto, t["file"])
 
 
 def rss(entradas):

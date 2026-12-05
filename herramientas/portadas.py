@@ -1,12 +1,12 @@
 import sys, io, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import seo_lib
+import seo_lib, menu
 root, symfile = sys.argv[1], sys.argv[2]
 GD = open(sys.argv[3], encoding="utf-8").read().strip()
 SYMBOLS = open(symfile, encoding="utf-8").read().strip()
 WA = "M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
 # Versiones para saltar la caché del navegador: súbelas al cambiar portada.css o los favicons
-V_CSS = "20261205"
+V_CSS = "20261205b"
 V_FAVICON = "20261122"
 GD_OLD = '<path d="M64 99.1887V171.876C27.0639 161.429 0 127.47 0 87.1886C0 42.6581 33.0758 5.85272 76 0V87.1886H38V99.1887H64Z"/><path d="M100 1.52588e-05C142.924 5.85274 176 42.6581 176 87.1887C176 131.719 142.924 168.525 100 174.377L100 1.52588e-05Z"/>'
 
@@ -28,7 +28,7 @@ PAGES = {
    hook="Proyectos y consultoría para la transformación ecosocial. Tecnología, diseño, agricultura y talleres, desde Tenerife.",
    cta="Escríbeme por WhatsApp", layerslabel="Tres capas de trabajo",
    layers=["Identidad e infraestructura digital", "Paisaje y territorio canario", "Gestión de activos y dinamización"],
-   h_proj="Proyectos reales", all="Ver los doce proyectos publicados y los que están en marcha",
+   h_proj="Proyectos reales", all="Ver todos los proyectos: publicados, en marcha y extensiones",
    h_serv="Qué hacemos",
    items=[[("Sistemas de marca", "Logotipos y branding para empresas en Canarias que buscan proyectar profesionalidad y raíces."),
            ("Redes de datos", "Instalación técnica y certificación de redes para oficinas, alojamientos y viviendas en la isla."),
@@ -53,7 +53,7 @@ PAGES = {
    hook="Projects and consultancy for eco-social change. Technology, design, farming and workshops, from Tenerife.",
    cta="Message me on WhatsApp", layerslabel="Three layers of work",
    layers=["Digital identity and infrastructure", "Canarian landscape and territory", "Asset management and community engagement"],
-   h_proj="Real projects", all="See the twelve published projects and those in progress",
+   h_proj="Real projects", all="See all projects: published, in progress and extensions",
    h_serv="What we do",
    items=[[("Brand systems", "Logos and branding for companies in the Canary Islands that want to project professionalism and roots."),
            ("Data networks", "Technical installation and certification of networks for offices, holiday lets and homes on the island."),
@@ -78,7 +78,7 @@ PAGES = {
    hook="Projekte und Beratung für den sozial-ökologischen Wandel. Technologie, Gestaltung, Landwirtschaft und Workshops, von Teneriffa aus.",
    cta="Schreiben Sie mir auf WhatsApp", layerslabel="Drei Arbeitsbereiche",
    layers=["Digitale Identität und Infrastruktur", "Kanarische Landschaft und Territorium", "Asset Management und Community-Engagement"],
-   h_proj="Echte Projekte", all="Alle zwölf veröffentlichten Projekte und die laufenden ansehen",
+   h_proj="Echte Projekte", all="Alle Projekte ansehen: veröffentlicht, laufend und Erweiterungen",
    h_serv="Was wir machen",
    items=[[("Markensysteme", "Logos und Branding für Unternehmen auf den Kanaren, die Professionalität und Verwurzelung zeigen wollen."),
            ("Datennetzwerke", "Technische Installation und Zertifizierung von Netzwerken für Büros, Ferienunterkünfte und Wohnungen auf der Insel."),
@@ -103,7 +103,7 @@ PAGES = {
    hook="Projets et conseil pour la transformation écosociale. Technologie, design, agriculture et ateliers, depuis Tenerife.",
    cta="Écrivez-moi sur WhatsApp", layerslabel="Trois domaines de travail",
    layers=["Identité numérique et infrastructure", "Paysage et territoire canarien", "Gestion d’actifs et dynamisation sociale"],
-   h_proj="Projets réels", all="Voir les douze projets publiés et ceux en cours",
+   h_proj="Projets réels", all="Voir tous les projets : publiés, en cours et extensions",
    h_serv="Ce que nous faisons",
    items=[[("Systèmes de marque", "Logos et image de marque pour les entreprises des Canaries qui veulent affirmer leur professionnalisme et leurs racines."),
            ("Réseaux de données", "Installation technique et certification de réseaux pour bureaux, hébergements touristiques et logements sur l’île."),
@@ -292,5 +292,5 @@ def page(lang):
 
 for l in ORDER:
     with io.open(root + "/" + PAGES[l]["file"], "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(page(l))
+        fh.write(menu.aplicar(page(l), PAGES[l]["file"]))
 print("ok")

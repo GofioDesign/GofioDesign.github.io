@@ -33,14 +33,15 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://gofiodesign.eu/sembrando.html#pagina","url":"https://gofiodesign.eu/sembrando.html","name":"Dónde estamos sembrando | Gofio Design","description":"Lo último de las webs y los procesos de Gofio Design: Macaronesico, Diez Claves, AYAREA, arte y trabajos en el territorio.","inLanguage":"es","primaryImageOfPage":"https://gofiodesign.eu/assets/og/inicio-es.png","isPartOf":{"@id":"https://gofiodesign.eu/#web"},"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"WebSite","@id":"https://gofiodesign.eu/#web","url":"https://gofiodesign.eu/","name":"Gofio Design","inLanguage":["es","en","de","fr"],"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"ProfessionalService","@id":"https://gofiodesign.eu/#estudio","name":"Gofio Design","url":"https://gofiodesign.eu/","logo":"https://gofiodesign.eu/assets/brand/icon-512.png","image":"https://gofiodesign.eu/assets/og/inicio-es.png","description":"Proyectos y consultoría para la transformación ecosocial desde Tenerife: tecnología, diseño, agricultura y talleres.","foundingDate":"2005","email":"hola@gofiodesign.eu","telephone":"+34623760960","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressRegion":"Canarias","addressCountry":"ES"},"areaServed":["Tenerife","Islas Canarias"],"knowsLanguage":["es","en","de","fr"]}]}</script>
 <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css?v=20261205" />
-    <link rel="stylesheet" href="interior.css?v=20261205b" />
+    <link rel="stylesheet" href="portada.css?v=20261205b" />
+    <link rel="stylesheet" href="interior.css?v=20261205c" />
     <link rel="icon" href="/favicon.ico?v=20261122" sizes="any" />
     <link rel="icon" href="/assets/brand/favicon.svg?v=20261122" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261122" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#8b421e" />
     <link rel="alternate" type="application/rss+xml" title="Dónde estamos sembrando (RSS)" href="https://gofiodesign.eu/sembrando.xml" />
+    <script>/*tema*/try{var t=localStorage.getItem("tema");if(t==="claro"||(!t&&matchMedia("(prefers-contrast: more)").matches))document.documentElement.dataset.tema="claro"}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#principal">Saltar al contenido</a>
@@ -66,8 +67,18 @@
         <a class="sello-gd" href="index.html" aria-label="Gofio Design, inicio">
           <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.125" stroke-linejoin="round"><circle cx="60" cy="60" r="56.5"/><circle cx="60" cy="60" r="48"/><path d="M60 12 66.81 3.912 71.487 13.395 80.035 7.172 82.307 17.498 92.096 13.501 91.83 24.071 102.291 22.534 99.503 32.733 110.028 33.743 104.881 42.979 114.858 46.479 107.65 54.214 116.5 60 107.65 65.786 114.858 73.521 104.881 77.021 110.028 86.257 99.503 87.267 102.291 97.466 91.83 95.929 92.096 106.499 82.307 102.502 80.035 112.828 71.487 106.605 66.81 116.088 60 108 53.19 116.088 48.513 106.605 39.965 112.828 37.693 102.502 27.904 106.499 28.17 95.929 17.709 97.466 20.497 87.267 9.972 86.257 15.119 77.021 5.142 73.521 12.35 65.786 3.5 60 12.35 54.214 5.142 46.479 15.119 42.979 9.972 33.743 20.497 32.733 17.709 22.534 28.17 24.071 27.904 13.501 37.693 17.498 39.965 7.172 48.513 13.395 53.19 3.912 60 12"/></g><path d="M57.5 18.137A41.938 41.938 0 0 0 57.5 101.863V57.75H36.531V66.25H49V91.576A33.438 33.438 0 0 1 57.5 26.656Z" fill="currentColor"/><path d="M66.75 22.922A37.688 37.688 0 0 1 66.75 97.078Z" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linejoin="miter"/></svg>
         </a>
+        <!-- menu -->
+        <nav class="nav-secciones" aria-label="Secciones">
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="proyectos.html">Proyectos</a></li>
+            <li><a href="index.html#h-servicios">Qué hacemos</a></li>
+            <li><a href="sembrando.html" aria-current="page">Dónde sembramos</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="boton-tema" aria-pressed="false" hidden>Fondo blanco</button>
+        <!-- /menu -->
         <nav class="nav-lenguas" aria-label="Navegación">
-          <a class="volver" href="index.html">← Inicio</a>
           <a href="sembrando.html" hreflang="es" aria-current="page">ES</a>
           <span class="punto" aria-hidden="true">·</span>
           <a href="sowing.html" hreflang="en" lang="en">EN</a>
@@ -192,7 +203,7 @@
       <div id="email-placeholder"></div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261205"></script>
     <noscript
       ><iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-55DKZ9C5"

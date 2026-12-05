@@ -113,3 +113,8 @@
 .sembrado-entrada h3 { margin: 0.45rem 0 0; font-size: 1.25rem; line-height: 1.3; color: var(--crema-viva); text-wrap: balance; }
 .sembrado-entrada h3 a { color: inherit; }
 .sembrado-entrada h3 + p { margin: 0.6rem 0 0; max-width: 62ch; line-height: 1.7; }
+
+/* Fondo blanco: las muestras del kit conservan los colores de la marca */
+[data-tema="claro"] .pieza-vista { background: #8b421e; }
+[data-tema="claro"] .pieza-clara { background: #efe4cf; }
+[data-tema="claro"] .sello-uso pre { border: 1px solid #1a1a1a; }
