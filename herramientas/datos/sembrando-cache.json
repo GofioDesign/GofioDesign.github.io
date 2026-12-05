@@ -1,0 +1,138 @@
+{
+ "diezclaves": [
+  {
+   "fecha": "2026-12-03",
+   "resumen": {
+    "es": "La verificación en dos pasos frena muchos robos, pero no todos sus métodos resisten una web falsa. Conoce sus límites y elige el que no se deja engañar."
+   },
+   "titulo": {
+    "es": "Diez claves: verificación en dos pasos y phishing"
+   },
+   "url": "https://diezclaves.com/articulos/fraudes/verificacion-dos-pasos-phishing.html"
+  },
+  {
+   "fecha": "2026-12-03",
+   "resumen": {
+    "es": "Un correo con tu factura de siempre y un número de cuenta nuevo puede desviar tu pago. Confirma cualquier cambio por teléfono antes de transferir."
+   },
+   "titulo": {
+    "es": "Diez claves contra facturas falsas y cambios de cuenta"
+   },
+   "url": "https://diezclaves.com/articulos/fraudes/facturas-falsas-cambio-cuenta.html"
+  },
+  {
+   "fecha": "2026-12-03",
+   "resumen": {
+    "es": "Una web falsa puede copiar el logotipo, los colores y hasta el candado. Aprende a leer la dirección y a llegar tú a la página de verdad."
+   },
+   "titulo": {
+    "es": "Diez claves para detectar enlaces y webs falsas"
+   },
+   "url": "https://diezclaves.com/articulos/fraudes/enlaces-webs-falsas.html"
+  },
+  {
+   "fecha": "2026-12-03",
+   "resumen": {
+    "es": "Escribir la contraseña en una página falsa tiene arreglo si actúas pronto. Cámbiala por un camino seguro, echa a quien entró y revisa lo que pudo tocar."
+   },
+   "titulo": {
+    "es": "Diez claves si diste tu contraseña en una web falsa"
+   },
+   "url": "https://diezclaves.com/articulos/fraudes/contrasena-web-falsa.html"
+  }
+ ],
+ "juanalbglz": [
+  {
+   "fecha": "2026-10-27",
+   "resumen": {
+    "es": "Por qué he rehecho esta web como código abierto, sin cookies ni analítica, y con un blog."
+   },
+   "titulo": {
+    "es": "Una web propia, sin rastreadores"
+   },
+   "url": "https://juanalbglz.eu/blog/nueva-web/"
+  }
+ ],
+ "macaronesico": [
+  {
+   "fecha": "2026-11-30",
+   "resumen": {
+    "es": "Hemos cruzado el voto al Congreso de 2023 y de 2026 en las 1.420 secciones censales de Canarias con la renta y la población que publica el INE. La derecha ganó terreno en casi todas, pero más en los barrios con menos…"
+   },
+   "titulo": {
+    "es": "Barrio a barrio: dónde creció la derecha en Canarias entre el 23J y el 29N"
+   },
+   "url": "https://macaronesico.com/canarias/voto-renta-secciones-canarias/"
+  },
+  {
+   "fecha": "2026-11-23",
+   "resumen": {
+    "es": "La competitividad fiscal no explica por sí sola qué reciben las personas: contrastamos el ranking de Visual Capitalist con recaudación, bienestar, deuda y acceso a servicios."
+   },
+   "titulo": {
+    "es": "¿Los mejores países para pagar impuestos o para vivir?"
+   },
+   "url": "https://macaronesico.com/internacional/impuestos-estado-bienestar-ocde/"
+  },
+  {
+   "fecha": "2026-09-29",
+   "resumen": {
+    "es": "Antes de impuestos, cada litro cuesta en Canarias más que en la Península y Baleares: 0,12 € la gasolina 95, 0,15 € la 98 y 0,10 € el diésel. Entre los tres, más de 140 millones de euros al año. No hemos encontrado…"
+   },
+   "titulo": {
+    "es": "Más de 140 millones al año: lo que pagamos de más por el combustible en Canarias antes de impuestos"
+   },
+   "url": "https://macaronesico.com/canarias/sobreprecio-gasolina-canarias/"
+  },
+  {
+   "fecha": "2026-09-26",
+   "resumen": {
+    "es": "En 2024 y en 2026, con las mismas preguntas, los jóvenes de Canarias dijeron lo mismo sobre el turismo: reconocen lo que aporta, pero no quieren más. El mensaje institucional sigue centrado en lo que suma. Es hora de…"
+   },
+   "titulo": {
+    "es": "Dos encuestas, la misma respuesta"
+   },
+   "url": "https://macaronesico.com/canarias/dos-encuestas-la-misma-respuesta/"
+  },
+  {
+   "fecha": "2026-09-26",
+   "resumen": {
+    "es": "La encuesta oficial del ISTAC incluye 18 frases a favor del turismo. Más de la mitad de los mayores de 55 años apoya 14; de los jóvenes de 18 a 34, solo 7. Detrás hay algo más que una opinión sobre el turismo: una…"
+   },
+   "titulo": {
+    "es": "El turismo suspende entre los jóvenes de Canarias"
+   },
+   "url": "https://macaronesico.com/canarias/fractura-generacional-encuesta-turismo-canarias/"
+  },
+  {
+   "fecha": "2026-09-26",
+   "resumen": {
+    "es": "La primera encuesta oficial del ISTAC sobre el turismo, de 2024, ya mostraba la brecha entre generaciones. De 18 frases a favor del turismo, más de la mitad de los mayores de 55 años apoyaba 14; de los jóvenes de 18 a…"
+   },
+   "titulo": {
+    "es": "En 2024 el turismo ya suspendía entre los jóvenes de Canarias"
+   },
+   "url": "https://macaronesico.com/canarias/encuesta-turismo-2024-istac/"
+  },
+  {
+   "fecha": "2026-03-18",
+   "resumen": {
+    "es": "En marzo, Felipe VI reconoció que en la conquista de América «hubo mucho abuso». Feijóo respondió que examinar hoy el siglo XV «es un disparate». En Canarias, donde la conquista empezó antes, el contexto no sirve para…"
+   },
+   "titulo": {
+    "es": "El derecho al contexto: la Conquista, vista desde Canarias"
+   },
+   "url": "https://macaronesico.com/internacional/el-derecho-al-contexto-historico-o-como-se-fabrica-la-inocencia-desde-arriba/"
+  },
+  {
+   "fecha": "2026-01-04",
+   "resumen": {
+    "es": "Un taller para hacer en casa o en clase. Abrimos el congelador, leemos las etiquetas y convertimos lo que hay dentro en un mapa o un collage. Así se ve la cadena global que llega hasta una cocina de Canarias, y qué…"
+   },
+   "titulo": {
+    "es": "Retrato de la máquina extractivista: el mapa del congelador"
+   },
+   "url": "https://macaronesico.com/taller/retrato-de-la-maquina-extractivista/"
+  }
+ ]
+}

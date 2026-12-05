@@ -1,0 +1,74 @@
+[
+ {
+  "fecha": "2026-12-02",
+  "proyecto": "AYAREA",
+  "web": "https://ayarea.com/",
+  "url": "https://ayarea.com/",
+  "titulo": {
+   "es": "Viaje de autor a Glastonbury, otoño de 2027",
+   "en": "Author-led journey to Glastonbury, autumn 2027"
+  },
+  "resumen": {
+   "es": "Cuatro noches con guía y acompañamiento de coaching psico-espiritual. Ya se puede pedir información, sin reserva ni pago.",
+   "en": "Four nights with a guide and psycho-spiritual coaching. You can now ask for information, with no booking or payment."
+  }
+ },
+ {
+  "fecha": "2026-11-22",
+  "proyecto": "Extensiones para Chrome",
+  "web": "https://gofiodesign.eu/extensiones.html",
+  "url": "https://chromewebstore.google.com/detail/fhajebegoleecljdhfokiokejdkalhji",
+  "titulo": {
+   "es": "Dezombify: ver solo a quien sigues",
+   "en": "Dezombify: see only who you follow",
+   "de": "Dezombify: nur sehen, wem du folgst",
+   "fr": "Dezombify : ne voir que ceux que vous suivez"
+  },
+  "resumen": {
+   "es": "Extensión gratuita que oculta recomendaciones, tendencias y promocionados en X, YouTube, Instagram, Facebook, TikTok y otras redes. Sin recogida de datos.",
+   "en": "Free extension that hides recommendations, trends and promoted posts on X, YouTube, Instagram, Facebook, TikTok and other networks. No data collection.",
+   "de": "Kostenlose Erweiterung, die Empfehlungen, Trends und Werbung auf X, YouTube, Instagram, Facebook, TikTok und anderen Netzwerken ausblendet. Ohne Datenerfassung.",
+   "fr": "Extension gratuite qui masque recommandations, tendances et contenus sponsorisés sur X, YouTube, Instagram, Facebook, TikTok et d’autres réseaux. Sans collecte de données."
+  }
+ },
+ {
+  "fecha": "2026-11-22",
+  "proyecto": "Extensiones para Chrome",
+  "web": "https://gofiodesign.eu/extensiones.html",
+  "url": "https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap",
+  "titulo": {
+   "es": "IA → PDF: conversaciones con IA, limpias en PDF",
+   "en": "AI → PDF: clean PDFs of AI conversations",
+   "de": "KI → PDF: KI-Gespräche sauber als PDF",
+   "fr": "IA → PDF : des conversations avec l’IA, propres en PDF"
+  },
+  "resumen": {
+   "es": "Extensión gratuita para guardar chats de ChatGPT, Claude, Gemini, Copilot y otras IAs sin menús ni barras, con código, tablas y fórmulas. Sin recogida de datos.",
+   "en": "Free extension to save chats from ChatGPT, Claude, Gemini, Copilot and other AIs without menus or sidebars, keeping code, tables and formulas. No data collection.",
+   "de": "Kostenlose Erweiterung, um Chats aus ChatGPT, Claude, Gemini, Copilot und anderen KIs ohne Menüs und Leisten zu speichern, mit Code, Tabellen und Formeln. Ohne Datenerfassung.",
+   "fr": "Extension gratuite pour enregistrer les échanges avec ChatGPT, Claude, Gemini, Copilot et d’autres IA sans menus ni barres, avec code, tableaux et formules. Sans collecte de données."
+  }
+ },
+ {
+  "fecha": "2026-12-05",
+  "proyecto": "La Alpispa",
+  "web": "https://alpispa.org.es/",
+  "url": null,
+  "publicado": false,
+  "titulo": {
+   "es": "La Alpispa: lo que el sol y la sal nos enseñaron"
+  },
+  "resumen": {}
+ },
+ {
+  "fecha": "2026-12-05",
+  "proyecto": "Gofio Design",
+  "web": "https://gofiodesign.eu/",
+  "url": null,
+  "publicado": false,
+  "titulo": {
+   "es": "Por qué no te enseñamos obras terminadas"
+  },
+  "resumen": {}
+ }
+]
