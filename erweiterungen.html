@@ -21,14 +21,14 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css?v=20261205m" />
+    <link rel="stylesheet" href="portada.css?v=20261205r" />
     <link rel="stylesheet" href="interior.css?v=20261205e" />
     <link rel="icon" href="/favicon.ico?v=20261122" sizes="any" />
     <link rel="icon" href="/assets/brand/favicon.svg?v=20261122" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261122" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#8b421e" />
-    <script>/*tema*/try{var r=document.documentElement,m=/[?&]tema=(claro|papel|liso|oscuro)/.exec(location.search),t=m?m[1]:localStorage.getItem("tema");if(!t&&matchMedia("(prefers-contrast: more)").matches)t="claro";if(t==="claro"||t==="papel")r.dataset.tema=t;else if(t==="liso"){r.dataset.tema="papel";r.dataset.liso=""}}catch(e){}</script>
+    <script>/*tema*/try{var r=document.documentElement,q=location.search,c=(/[?&]color=(oscuro|claro)/.exec(q)||[])[1]||localStorage.getItem("color")||"claro",x=(/[?&]textura=(arrugado|liso)/.exec(q)||[])[1]||localStorage.getItem("textura")||(matchMedia("(prefers-contrast: more)").matches?"liso":"arrugado");if(c==="claro")r.dataset.tema="papel";if(x==="liso")r.dataset.liso="";var z=localStorage.getItem("texto");if(z&&z!=="normal")r.dataset.texto=z}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#principal">Zum Inhalt springen</a>
@@ -72,13 +72,23 @@
           </ul>
         </nav>
         <details class="selector-fondo" hidden>
-          <summary>Hintergrund</summary>
-          <fieldset aria-label="Hintergrund">
-            <label><input type="radio" name="fondo" value="oscuro"> Dunkel</label>
-            <label><input type="radio" name="fondo" value="claro"> Hell</label>
-            <label><input type="radio" name="fondo" value="papel"> Papier</label>
-            <label><input type="radio" name="fondo" value="liso"> Glatt</label>
-          </fieldset>
+          <summary>Barrierefreiheit</summary>
+          <div class="selector-fondo-panel">
+            <fieldset><legend>Ton</legend>
+              <label><input type="radio" name="color" value="oscuro"> Dunkel</label>
+              <label><input type="radio" name="color" value="claro"> Hell</label>
+            </fieldset>
+            <fieldset><legend>Textur</legend>
+              <label><input type="radio" name="textura" value="arrugado"> Zerknittert</label>
+              <label><input type="radio" name="textura" value="liso"> Glatt</label>
+            </fieldset>
+            <fieldset><legend>Schriftgröße</legend>
+              <label><input type="radio" name="texto" value="pequeno"> Klein</label>
+              <label><input type="radio" name="texto" value="normal"> Normal</label>
+              <label><input type="radio" name="texto" value="grande"> Groß</label>
+              <label><input type="radio" name="texto" value="muy-grande"> Sehr groß</label>
+            </fieldset>
+          </div>
         </details>
         <!-- /menu -->
         <nav class="nav-lenguas" aria-label="Navigation">
@@ -164,7 +174,7 @@
       </p>
     </footer>
 
-    <script src="script.js?v=20261205c"></script>
+    <script src="script.js?v=20261205e"></script>
     <noscript
       ><iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-55DKZ9C5"

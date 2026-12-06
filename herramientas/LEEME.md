@@ -83,9 +83,9 @@ python -I herramientas/sembrando.py "$PWD"            # descarga y escribe
 python -I herramientas/sembrando.py "$PWD" --sin-red  # solo caché y entradas a mano
 ```
 
-## Menú de secciones y selector de fondo
+## Menú de secciones y menú «Accesibilidad»
 
-`menu.py` escribe en todas las páginas el menú (Inicio, Proyectos, Qué hacemos, Dónde sembramos) y el selector «Fondo» (Oscuro, Claro, Papel arrugado y Liso, que son los colores del papel sin textura; se guarda en localStorage «tema» y se puede forzar con `?tema=`), entre `<!-- menu -->` y `<!-- /menu -->`, más un script mínimo en `<head>` que aplica el tema guardado antes de pintar. `portadas.py`, `proyectos_i18n.py` y `sembrando.py` lo llaman solos; para las páginas hechas a mano (extensiones, kit, privacidad):
+`menu.py` escribe en todas las páginas el menú (Inicio, Proyectos, Qué hacemos, Dónde sembramos) y el menú «Accesibilidad» (color Oscuro/Claro, textura Arrugado/Liso y tamaño del texto; por defecto Claro y Arrugado; se guarda en localStorage «color», «textura» y «texto»; ?color= y ?textura= lo fuerzan), entre `<!-- menu -->` y `<!-- /menu -->`, más un script mínimo en `<head>` que aplica el tema guardado antes de pintar. `portadas.py`, `proyectos_i18n.py` y `sembrando.py` lo llaman solos; para las páginas hechas a mano (extensiones, kit, privacidad):
 
 ```sh
 python -I herramientas/menu.py "$PWD"

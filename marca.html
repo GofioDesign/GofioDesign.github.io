@@ -25,14 +25,14 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gofiodesign.eu/marca.html#pagina","url":"https://gofiodesign.eu/marca.html","name":"Kit de marca | Gofio Design","description":"Logotipo pintadera, título, sello «Un proyecto Gofio Design» y normas de uso de Gofio Design, en SVG.","inLanguage":"es","primaryImageOfPage":"https://gofiodesign.eu/assets/og/marca.png","isPartOf":{"@id":"https://gofiodesign.eu/#web"},"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"WebSite","@id":"https://gofiodesign.eu/#web","url":"https://gofiodesign.eu/","name":"Gofio Design","inLanguage":["es","en","de","fr"],"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"ProfessionalService","@id":"https://gofiodesign.eu/#estudio","name":"Gofio Design","url":"https://gofiodesign.eu/","logo":"https://gofiodesign.eu/assets/brand/icon-512.png","image":"https://gofiodesign.eu/assets/og/inicio-es.png","description":"Proyectos y consultoría para la transformación ecosocial desde Tenerife: tecnología, diseño, agricultura y talleres.","foundingDate":"2005","email":"hola@gofiodesign.eu","telephone":"+34623760960","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressRegion":"Canarias","addressCountry":"ES"},"areaServed":["Tenerife","Islas Canarias"],"knowsLanguage":["es","en","de","fr"]}]}</script>
 <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css?v=20261205m" />
+    <link rel="stylesheet" href="portada.css?v=20261205r" />
     <link rel="stylesheet" href="interior.css?v=20261205e" />
     <link rel="icon" href="/favicon.ico?v=20261122" sizes="any" />
     <link rel="icon" href="/assets/brand/favicon.svg?v=20261122" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261122" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#8b421e" />
-    <script>/*tema*/try{var r=document.documentElement,m=/[?&]tema=(claro|papel|liso|oscuro)/.exec(location.search),t=m?m[1]:localStorage.getItem("tema");if(!t&&matchMedia("(prefers-contrast: more)").matches)t="claro";if(t==="claro"||t==="papel")r.dataset.tema=t;else if(t==="liso"){r.dataset.tema="papel";r.dataset.liso=""}}catch(e){}</script>
+    <script>/*tema*/try{var r=document.documentElement,q=location.search,c=(/[?&]color=(oscuro|claro)/.exec(q)||[])[1]||localStorage.getItem("color")||"claro",x=(/[?&]textura=(arrugado|liso)/.exec(q)||[])[1]||localStorage.getItem("textura")||(matchMedia("(prefers-contrast: more)").matches?"liso":"arrugado");if(c==="claro")r.dataset.tema="papel";if(x==="liso")r.dataset.liso="";var z=localStorage.getItem("texto");if(z&&z!=="normal")r.dataset.texto=z}catch(e){}</script>
   </head>
   <body>
     <a class="skip-link" href="#principal">Saltar al contenido</a>
@@ -75,13 +75,23 @@
           </ul>
         </nav>
         <details class="selector-fondo" hidden>
-          <summary>Fondo</summary>
-          <fieldset aria-label="Fondo">
-            <label><input type="radio" name="fondo" value="oscuro"> Oscuro</label>
-            <label><input type="radio" name="fondo" value="claro"> Claro</label>
-            <label><input type="radio" name="fondo" value="papel"> Papel</label>
-            <label><input type="radio" name="fondo" value="liso"> Liso</label>
-          </fieldset>
+          <summary>Accesibilidad</summary>
+          <div class="selector-fondo-panel">
+            <fieldset><legend>Color</legend>
+              <label><input type="radio" name="color" value="oscuro"> Oscuro</label>
+              <label><input type="radio" name="color" value="claro"> Claro</label>
+            </fieldset>
+            <fieldset><legend>Textura</legend>
+              <label><input type="radio" name="textura" value="arrugado"> Arrugado</label>
+              <label><input type="radio" name="textura" value="liso"> Liso</label>
+            </fieldset>
+            <fieldset><legend>Tamaño del texto</legend>
+              <label><input type="radio" name="texto" value="pequeno"> Pequeño</label>
+              <label><input type="radio" name="texto" value="normal"> Normal</label>
+              <label><input type="radio" name="texto" value="grande"> Grande</label>
+              <label><input type="radio" name="texto" value="muy-grande"> Muy grande</label>
+            </fieldset>
+          </div>
         </details>
         <!-- /menu -->
         <nav class="nav-lenguas" aria-label="Navegación">
@@ -265,7 +275,7 @@
       </p>
     </footer>
 
-    <script src="script.js?v=20261205c"></script>
+    <script src="script.js?v=20261205e"></script>
     <script>
       document.querySelectorAll(".boton-copiar").forEach(function (b) {
         b.addEventListener("click", function () {

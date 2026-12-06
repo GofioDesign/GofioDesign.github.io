@@ -60,6 +60,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* Tamaño del texto (menú Accesibilidad): todo va en rem, así que basta con escalar la raíz */
+:root[data-texto="pequeno"] { font-size: 87.5%; }
+:root[data-texto="grande"] { font-size: 118.75%; }
+:root[data-texto="muy-grande"] { font-size: 137.5%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -271,11 +275,14 @@ h2 {
 .selector-fondo summary::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.15em) rotate(45deg); }
 .selector-fondo[open] summary::after { transform: translateY(0.1em) rotate(-135deg); }
 .selector-fondo summary:hover { background: var(--crema); color: var(--barro); }
-.selector-fondo fieldset {
+.selector-fondo-panel {
   position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20;
-  min-width: 10rem; margin: 0; padding: 0.4rem;
+  min-width: 12rem; max-height: calc(100vh - 8rem); overflow-y: auto; padding: 0.4rem;
   background: var(--barro); border: 2px solid var(--crema); border-radius: 0.6rem;
 }
+.selector-fondo fieldset { margin: 0; padding: 0; border: 0; }
+.selector-fondo fieldset + fieldset { margin-top: 0.5rem; }
+.selector-fondo legend { padding: 0.2rem 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--crema); }
 .selector-fondo label {
   display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 0.6rem;
   color: var(--crema); font-weight: 600; cursor: pointer; border-radius: 0.4rem;
@@ -309,7 +316,7 @@ h2 {
 [data-tema="claro"] .selector-fondo summary:hover { color: #ffffff; }
 [data-tema="claro"] .selector-fondo label:hover { background: #ededed; }
 
-/* ---------- Fondo «papel» (arrugado) y «liso» (mismos colores sin textura): marfil, texto en bic azul, pintaderas en bic rojo ---------- */
+/* ---------- Color «claro» (data-tema="papel"): marfil, texto en bic azul, pintaderas en bic rojo ---------- */
 :root[data-tema="papel"] {
   --barro: #f6f4ee;
   --barro-hondo: #f6f4ee;
@@ -322,17 +329,21 @@ h2 {
 }
 /* El papel va detrás; encima solo sus sombras, en «multiplicar»: la tinta se oscurece en las facetas
    en sombra como sobre un papel arrugado, pero nunca se aclara ni pierde opacidad */
-[data-tema="papel"]:not([data-liso]) { background: #f2f0ea url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; }
 /* el contenido (no el papel) se tuerce un poco con cada faceta, como la tinta sobre un pliegue */
 /* el papel va en el body (dentro del filtro) para que las capas de luz y sombra tengan con qué mezclarse */
-[data-tema="papel"]:not([data-liso]) body { position: relative; min-height: 100vh; background: #f2f0ea url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; filter: url("#papel-pliegue"); }
-[data-tema="papel"]:not([data-liso]) body::after {
+/* «arrugado» (por defecto) vale con los dos colores: el contenido se tuerce con cada faceta y encima van
+   las sombras (multiply) y las luces (screen); en claro, además, el papel con sus pliegues */
+:root { background: var(--barro); }  /* con fondo propio en html, el del body no se va al lienzo y se queda dentro del filtro */
+:root:not([data-liso]) body { position: relative; min-height: 100vh; background: var(--barro); filter: url("#papel-pliegue"); }
+[data-tema="papel"]:not([data-liso]) body { background: #f2f0ea url("assets/papel/papel-fondo.svg") 0 0 / 900px 900px; }
+:root:not([data-liso]) body::after {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
   background: url("assets/papel/papel-sombra.svg") 0 0 / 900px 900px;
   mix-blend-mode: multiply;
 }
 /* y las luces de las facetas, en «trama» (screen): aclaran igual el papel, la tinta y las capturas */
-[data-tema="papel"]:not([data-liso]) body::before {
+:root:not([data-tema="papel"]):not([data-liso]) body::before { opacity: 0.45; }  /* sobre barro las luces pesan más */
+:root:not([data-liso]) body::before {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
   background: url("assets/papel/papel-luz.svg") 0 0 / 900px 900px;
   mix-blend-mode: screen;

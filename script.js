@@ -14,19 +14,19 @@ document.addEventListener("DOMContentLoaded", function () {
     container.innerHTML = `<a href="mailto:${email}" class="contact-link">${email}</a>`;
   }
 
-  // 3. FONDO (oscuro, claro, papel, liso): se aplica en <head> antes de pintar; aquí solo el selector
+  // 3. ACCESIBILIDAD: color (oscuro | claro), textura (arrugado | liso) y tamaño del texto. Se aplica en <head> antes de pintar;
+  // aquí solo el selector, que lo cambia y lo guarda
   const selectorFondo = document.querySelector(".selector-fondo");
   if (selectorFondo) {
     const raiz = document.documentElement;
-    const actual = () => raiz.dataset.tema === "papel" ? ("liso" in raiz.dataset ? "liso" : "papel") : (raiz.dataset.tema || "oscuro");
-    const radios = selectorFondo.querySelectorAll('input[name="fondo"]');
-    radios.forEach(function (r) {
-      r.checked = r.value === actual();
+    const actual = { color: raiz.dataset.tema === "papel" ? "claro" : "oscuro", textura: "liso" in raiz.dataset ? "liso" : "arrugado", texto: raiz.dataset.texto || "normal" };
+    selectorFondo.querySelectorAll('input[type="radio"]').forEach(function (r) {
+      r.checked = actual[r.name] === r.value;
       r.addEventListener("change", function () {
-        delete raiz.dataset.tema; delete raiz.dataset.liso;
-        if (r.value === "claro" || r.value === "papel") raiz.dataset.tema = r.value;
-        else if (r.value === "liso") { raiz.dataset.tema = "papel"; raiz.dataset.liso = ""; }
-        try { localStorage.setItem("tema", r.value); } catch (e) {}
+        if (r.name === "color") { if (r.value === "claro") raiz.dataset.tema = "papel"; else delete raiz.dataset.tema; }
+        else if (r.name === "texto") { if (r.value === "normal") delete raiz.dataset.texto; else raiz.dataset.texto = r.value; }
+        else if (r.value === "liso") raiz.dataset.liso = ""; else delete raiz.dataset.liso;
+        try { localStorage.setItem(r.name, r.value); } catch (e) {}
       });
     });
     selectorFondo.hidden = false;

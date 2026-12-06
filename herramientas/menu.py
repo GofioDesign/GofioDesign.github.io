@@ -23,20 +23,20 @@ INICIO = {"es": "index.html", "en": "en.html", "de": "de.html", "fr": "fr.html"}
 PROY = {"es": "proyectos.html", "en": "projects.html", "de": "projekte.html", "fr": "projets.html"}
 SEMB = {"es": "sembrando.html", "en": "sowing.html", "de": "aussaat.html", "fr": "semailles.html"}
 TEXTO = {
-    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Fondo", temas=("Oscuro", "Claro", "Papel", "Liso"),
+    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Accesibilidad", texto=("Tamaño del texto", "Pequeño", "Normal", "Grande", "Muy grande"), color=("Color", "Oscuro", "Claro"), textura=("Textura", "Arrugado", "Liso"),
                lead="Cuéntame qué necesitas. Te respondo en persona, desde Tenerife.", wa="Escríbeme por WhatsApp",
                tel="Teléfono", correo="Correo", lugar="Tenerife, Canarias. Hablo español, inglés, alemán y francés."),
-    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="Background", temas=("Dark", "Light", "Paper", "Plain"),
+    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="Accessibility", texto=("Text size", "Small", "Normal", "Large", "Extra large"), color=("Tone", "Dark", "Light"), textura=("Texture", "Crumpled", "Plain"),
                lead="Tell me what you need. I reply in person, from Tenerife.", wa="Message me on WhatsApp",
                tel="Phone", correo="Email", lugar="Tenerife, Canary Islands. I speak Spanish, English, German and French."),
-    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Hintergrund", temas=("Dunkel", "Hell", "Papier", "Glatt"),
+    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Barrierefreiheit", texto=("Schriftgröße", "Klein", "Normal", "Groß", "Sehr groß"), color=("Ton", "Dunkel", "Hell"), textura=("Textur", "Zerknittert", "Glatt"),
                lead="Erzählen Sie mir, was Sie brauchen. Ich antworte persönlich, von Teneriffa aus.", wa="Schreiben Sie mir auf WhatsApp",
                tel="Telefon", correo="E-Mail", lugar="Teneriffa, Kanarische Inseln. Ich spreche Spanisch, Englisch, Deutsch und Französisch."),
-    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Fond", temas=("Sombre", "Clair", "Papier", "Uni"),
+    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Accessibilité", texto=("Taille du texte", "Petite", "Normale", "Grande", "Très grande"), color=("Ton", "Sombre", "Clair"), textura=("Texture", "Froissé", "Lisse"),
                lead="Dites-moi ce dont vous avez besoin. Je réponds en personne, depuis Tenerife.", wa="Écrivez-moi sur WhatsApp",
                tel="Téléphone", correo="E-mail", lugar="Tenerife, îles Canaries. Je parle espagnol, anglais, allemand et français."),
 }
-V_JS = "20261205c"
+V_JS = "20261205e"
 # Prueba «papel y bic»: desplaza un poco lo que hay en la página según la inclinación de cada faceta
 # del papel (assets/papel/papel-relieve.svg, de papel.py). Solo se usa con [data-tema="papel"].
 FILTRO_PAPEL = ('<filter id="papel-pliegue" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" '
@@ -48,12 +48,16 @@ WA = "M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0
 NOMBRE_LENGUA = {"es": "Español", "en": "English", "de": "Deutsch", "fr": "Français"}
 # Las pintaderas (símbolos SVG) salen de datos/symbols.txt, que escribe pintaderas.py
 SIMBOLOS = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "symbols.txt"), encoding="utf-8").read().strip()
-# Tema guardado, o fondo blanco si el sistema pide más contraste y no se ha elegido nada
-# Fondos: oscuro (sin data-tema), claro, papel (arrugado) y liso (colores del papel sin textura:
-# data-tema="papel" + data-liso). ?tema=… en la URL manda sobre lo guardado, sin guardarlo.
-CABEZA = ("<script>/*tema*/try{var r=document.documentElement,m=/[?&]tema=(claro|papel|liso|oscuro)/.exec(location.search),"
-          "t=m?m[1]:localStorage.getItem(\"tema\");if(!t&&matchMedia(\"(prefers-contrast: more)\").matches)t=\"claro\";"
-          "if(t===\"claro\"||t===\"papel\")r.dataset.tema=t;else if(t===\"liso\"){r.dataset.tema=\"papel\";r.dataset.liso=\"\"}}catch(e){}</script>")
+# Fondo en dos ejes, guardados en localStorage: «color» (oscuro | claro) y «textura» (arrugado | liso).
+# Por defecto, claro y arrugado; si el sistema pide más contraste y no se ha elegido nada, liso.
+# Claro = data-tema="papel" (marfil, bic azul y rojo); liso = data-liso. ?color= y ?textura= en la URL
+# mandan sobre lo guardado, sin guardarlo. «texto» (pequeno | normal | grande | muy-grande) escala la letra.
+CABEZA = ("<script>/*tema*/try{var r=document.documentElement,q=location.search,"
+          "c=(/[?&]color=(oscuro|claro)/.exec(q)||[])[1]||localStorage.getItem(\"color\")||\"claro\","
+          "x=(/[?&]textura=(arrugado|liso)/.exec(q)||[])[1]||localStorage.getItem(\"textura\")||"
+          "(matchMedia(\"(prefers-contrast: more)\").matches?\"liso\":\"arrugado\");"
+          "if(c===\"claro\")r.dataset.tema=\"papel\";if(x===\"liso\")r.dataset.liso=\"\";"
+          "var z=localStorage.getItem(\"texto\");if(z&&z!==\"normal\")r.dataset.texto=z}catch(e){}</script>")
 
 
 def bloque(lang, actual, sangria="        "):
@@ -68,10 +72,15 @@ def bloque(lang, actual, sangria="        "):
     L += ["  </ul>", "</nav>",
           '<details class="selector-fondo" hidden>',
           '  <summary>%s</summary>' % t["tema"],
-          '  <fieldset aria-label="%s">' % t["tema"]]
-    for valor, txt in zip(("oscuro", "claro", "papel", "liso"), t["temas"]):
-        L.append('    <label><input type="radio" name="fondo" value="%s"> %s</label>' % (valor, txt))
-    L += ["  </fieldset>", "</details>",
+          '  <div class="selector-fondo-panel">']
+    for nombre, valores in (("color", ("oscuro", "claro")), ("textura", ("arrugado", "liso")),
+                            ("texto", ("pequeno", "normal", "grande", "muy-grande"))):
+        titulo, *textos = t[nombre]
+        L.append('    <fieldset><legend>%s</legend>' % titulo)
+        for valor, txt in zip(valores, textos):
+            L.append('      <label><input type="radio" name="%s" value="%s"> %s</label>' % (nombre, valor, txt))
+        L.append('    </fieldset>')
+    L += ["  </div>", "</details>",
           "<!-- /menu -->"]
     return "\n".join(sangria + x for x in L) + "\n"
 
