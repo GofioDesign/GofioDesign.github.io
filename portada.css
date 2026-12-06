@@ -416,6 +416,12 @@ h2 {
   .capas a { padding-inline: 0; }
   .nav-lenguas { display: none; }
   .lenguas-movil { display: block; margin-left: auto; }
+  /* Accesibilidad queda junto al logo: su panel se abre a lo ancho de la cabecera, bajo la primera fila,
+     para que no se salga de la pantalla por ningún lado */
+  .barra { position: relative; }
+  .selector-fondo { position: static; }
+  .selector-fondo-panel { left: 0; right: 0; top: calc(1rem + 3.5rem + 0.4rem); width: auto; max-width: none; }
+  .selector-fondo .segmentos > label { padding-inline: 0.5rem; }
   .pintadera { width: 60px; height: 60px; }
   .azulejos { grid-template-columns: 1fr; max-width: 32rem; }
 }
