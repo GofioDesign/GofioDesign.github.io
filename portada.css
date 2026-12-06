@@ -138,6 +138,8 @@ img { height: auto; }
   letter-spacing: 0.02em; color: var(--crema-viva);
   text-transform: uppercase;
 }
+/* «GOFIO DESIGN» rayado a bolígrafo (SVG de herramientas/titulo_boli.py): misma altura de mayúscula que Poiret One */
+.titulo-boli svg { width: min(100%, calc(0.854em * 636 / 82)); height: auto; margin-block: 0.1em; overflow: visible; }
 .lema {
   grid-column: 1 / -1; margin: -0.6rem 0 0;
   font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.25;

@@ -56,7 +56,7 @@ page("marca", "es", '<div class="caja"><div class="col" style="flex:1"><p class=
      '<div style="display:grid;grid-template-columns:auto auto;gap:22px;align-items:center">'
      '<img src="assets/marca/logotipo-crema.svg" width="170" height="170" alt=""><img src="assets/marca/logotipo-ambar.svg" width="170" height="170" alt="">'
      '<div style="background:#efe4cf;border-radius:8px;padding:15px;display:grid;place-items:center"><img src="assets/marca/logotipo-marron.svg" width="140" height="140" alt=""></div>'
-     '<img src="assets/marca/monograma-gd-crema.svg" width="120" height="120" alt="" style="justify-self:center"></div></div>')
+     '<img src="assets/marca/sol-plano-crema.svg" width="120" height="120" alt="" style="justify-self:center"></div></div>')
 
 page("privacidad", "es", '<div class="caja">%s<div class="col"><p class="titulo" style="font-size:84px">Legal y privacidad</p>'
      '<p class="sub">Datos personales y cookies</p><p class="linea">Castellano · English · Deutsch · Français</p></div></div>'
