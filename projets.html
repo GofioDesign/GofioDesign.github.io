@@ -33,7 +33,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://gofiodesign.eu/projets.html#pagina","url":"https://gofiodesign.eu/projets.html","name":"Projets web | Gofio Design","description":"Sites pour des clients, plateformes culturelles et outils ouverts réalisés par Gofio Design.","inLanguage":"fr","primaryImageOfPage":"https://gofiodesign.eu/assets/og/proyectos-fr.png","isPartOf":{"@id":"https://gofiodesign.eu/#web"},"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"WebSite","@id":"https://gofiodesign.eu/#web","url":"https://gofiodesign.eu/","name":"Gofio Design","inLanguage":["es","en","de","fr"],"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"ProfessionalService","@id":"https://gofiodesign.eu/#estudio","name":"Gofio Design","url":"https://gofiodesign.eu/","logo":"https://gofiodesign.eu/assets/brand/icon-512.png","image":"https://gofiodesign.eu/assets/og/inicio-es.png","description":"Proyectos y consultoría para la transformación ecosocial desde Tenerife: tecnología, diseño, agricultura y talleres.","foundingDate":"2005","email":"hola@gofiodesign.eu","telephone":"+34623760960","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressRegion":"Canarias","addressCountry":"ES"},"areaServed":["Tenerife","Islas Canarias"],"knowsLanguage":["es","en","de","fr"]}]}</script>
 <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css?v=20261205r" />
+    <link rel="stylesheet" href="portada.css?v=20261205s" />
     <link rel="stylesheet" href="interior.css?v=20261205e" />
     <link rel="icon" href="/favicon.ico?v=20261122" sizes="any" />
     <link rel="icon" href="/assets/brand/favicon.svg?v=20261122" type="image/svg+xml" />
@@ -85,19 +85,18 @@
         <details class="selector-fondo" hidden>
           <summary>Accessibilité</summary>
           <div class="selector-fondo-panel">
-            <fieldset><legend>Ton</legend>
-              <label><input type="radio" name="color" value="oscuro"> Sombre</label>
-              <label><input type="radio" name="color" value="claro"> Clair</label>
+            <fieldset class="segmentos"><legend>Ton</legend>
+              <label><input type="radio" name="color" value="claro"><span>Clair</span></label>
+              <label><input type="radio" name="color" value="oscuro"><span>Sombre</span></label>
             </fieldset>
-            <fieldset><legend>Texture</legend>
-              <label><input type="radio" name="textura" value="arrugado"> Froissé</label>
-              <label><input type="radio" name="textura" value="liso"> Lisse</label>
+            <fieldset class="segmentos"><legend>Texture</legend>
+              <label><input type="radio" name="textura" value="arrugado"><span>Froissé</span></label>
+              <label><input type="radio" name="textura" value="liso"><span>Lisse</span></label>
             </fieldset>
-            <fieldset><legend>Taille du texte</legend>
-              <label><input type="radio" name="texto" value="pequeno"> Petite</label>
-              <label><input type="radio" name="texto" value="normal"> Normale</label>
-              <label><input type="radio" name="texto" value="grande"> Grande</label>
-              <label><input type="radio" name="texto" value="muy-grande"> Très grande</label>
+            <fieldset class="segmentos"><legend>Taille du texte</legend>
+              <label><input type="radio" name="texto" value="normal"><span>Standard</span></label>
+              <label><input type="radio" name="texto" value="grande"><span>Plus grande</span></label>
+              <label><input type="radio" name="texto" value="muy-grande"><span>Très grande</span></label>
             </fieldset>
           </div>
         </details>
@@ -398,7 +397,7 @@
       </p>
     </footer>
 
-    <script src="script.js?v=20261205e"></script>
+    <script src="script.js?v=20261205f"></script>
     <noscript
       ><iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-55DKZ9C5"

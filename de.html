@@ -35,7 +35,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gofiodesign.eu/de.html#pagina","url":"https://gofiodesign.eu/de.html","name":"Gofio Design | Wir lassen Lösungen wachsen","description":"Projekte und Beratung für den sozial-ökologischen Wandel. Technologie, Gestaltung, Landwirtschaft und Workshops, von Teneriffa aus.","inLanguage":"de","primaryImageOfPage":"https://gofiodesign.eu/assets/og/inicio-de.png","isPartOf":{"@id":"https://gofiodesign.eu/#web"},"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"WebSite","@id":"https://gofiodesign.eu/#web","url":"https://gofiodesign.eu/","name":"Gofio Design","inLanguage":["es","en","de","fr"],"publisher":{"@id":"https://gofiodesign.eu/#estudio"}},{"@type":"ProfessionalService","@id":"https://gofiodesign.eu/#estudio","name":"Gofio Design","url":"https://gofiodesign.eu/","logo":"https://gofiodesign.eu/assets/brand/icon-512.png","image":"https://gofiodesign.eu/assets/og/inicio-es.png","description":"Proyectos y consultoría para la transformación ecosocial desde Tenerife: tecnología, diseño, agricultura y talleres.","foundingDate":"2005","email":"hola@gofiodesign.eu","telephone":"+34623760960","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressRegion":"Canarias","addressCountry":"ES"},"areaServed":["Tenerife","Islas Canarias"],"knowsLanguage":["es","en","de","fr"]}]}</script>
     <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css?v=20261205r" />
+    <link rel="stylesheet" href="portada.css?v=20261205s" />
     <link rel="icon" href="/favicon.ico?v=20261122" sizes="any" />
     <link rel="icon" href="/assets/brand/favicon.svg?v=20261122" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261122" />
@@ -86,19 +86,18 @@
         <details class="selector-fondo" hidden>
           <summary>Barrierefreiheit</summary>
           <div class="selector-fondo-panel">
-            <fieldset><legend>Ton</legend>
-              <label><input type="radio" name="color" value="oscuro"> Dunkel</label>
-              <label><input type="radio" name="color" value="claro"> Hell</label>
+            <fieldset class="segmentos"><legend>Ton</legend>
+              <label><input type="radio" name="color" value="claro"><span>Hell</span></label>
+              <label><input type="radio" name="color" value="oscuro"><span>Dunkel</span></label>
             </fieldset>
-            <fieldset><legend>Textur</legend>
-              <label><input type="radio" name="textura" value="arrugado"> Zerknittert</label>
-              <label><input type="radio" name="textura" value="liso"> Glatt</label>
+            <fieldset class="segmentos"><legend>Textur</legend>
+              <label><input type="radio" name="textura" value="arrugado"><span>Zerknittert</span></label>
+              <label><input type="radio" name="textura" value="liso"><span>Glatt</span></label>
             </fieldset>
-            <fieldset><legend>Schriftgröße</legend>
-              <label><input type="radio" name="texto" value="pequeno"> Klein</label>
-              <label><input type="radio" name="texto" value="normal"> Normal</label>
-              <label><input type="radio" name="texto" value="grande"> Groß</label>
-              <label><input type="radio" name="texto" value="muy-grande"> Sehr groß</label>
+            <fieldset class="segmentos"><legend>Schriftgröße</legend>
+              <label><input type="radio" name="texto" value="normal"><span>Standard</span></label>
+              <label><input type="radio" name="texto" value="grande"><span>Größer</span></label>
+              <label><input type="radio" name="texto" value="muy-grande"><span>Extra groß</span></label>
             </fieldset>
           </div>
         </details>
@@ -246,6 +245,6 @@
       </p>
     </footer>
 
-    <script src="script.js?v=20261205e"></script>
+    <script src="script.js?v=20261205f"></script>
   </body>
 </html>

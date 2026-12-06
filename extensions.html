@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css?v=20261205r" />
+    <link rel="stylesheet" href="portada.css?v=20261205s" />
     <link rel="stylesheet" href="interior.css?v=20261205e" />
     <link rel="icon" href="/favicon.ico?v=20261122" sizes="any" />
     <link rel="icon" href="/assets/brand/favicon.svg?v=20261122" type="image/svg+xml" />
@@ -74,19 +74,18 @@
         <details class="selector-fondo" hidden>
           <summary>Accessibility</summary>
           <div class="selector-fondo-panel">
-            <fieldset><legend>Tone</legend>
-              <label><input type="radio" name="color" value="oscuro"> Dark</label>
-              <label><input type="radio" name="color" value="claro"> Light</label>
+            <fieldset class="segmentos"><legend>Tone</legend>
+              <label><input type="radio" name="color" value="claro"><span>Light</span></label>
+              <label><input type="radio" name="color" value="oscuro"><span>Dark</span></label>
             </fieldset>
-            <fieldset><legend>Texture</legend>
-              <label><input type="radio" name="textura" value="arrugado"> Crumpled</label>
-              <label><input type="radio" name="textura" value="liso"> Plain</label>
+            <fieldset class="segmentos"><legend>Texture</legend>
+              <label><input type="radio" name="textura" value="arrugado"><span>Crumpled</span></label>
+              <label><input type="radio" name="textura" value="liso"><span>Plain</span></label>
             </fieldset>
-            <fieldset><legend>Text size</legend>
-              <label><input type="radio" name="texto" value="pequeno"> Small</label>
-              <label><input type="radio" name="texto" value="normal"> Normal</label>
-              <label><input type="radio" name="texto" value="grande"> Large</label>
-              <label><input type="radio" name="texto" value="muy-grande"> Extra large</label>
+            <fieldset class="segmentos"><legend>Text size</legend>
+              <label><input type="radio" name="texto" value="normal"><span>Standard</span></label>
+              <label><input type="radio" name="texto" value="grande"><span>Larger</span></label>
+              <label><input type="radio" name="texto" value="muy-grande"><span>Extra large</span></label>
             </fieldset>
           </div>
         </details>
@@ -174,7 +173,7 @@
       </p>
     </footer>
 
-    <script src="script.js?v=20261205e"></script>
+    <script src="script.js?v=20261205f"></script>
     <noscript
       ><iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-55DKZ9C5"

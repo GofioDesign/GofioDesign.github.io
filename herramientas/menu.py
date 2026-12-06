@@ -23,20 +23,20 @@ INICIO = {"es": "index.html", "en": "en.html", "de": "de.html", "fr": "fr.html"}
 PROY = {"es": "proyectos.html", "en": "projects.html", "de": "projekte.html", "fr": "projets.html"}
 SEMB = {"es": "sembrando.html", "en": "sowing.html", "de": "aussaat.html", "fr": "semailles.html"}
 TEXTO = {
-    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Accesibilidad", texto=("Tamaño del texto", "Pequeño", "Normal", "Grande", "Muy grande"), color=("Color", "Oscuro", "Claro"), textura=("Textura", "Arrugado", "Liso"),
+    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Accesibilidad", texto=("Tamaño del texto", "Estándar", "Más grande", "Extra"), color=("Color", "Claro", "Oscuro"), textura=("Textura", "Arrugado", "Liso"),
                lead="Cuéntame qué necesitas. Te respondo en persona, desde Tenerife.", wa="Escríbeme por WhatsApp",
                tel="Teléfono", correo="Correo", lugar="Tenerife, Canarias. Hablo español, inglés, alemán y francés."),
-    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="Accessibility", texto=("Text size", "Small", "Normal", "Large", "Extra large"), color=("Tone", "Dark", "Light"), textura=("Texture", "Crumpled", "Plain"),
+    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="Accessibility", texto=("Text size", "Standard", "Larger", "Extra large"), color=("Tone", "Light", "Dark"), textura=("Texture", "Crumpled", "Plain"),
                lead="Tell me what you need. I reply in person, from Tenerife.", wa="Message me on WhatsApp",
                tel="Phone", correo="Email", lugar="Tenerife, Canary Islands. I speak Spanish, English, German and French."),
-    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Barrierefreiheit", texto=("Schriftgröße", "Klein", "Normal", "Groß", "Sehr groß"), color=("Ton", "Dunkel", "Hell"), textura=("Textur", "Zerknittert", "Glatt"),
+    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Barrierefreiheit", texto=("Schriftgröße", "Standard", "Größer", "Extra groß"), color=("Ton", "Hell", "Dunkel"), textura=("Textur", "Zerknittert", "Glatt"),
                lead="Erzählen Sie mir, was Sie brauchen. Ich antworte persönlich, von Teneriffa aus.", wa="Schreiben Sie mir auf WhatsApp",
                tel="Telefon", correo="E-Mail", lugar="Teneriffa, Kanarische Inseln. Ich spreche Spanisch, Englisch, Deutsch und Französisch."),
-    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Accessibilité", texto=("Taille du texte", "Petite", "Normale", "Grande", "Très grande"), color=("Ton", "Sombre", "Clair"), textura=("Texture", "Froissé", "Lisse"),
+    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Accessibilité", texto=("Taille du texte", "Standard", "Plus grande", "Très grande"), color=("Ton", "Clair", "Sombre"), textura=("Texture", "Froissé", "Lisse"),
                lead="Dites-moi ce dont vous avez besoin. Je réponds en personne, depuis Tenerife.", wa="Écrivez-moi sur WhatsApp",
                tel="Téléphone", correo="E-mail", lugar="Tenerife, îles Canaries. Je parle espagnol, anglais, allemand et français."),
 }
-V_JS = "20261205e"
+V_JS = "20261205f"
 # Prueba «papel y bic»: desplaza un poco lo que hay en la página según la inclinación de cada faceta
 # del papel (assets/papel/papel-relieve.svg, de papel.py). Solo se usa con [data-tema="papel"].
 FILTRO_PAPEL = ('<filter id="papel-pliegue" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" '
@@ -51,7 +51,7 @@ SIMBOLOS = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dat
 # Fondo en dos ejes, guardados en localStorage: «color» (oscuro | claro) y «textura» (arrugado | liso).
 # Por defecto, claro y arrugado; si el sistema pide más contraste y no se ha elegido nada, liso.
 # Claro = data-tema="papel" (marfil, bic azul y rojo); liso = data-liso. ?color= y ?textura= en la URL
-# mandan sobre lo guardado, sin guardarlo. «texto» (pequeno | normal | grande | muy-grande) escala la letra.
+# mandan sobre lo guardado, sin guardarlo. «texto» (normal | grande | muy-grande) escala la letra.
 CABEZA = ("<script>/*tema*/try{var r=document.documentElement,q=location.search,"
           "c=(/[?&]color=(oscuro|claro)/.exec(q)||[])[1]||localStorage.getItem(\"color\")||\"claro\","
           "x=(/[?&]textura=(arrugado|liso)/.exec(q)||[])[1]||localStorage.getItem(\"textura\")||"
@@ -73,12 +73,12 @@ def bloque(lang, actual, sangria="        "):
           '<details class="selector-fondo" hidden>',
           '  <summary>%s</summary>' % t["tema"],
           '  <div class="selector-fondo-panel">']
-    for nombre, valores in (("color", ("oscuro", "claro")), ("textura", ("arrugado", "liso")),
-                            ("texto", ("pequeno", "normal", "grande", "muy-grande"))):
+    for nombre, valores in (("color", ("claro", "oscuro")), ("textura", ("arrugado", "liso")),
+                            ("texto", ("normal", "grande", "muy-grande"))):
         titulo, *textos = t[nombre]
-        L.append('    <fieldset><legend>%s</legend>' % titulo)
+        L.append('    <fieldset class="segmentos"><legend>%s</legend>' % titulo)
         for valor, txt in zip(valores, textos):
-            L.append('      <label><input type="radio" name="%s" value="%s"> %s</label>' % (nombre, valor, txt))
+            L.append('      <label><input type="radio" name="%s" value="%s"><span>%s</span></label>' % (nombre, valor, txt))
         L.append('    </fieldset>')
     L += ["  </div>", "</details>",
           "<!-- /menu -->"]
