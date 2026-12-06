@@ -339,7 +339,7 @@ h2 {
    las sombras (multiply) y las luces (screen); en claro, además, el papel con sus pliegues */
 :root { background: var(--barro); }  /* con fondo propio en html, el del body no se va al lienzo y se queda dentro del filtro */
 :root:not([data-liso]) body { position: relative; min-height: 100vh; background: var(--barro); filter: url("#papel-pliegue"); }
-[data-tema="papel"]:not([data-liso]) body { background: #f2f0ea url("assets/papel/papel-fondo.svg?v=2") 0 0 / 900px 900px; }
+[data-tema="papel"]:not([data-liso]) body { background: #f2f0ea url("assets/papel/papel-fondo.svg?v=3") 0 0 / 900px 900px; }
 :root:not([data-liso]) body::after {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
   background: url("assets/papel/papel-sombra.svg") 0 0 / 900px 900px;

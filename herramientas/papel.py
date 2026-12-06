@@ -88,8 +88,8 @@ def svg(colorear, extra, campo=1):
 
 
 fondo = svg(color_fondo,
-            '<path d="%s" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.2" stroke-linecap="round"/>' % pliegues
-            + '<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" stitchTiles="stitch"/>'
+            # sin línea en las aristas: el pliegue se lee solo por el cambio de luz entre facetas
+            '<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" stitchTiles="stitch"/>'
               '<feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.43  0 0 0 0 0.4  0 0 0 0.09 0"/></filter><rect width="900" height="900" filter="url(#g)"/>')
 sombra = svg(color_sombra, "")
 luz_svg = svg(color_luz, "")
