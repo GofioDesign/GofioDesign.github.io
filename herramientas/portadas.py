@@ -3,10 +3,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_lib, menu
 root, symfile = sys.argv[1], sys.argv[2]
 GD = open(sys.argv[3], encoding="utf-8").read().strip()
+# «GOFIO DESIGN» rayado a bolígrafo (lo escribe titulo_boli.py)
+TITULO_BOLI = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "titulo-boli.txt"), encoding="utf-8").read().strip()
 SYMBOLS = open(symfile, encoding="utf-8").read().strip()
 WA = "M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
 # Versiones para saltar la caché del navegador: súbelas al cambiar portada.css o los favicons
-V_CSS = "20261206c"
+V_CSS = "20261206d"
 V_FAVICON = "20261122"
 GD_OLD = '<path d="M64 99.1887V171.876C27.0639 161.429 0 127.47 0 87.1886C0 42.6581 33.0758 5.85272 76 0V87.1886H38V99.1887H64Z"/><path d="M100 1.52588e-05C142.924 5.85274 176 42.6581 176 87.1887C176 131.719 142.924 168.525 100 174.377L100 1.52588e-05Z"/>'
 
@@ -229,7 +231,8 @@ def page(lang):
     out.append('      <div class="friso" aria-hidden="true"></div>')
     out.append('')
     out.append('      <div class="frente contenedor">')
-    out.append('        <h1 class="titulo">GOFIO DESIGN</h1>')
+    out.append('        <h1 class="titulo titulo-boli"><span class="solo-lector">GOFIO DESIGN</span>'
+               '<svg viewBox="22 19 636 82" aria-hidden="true" focusable="false">%s</svg></h1>' % TITULO_BOLI)
     out.append('        <p class="lema">%s</p>' % p["lema"])
     out.append('        <p class="gancho">%s</p>' % p["hook"].replace(". ", ".<br />\n          ", 1))
     out.append('        ' + btn)
