@@ -368,6 +368,33 @@ h2 {
 [data-tema="papel"] .pieza-vista { background: #8b421e; }
 [data-tema="papel"] .pieza-clara { background: #efe4cf; }
 
+/* Idiomas en el móvil: desplegable (herramientas/menu.py); en escritorio, la fila ES · EN · DE · FR */
+.lenguas-movil { display: none; position: relative; }
+.lenguas-movil summary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 2.75rem; padding: 0.4rem 0.9rem; list-style: none;
+  font-size: 0.95rem; font-weight: 800; line-height: 1.2;
+  color: var(--crema); border: 2px solid var(--crema); border-radius: 999px; cursor: pointer;
+}
+.lenguas-movil summary::-webkit-details-marker { display: none; }
+.lenguas-movil summary::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.15em) rotate(45deg); }
+.lenguas-movil[open] summary::after { transform: translateY(0.1em) rotate(-135deg); }
+.lenguas-movil summary:hover { background: var(--crema); color: var(--barro); }
+.lenguas-movil-panel {
+  position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20;
+  min-width: 11rem; margin: 0; padding: 0.4rem; list-style: none;
+  background: var(--barro); border: 2px solid var(--crema); border-radius: 0.6rem;
+}
+.lenguas-movil-panel a {
+  display: flex; gap: 0.6rem; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.7rem;
+  color: var(--crema); text-decoration: none; border-radius: 0.4rem;
+}
+.lenguas-movil-panel b { min-width: 1.8rem; }
+.lenguas-movil-panel a:hover { background: var(--barro-hondo); text-decoration: underline; }
+.lenguas-movil-panel a[aria-current="page"] { background: var(--crema); color: var(--barro); }
+[data-tema="papel"] .lenguas-movil summary:hover, [data-tema="papel"] .lenguas-movil-panel a[aria-current="page"] { color: #f6f4ee; }
+[data-tema="papel"] .lenguas-movil-panel a:not([aria-current]):hover { background: #e6e2d8; }
+
 /* ---------- Modo de alto contraste del sistema ---------- */
 @media (forced-colors: active) {
   .boton-whatsapp, .cookie-actions button { border: 2px solid ButtonText; }
@@ -384,8 +411,11 @@ h2 {
   .frente { grid-template-columns: 1fr; }
   .boton-whatsapp { justify-self: start; }
   .capas { grid-template-columns: 1fr; padding-block: 1rem; }
-  .capas li + li { padding-left: 0; background: none; }
+  /* :root[data-tema] para ganar a los separadores de cada tema, que si no se repiten por todo el bloque */
+  .capas li + li, :root[data-tema] .capas li + li { padding-left: 0; background: none; }
   .capas a { padding-inline: 0; }
+  .nav-lenguas { display: none; }
+  .lenguas-movil { display: block; margin-left: auto; }
   .pintadera { width: 60px; height: 60px; }
   .azulejos { grid-template-columns: 1fr; max-width: 32rem; }
 }

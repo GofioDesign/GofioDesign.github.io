@@ -34,6 +34,13 @@ document.addEventListener("DOMContentLoaded", function () {
     selectorFondo.addEventListener("keydown", function (e) { if (e.key === "Escape") { selectorFondo.open = false; selectorFondo.querySelector("summary").focus(); } });
   }
 
+  // 3b. IDIOMAS EN EL MÓVIL: el desplegable se cierra al pulsar fuera o con Escape
+  const lenguasMovil = document.querySelector(".lenguas-movil");
+  if (lenguasMovil) {
+    document.addEventListener("click", function (e) { if (!lenguasMovil.contains(e.target)) lenguasMovil.open = false; });
+    lenguasMovil.addEventListener("keydown", function (e) { if (e.key === "Escape") { lenguasMovil.open = false; lenguasMovil.querySelector("summary").focus(); } });
+  }
+
   // 4. CONSENTIMIENTO RGPD
   const consent = localStorage.getItem("cookieConsent");
   const banner = document.getElementById("cookie-banner");
