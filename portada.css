@@ -352,17 +352,17 @@ h2 {
    las sombras (multiply) y las luces (screen); en claro, además, el papel con sus pliegues */
 :root { background: var(--barro); }  /* con fondo propio en html, el del body no se va al lienzo y se queda dentro del filtro */
 :root:not([data-liso]) body { position: relative; min-height: 100vh; background: var(--barro); filter: url("#papel-pliegue"); }
-[data-tema="papel"]:not([data-liso]) body { background: #f2f0ea url("assets/papel/papel-fondo.svg?v=3") 0 0 / 900px 900px; }
+[data-tema="papel"]:not([data-liso]) body { background: #f2f0ea var(--papel-fondo, url("assets/papel/papel-fondo.svg?v=3")) 0 0 / var(--papel-tam, 900px 900px); }
 :root:not([data-liso]) body::after {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
-  background: url("assets/papel/papel-sombra.svg") 0 0 / 900px 900px;
+  background: var(--papel-sombra, url("assets/papel/papel-sombra.svg")) 0 0 / var(--papel-tam, 900px 900px);
   mix-blend-mode: multiply;
 }
 /* y las luces de las facetas, en «trama» (screen): aclaran igual el papel, la tinta y las capturas */
 :root:not([data-tema="papel"]):not([data-liso]) body::before { opacity: 0.45; }  /* sobre barro las luces pesan más */
 :root:not([data-liso]) body::before {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
-  background: url("assets/papel/papel-luz.svg") 0 0 / 900px 900px;
+  background: var(--papel-luz, url("assets/papel/papel-luz.svg")) 0 0 / var(--papel-tam, 900px 900px);
   mix-blend-mode: screen;
 }
 [data-tema="papel"] .friso { background-image: url("assets/pintaderas/friso-bic.svg"); }

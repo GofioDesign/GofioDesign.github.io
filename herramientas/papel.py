@@ -10,6 +10,9 @@ Escribe dos mosaicos de 900 px sin costuras con la misma malla de pliegues:
   tinta siga viéndose opaca.
 
 La malla son triángulos con relieve al azar, sombreados con una luz de arriba a la izquierda y difuminados.
+En la web, assets/papel/papel.js hace lo mismo en el navegador en cada carga (mosaico de 1440 × 2400 px,
+sin repetición visible); estos mosaicos fijos de 900 px solo quedan de respaldo si el script falla.
+Si cambias los colores o la luz aquí, cámbialos también en papel.js.
 
     python -I herramientas/papel.py assets/papel [semilla]
 """
