@@ -14,19 +14,24 @@ document.addEventListener("DOMContentLoaded", function () {
     container.innerHTML = `<a href="mailto:${email}" class="contact-link">${email}</a>`;
   }
 
-  // 3. FONDO BLANCO: el tema se aplica en <head> antes de pintar; aquí solo el botón
-  const botonTema = document.querySelector(".boton-tema");
-  if (botonTema) {
+  // 3. ACCESIBILIDAD: color (oscuro | claro), textura (arrugado | liso) y tamaño del texto. Se aplica en <head> antes de pintar;
+  // aquí solo el selector, que lo cambia y lo guarda
+  const selectorFondo = document.querySelector(".selector-fondo");
+  if (selectorFondo) {
     const raiz = document.documentElement;
-    const marcar = () => botonTema.setAttribute("aria-pressed", raiz.dataset.tema === "claro" ? "true" : "false");
-    marcar();
-    botonTema.hidden = false;
-    botonTema.addEventListener("click", function () {
-      if (raiz.dataset.tema === "claro") delete raiz.dataset.tema;
-      else raiz.dataset.tema = "claro";
-      try { localStorage.setItem("tema", raiz.dataset.tema === "claro" ? "claro" : "color"); } catch (e) {}
-      marcar();
+    const actual = { color: raiz.dataset.tema === "papel" ? "claro" : "oscuro", textura: "liso" in raiz.dataset ? "liso" : "arrugado", texto: raiz.dataset.texto || "normal" };
+    selectorFondo.querySelectorAll('input[type="radio"]').forEach(function (r) {
+      r.checked = actual[r.name] === r.value;
+      r.addEventListener("change", function () {
+        if (r.name === "color") { if (r.value === "claro") raiz.dataset.tema = "papel"; else delete raiz.dataset.tema; }
+        else if (r.name === "texto") { if (r.value === "normal") delete raiz.dataset.texto; else raiz.dataset.texto = r.value; }
+        else if (r.value === "liso") raiz.dataset.liso = ""; else delete raiz.dataset.liso;
+        try { localStorage.setItem(r.name, r.value); } catch (e) {}
+      });
     });
+    selectorFondo.hidden = false;
+    document.addEventListener("click", function (e) { if (!selectorFondo.contains(e.target)) selectorFondo.open = false; });
+    selectorFondo.addEventListener("keydown", function (e) { if (e.key === "Escape") { selectorFondo.open = false; selectorFondo.querySelector("summary").focus(); } });
   }
 
   // 4. CONSENTIMIENTO RGPD
