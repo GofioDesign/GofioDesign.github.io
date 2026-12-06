@@ -384,7 +384,8 @@ h2 {
   .frente { grid-template-columns: 1fr; }
   .boton-whatsapp { justify-self: start; }
   .capas { grid-template-columns: 1fr; padding-block: 1rem; }
-  .capas li + li { padding-left: 0; background: none; }
+  /* :root[data-tema] para ganar a los separadores de cada tema, que si no se repiten por todo el bloque */
+  .capas li + li, :root[data-tema] .capas li + li { padding-left: 0; background: none; }
   .capas a { padding-inline: 0; }
   .pintadera { width: 60px; height: 60px; }
   .azulejos { grid-template-columns: 1fr; max-width: 32rem; }
