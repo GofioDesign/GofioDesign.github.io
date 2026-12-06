@@ -5,8 +5,11 @@ OUT = os.path.join(repo, "assets", "marca")
 BRAND = os.path.join(repo, "assets", "brand")
 BARRO, HONDO, CREMA, MARRON, AMBAR = "#8b421e", "#59220d", "#efe4cf", "#554242", "#e6b458"
 
-LOGO = io.open(os.path.join(S, "logo-prop.txt"), encoding="utf-8").read().strip()      # 120x120, currentColor
-LOGO16 = io.open(os.path.join(S, "logo-16.txt"), encoding="utf-8").read().strip()
+# Pintadera del sol (logo_sol.py): rayada en grande, en tinta plena para tamaños pequeños y favicons
+LOGO = io.open(os.path.join(S, "logo-sol.txt"), encoding="utf-8").read().strip().replace("@ID@", "k-")   # 120x120, currentColor
+LOGO16 = io.open(os.path.join(S, "logo-sol-plano.txt"), encoding="utf-8").read().strip()
+# «GOFIO DESIGN» rayado a bolígrafo (titulo_boli.py), caja 22 19 636 82
+BOLI = io.open(os.path.join(S, "titulo-boli.txt"), encoding="utf-8").read().strip().replace("tb-", "kt-")
 FRISO = io.open(os.path.join(repo, "assets", "pintaderas", "friso.svg"), encoding="utf-8").read()
 
 # Silueta plana de «GOFIO DESIGN» (Poiret One con la G y la D propias), tomada del título del kit anterior
@@ -30,30 +33,30 @@ files = {}
 # Logotipo (pintadera) en tres tintas planas
 for tone, col in (("crema", CREMA), ("marron", MARRON), ("ambar", AMBAR)):
     files["logotipo-%s.svg" % tone] = svg("0 0 120 120", LOGO, "Gofio Design", col)
-# Solo el GD, para 16 px y favicons
+# La pintadera en tinta plena, para 16 px
 for tone, col in (("crema", CREMA), ("marron", MARRON)):
-    files["monograma-gd-%s.svg" % tone] = svg("0 0 120 120", LOGO16, "Gofio Design", col)
+    files["sol-plano-%s.svg" % tone] = svg("0 0 120 120", LOGO16, "Gofio Design", col)
 # Título plano
 for tone, col in (("crema", CREMA), ("marron", MARRON)):
     files["titulo-%s.svg" % tone] = svg("0 0 682 120", '<g fill="currentColor">%s</g>' % TITLE, "GOFIO DESIGN", col)
 # Logotipo horizontal: pintadera y título en línea
 for tone, col in (("crema", CREMA), ("marron", MARRON)):
     body = ('<svg width="120" height="120" viewBox="0 0 120 120">%s</svg>'
-            '<svg x="128" y="6" width="619" height="109" viewBox="0 0 682 120"><g fill="currentColor">%s</g></svg>' % (LOGO, TITLE))
+            '<svg x="140" y="16" width="620" height="80" viewBox="22 19 636 82">%s</svg>' % (LOGO, BOLI))
     files["horizontal-%s.svg" % tone] = svg("0 0 760 120", body, "Gofio Design", col)
 # Logotipo vertical: pintadera encima, título debajo
 for tone, col in (("crema", CREMA), ("marron", MARRON)):
     body = ('<svg x="251" y="0" width="180" height="180" viewBox="0 0 120 120">%s</svg>'
-            '<svg x="0" y="196" width="682" height="120" viewBox="0 0 682 120"><g fill="currentColor">%s</g></svg>' % (LOGO, TITLE))
+            '<svg x="0" y="206" width="682" height="88" viewBox="22 19 636 82">%s</svg>' % (LOGO, BOLI))
     files["vertical-%s.svg" % tone] = svg("0 0 682 316", body, "Gofio Design", col)
 # Icono de app: barro a sangre con la pintadera en crema
 files["icono-app.svg"] = svg("0 0 512 512",
     '<rect width="512" height="512" fill="%s"/><svg x="76" y="76" width="360" height="360" viewBox="0 0 120 120">%s</svg>' % (BARRO, LOGO),
     "Gofio Design", CREMA)
-# Favicon: el sello completo (con el anillo de triángulos) en crema, a sangre sobre barro.
+# Favicon: la pintadera del sol en tinta plena, crema a sangre sobre barro.
 # El mismo dibujo sirve para favicon.ico, apple-touch-icon e icon-192/512.
 FAVICON = ('<rect width="120" height="120" fill="%s"/>'
-           '<svg x="-1.15" y="-1.15" width="122.3" height="122.3" viewBox="0 0 120 120">%s</svg>' % (BARRO, LOGO))
+           '<svg x="-1.5" y="-1.5" width="123" height="123" viewBox="0 0 120 120">%s</svg>' % (BARRO, LOGO16))
 files["favicon.svg"] = svg("0 0 120 120", FAVICON, "Gofio Design", CREMA)
 # Imagen para redes 1200x630: barro, frisos arriba y abajo, pintadera y título
 tile = re.sub(r'^<svg[^>]*>|</svg>\s*$', "", FRISO.strip())
@@ -62,8 +65,8 @@ og = ('<defs><pattern id="friso" width="192" height="44" patternUnits="userSpace
       '<svg y="40" width="1200" height="44"><rect width="1200" height="44" fill="url(#friso)"/></svg>'
       '<svg y="546" width="1200" height="44"><rect width="1200" height="44" fill="url(#friso)"/></svg>'
       '<svg x="110" y="185" width="260" height="260" viewBox="0 0 120 120">%s</svg>'
-      '<svg x="410" y="257" width="682" height="120" viewBox="0 0 682 120"><g fill="currentColor">%s</g></svg>'
-      % (tile, BARRO, LOGO, TITLE))
+      '<svg x="410" y="275" width="682" height="88" viewBox="22 19 636 82">%s</svg>'
+      % (tile, BARRO, LOGO, BOLI))
 files["og-image.svg"] = svg("0 0 1200 630", og, "Gofio Design, cultivamos soluciones", CREMA)
 
 for name, text in files.items():

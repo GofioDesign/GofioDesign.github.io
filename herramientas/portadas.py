@@ -9,7 +9,7 @@ SYMBOLS = open(symfile, encoding="utf-8").read().strip()
 WA = "M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
 # Versiones para saltar la caché del navegador: súbelas al cambiar portada.css o los favicons
 V_CSS = "20261206d"
-V_FAVICON = "20261122"
+V_FAVICON = "20261206"
 GD_OLD = '<path d="M64 99.1887V171.876C27.0639 161.429 0 127.47 0 87.1886C0 42.6581 33.0758 5.85272 76 0V87.1886H38V99.1887H64Z"/><path d="M100 1.52588e-05C142.924 5.85274 176 42.6581 176 87.1887C176 131.719 142.924 168.525 100 174.377L100 1.52588e-05Z"/>'
 
 # Enlace a «Dónde estamos sembrando» (herramientas/sembrando.py), debajo de los proyectos
@@ -222,7 +222,7 @@ def page(lang):
     out.append('    <header class="cabecera">')
     out.append('      <div class="barra contenedor">')
     out.append('        <a class="sello-gd" href="%s" aria-label="%s">' % (p["file"], p["home"]))
-    out.append('          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">%s</svg>' % GD)
+    out.append('          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">%s</svg>' % GD.replace("@ID@", "cab-"))
     out.append('        </a>')
     out.append('        <nav class="nav-lenguas" aria-label="%s">' % p["navlabel"])
     out.append('          ' + navhtml)
@@ -267,7 +267,7 @@ def page(lang):
     out.append('')
     out.append('    <div class="friso" aria-hidden="true"></div>')
     out.append('    <footer class="pie">')
-    out.append('      <svg class="sello-pie" viewBox="0 0 120 120" aria-hidden="true" focusable="false">%s</svg>' % GD)
+    out.append('      <svg class="sello-pie" viewBox="0 0 120 120" aria-hidden="true" focusable="false">%s</svg>' % GD.replace("@ID@", "pie-"))
     out.append('      <p>')
     out.append('        &copy; 2005–<span id="current-year">2026</span>')
     out.append('        <strong>Gofio Design</strong> |')
