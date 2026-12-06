@@ -23,44 +23,31 @@ INICIO = {"es": "index.html", "en": "en.html", "de": "de.html", "fr": "fr.html"}
 PROY = {"es": "proyectos.html", "en": "projects.html", "de": "projekte.html", "fr": "projets.html"}
 SEMB = {"es": "sembrando.html", "en": "sowing.html", "de": "aussaat.html", "fr": "semailles.html"}
 TEXTO = {
-    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Accesibilidad", texto=("Tamaño del texto", "Estándar", "Más grande", "Extra"), color=("Color", "Claro", "Oscuro"), textura=("Textura", "Arrugado", "Liso"),
+    "es": dict(nav="Secciones", inicio="Inicio", proyectos="Proyectos", servicios="Qué hacemos", sembrando="Dónde sembramos", contacto="Contacto", tema="Accesibilidad", texto=("Tamaño del texto", "Estándar", "Más grande", "Extra"), color=("Color", "Claro", "Oscuro"),
                lead="Cuéntame qué necesitas. Te respondo en persona, desde Tenerife.", wa="Escríbeme por WhatsApp",
                tel="Teléfono", correo="Correo", lugar="Tenerife, Canarias. Hablo español, inglés, alemán y francés."),
-    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="Accessibility", texto=("Text size", "Standard", "Larger", "Extra large"), color=("Tone", "Light", "Dark"), textura=("Texture", "Crumpled", "Plain"),
+    "en": dict(nav="Sections", inicio="Home", proyectos="Projects", servicios="What we do", sembrando="Where we sow", contacto="Contact", tema="Accessibility", texto=("Text size", "Standard", "Larger", "Extra large"), color=("Tone", "Light", "Dark"),
                lead="Tell me what you need. I reply in person, from Tenerife.", wa="Message me on WhatsApp",
                tel="Phone", correo="Email", lugar="Tenerife, Canary Islands. I speak Spanish, English, German and French."),
-    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Barrierefreiheit", texto=("Schriftgröße", "Standard", "Größer", "Extra groß"), color=("Ton", "Hell", "Dunkel"), textura=("Textur", "Zerknittert", "Glatt"),
+    "de": dict(nav="Bereiche", inicio="Start", proyectos="Projekte", servicios="Was wir tun", sembrando="Wo wir säen", contacto="Kontakt", tema="Barrierefreiheit", texto=("Schriftgröße", "Standard", "Größer", "Extra groß"), color=("Ton", "Hell", "Dunkel"),
                lead="Erzählen Sie mir, was Sie brauchen. Ich antworte persönlich, von Teneriffa aus.", wa="Schreiben Sie mir auf WhatsApp",
                tel="Telefon", correo="E-Mail", lugar="Teneriffa, Kanarische Inseln. Ich spreche Spanisch, Englisch, Deutsch und Französisch."),
-    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Accessibilité", texto=("Taille du texte", "Standard", "Plus grande", "Très grande"), color=("Ton", "Clair", "Sombre"), textura=("Texture", "Froissé", "Lisse"),
+    "fr": dict(nav="Rubriques", inicio="Accueil", proyectos="Projets", servicios="Nos services", sembrando="Où nous semons", contacto="Contact", tema="Accessibilité", texto=("Taille du texte", "Standard", "Plus grande", "Très grande"), color=("Ton", "Clair", "Sombre"),
                lead="Dites-moi ce dont vous avez besoin. Je réponds en personne, depuis Tenerife.", wa="Écrivez-moi sur WhatsApp",
                tel="Téléphone", correo="E-mail", lugar="Tenerife, îles Canaries. Je parle espagnol, anglais, allemand et français."),
 }
-V_JS = "20261206a"
-# Prueba «papel y bic»: desplaza un poco lo que hay en la página según la inclinación de cada faceta
-# del papel (assets/papel/papel-relieve.svg, de papel.py). Solo se usa con [data-tema="papel"].
-FILTRO_PAPEL = ('<filter id="papel-pliegue" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" '
-                'x="0" y="0" width="4000" height="20000" color-interpolation-filters="sRGB">'
-                '<feImage href="assets/papel/papel-relieve.svg" x="0" y="0" width="900" height="900" preserveAspectRatio="none" result="m"/>'
-                '<feTile in="m" result="t"/>'
-                # Mapa difuminado: el desplazamiento cambia suave entre facetas, sin saltos en las letras
-                '<feGaussianBlur in="t" stdDeviation="6" result="ts"/>'
-                '<feDisplacementMap in="SourceGraphic" in2="ts" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>'
-                # Gaussiano muy leve a la salida: suaviza el pixelado donde el navegador pinta el filtro a 1x
-                '<feGaussianBlur in="d" stdDeviation="0.35"/></filter>')
+V_JS = "20261206p"
 WA = "M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
 NOMBRE_LENGUA = {"es": "Español", "en": "English", "de": "Deutsch", "fr": "Français"}
 # Las pintaderas (símbolos SVG) salen de datos/symbols.txt, que escribe pintaderas.py
 SIMBOLOS = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "symbols.txt"), encoding="utf-8").read().strip()
-# Fondo en dos ejes, guardados en localStorage: «color» (oscuro | claro) y «textura» (arrugado | liso).
-# Por defecto, claro y arrugado; si el sistema pide más contraste y no se ha elegido nada, liso.
-# Claro = data-tema="papel" (marfil, bic azul y rojo); liso = data-liso. ?color= y ?textura= en la URL
-# mandan sobre lo guardado, sin guardarlo. «texto» (normal | grande | muy-grande) escala la letra.
+# Color guardado en localStorage: «color» (oscuro | claro), claro por defecto. El papel arrugado
+# (filtro de torsión y capas de luz y sombra) se quitó el 6 dic: hacía muy lento el scroll en el móvil.
+# Claro = data-tema="papel" (marfil, bic azul y rojo). ?color= en la URL
+# manda sobre lo guardado, sin guardarlo. «texto» (normal | grande | muy-grande) escala la letra.
 CABEZA = ("<script>/*tema*/try{var r=document.documentElement,q=location.search,"
-          "c=(/[?&]color=(oscuro|claro)/.exec(q)||[])[1]||localStorage.getItem(\"color\")||\"claro\","
-          "x=(/[?&]textura=(arrugado|liso)/.exec(q)||[])[1]||localStorage.getItem(\"textura\")||"
-          "(matchMedia(\"(prefers-contrast: more)\").matches?\"liso\":\"arrugado\");"
-          "if(c===\"claro\")r.dataset.tema=\"papel\";if(x===\"liso\")r.dataset.liso=\"\";"
+          "c=(/[?&]color=(oscuro|claro)/.exec(q)||[])[1]||localStorage.getItem(\"color\")||\"claro\";"
+          "if(c===\"claro\")r.dataset.tema=\"papel\";"
           "var z=localStorage.getItem(\"texto\");if(z&&z!==\"normal\")r.dataset.texto=z}catch(e){}</script>")
 
 
@@ -93,7 +80,7 @@ def bloque(lang, actual, sangria="        ", enlaces=()):
           '<details class="selector-fondo" hidden>',
           '  <summary>%s</summary>' % t["tema"],
           '  <div class="selector-fondo-panel">']
-    for nombre, valores in (("color", ("claro", "oscuro")), ("textura", ("arrugado", "liso")),
+    for nombre, valores in (("color", ("claro", "oscuro")),
                             ("texto", ("normal", "grande", "muy-grande"))):
         titulo, *textos = t[nombre]
         L.append('    <fieldset class="segmentos"><legend>%s</legend>' % titulo)
@@ -155,7 +142,7 @@ def aplicar(s, archivo):
     s = re.sub(r'(</span>) ↗</a>', r'\1<span aria-hidden="true"> ↗</span></a>', s)
     # sprite de pintaderas al día en todas las páginas
     sprite = ('<svg class="sprite" aria-hidden="true" focusable="false">\n      ' + SIMBOLOS.replace("\n", "\n      ")
-              + "\n      " + FILTRO_PAPEL + "\n    </svg>")
+              + "\n    </svg>")
     s = re.sub(r'<svg class="sprite" aria-hidden="true" focusable="false">.*?\n    </svg>', lambda m: sprite, s, count=1, flags=re.S)
     # script.js con versión, para que el botón nuevo no dependa de la caché
     s = re.sub(r'<script src="script\.js(\?v=[^"]*)?"></script>', '<script src="script.js?v=%s"></script>' % V_JS, s)
