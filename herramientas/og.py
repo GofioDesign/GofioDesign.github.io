@@ -36,7 +36,7 @@ HOME = {
  "fr": ("Nous cultivons des solutions", "Projets et conseil pour la transformation écosociale, depuis Tenerife."),
 }
 for lang, (sub, line) in HOME.items():
-    page("inicio-" + lang, lang, '<div class="caja">%s<div class="col"><p class="titulo" style="font-size:96px">Gofio Design</p>'
+    page("inicio-" + lang, lang, '<div class="caja">%s<div class="col"><img src="assets/marca/titulo-boli-crema.svg" width="620" height="80" alt="Gofio Design" style="display:block">'
          '<p class="sub">%s</p><p class="linea">%s</p></div></div><p class="web">gofiodesign.eu</p>' % (LOGO % (230, 230), sub, line))
 
 PROJ = {

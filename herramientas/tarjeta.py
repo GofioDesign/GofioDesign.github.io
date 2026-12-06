@@ -1,7 +1,8 @@
 # Tarjeta de visita Gofio Design, sistema pintadera (nov 2026).
 # 85x55 mm + 3 mm de sangrado por lado. Unidad interna: 0,1 mm. Lienzo 910x610.
 # Uso: python -I herramientas/tarjeta.py "$PWD" assets/marca/tarjeta-visita
-# (luego: PNG y PDF de imprenta, ver herramientas/LEEME.md)
+# Escribe también los PNG y el PDF de imprenta con Chrome sin ventana (variable CHROME):
+# cairosvg no pinta bien las máscaras del rayado a bolígrafo.
 # Toma el logotipo y el título del kit de la web (assets/marca) y las fuentes de assets/fonts.
 # Tintas planas, sin relieves ni sombras (normas de gofiodesign.eu/marca.html).
 import os, re, sys
@@ -11,6 +12,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 import segno
+import shutil, subprocess, tempfile
 
 REPO, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
@@ -50,10 +52,15 @@ def texto(t, size, ls, f):
 def plano(d, x, y, fill):
     return f'<path d="{d}" transform="translate({x:.2f} {y:.2f})" fill="{fill}"/>'
 
+# El título rayado (titulo-boli-*) recorta su caja a 22 19 636 82; aquí se coloca en la caja
+# 0 0 682 120 del título liso para que las cuentas de posición sirvan para los dos.
+CAJA_TITULO = [0, 0, 682, 120]
+
 def kit(nombre, x, y, w, color):
     """Incrusta un SVG del kit (logotipo, título) a la anchura w, con su tinta."""
     s = open(f'{REPO}/assets/marca/{nombre}.svg').read()
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', s).group(1).split()]
+    if nombre.startswith('titulo-'): vb = CAJA_TITULO
     h = w * vb[3] / vb[2]
     cuerpo = re.sub(r'^<svg[^>]*>|</svg>\s*$', '', s.strip())
     return (f'<svg x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" viewBox="{" ".join(map(str, vb))}" '
@@ -82,14 +89,14 @@ def anverso(guias=False):
     p = [f'<rect width="{W}" height="{H}" fill="{BARRO}"/>']
     fr_alto = 40; fr_y = H - B - 22 - fr_alto          # friso dentro del margen, sobre el corte
     lw = 210; tw = 470; aire = 46
-    _, lh = kit('logotipo-crema', 0, 0, lw, CREMA); _, th = kit('titulo-crema', 0, 0, tw, CREMA)
+    _, lh = kit('logotipo-crema', 0, 0, lw, CREMA); _, th = kit('titulo-boli-crema', 0, 0, tw, CREMA)
     gsz = 30; lema = texto(LEMA, gsz, 0.02, n6) if LEMA else None
     extra = (34 + gsz * 0.72) if lema else 0
     if lema: lw = 180
     _, lh = kit('logotipo-crema', 0, 0, lw, CREMA)
     arriba = B + 22 + 40; bloque = lh + aire + th + extra; y0 = arriba + (fr_y - arriba - bloque) / 2
     p.append(kit('logotipo-crema', (W - lw) / 2, y0, lw, CREMA)[0])
-    p.append(kit('titulo-crema', (W - tw) / 2, y0 + lh + aire, tw, CREMA)[0])
+    p.append(kit('titulo-boli-crema', (W - tw) / 2, y0 + lh + aire, tw, CREMA)[0])
     if lema:
         p.append(plano(lema[0], (W - lema[1]) / 2, y0 + lh + aire + th + extra, CREMA))
     p.append(friso(fr_y, CREMA, fr_alto, girar=True))   # la de abajo, girada 180°
@@ -195,7 +202,7 @@ def reverso(guias=False):
     th = tw * 120 / 682
     x0 = S + ((W - 2 * S) - (lw + gap + tw)) / 2
     ly = arriba + (sy - arriba - lw) / 2
-    p.append(kit('logotipo-marron', x0, ly, lw, MARRON)[0])
+    p.append(kit('sol-plano-marron', x0, ly, lw, MARRON)[0])   # a 10 mm, tinta plena: el rayado no aguantaría la imprenta
     tx = x0 + lw + gap
     bloque = th * 0.86 + 12 + 2 * 22                        # título (sin el aire de su caja) y dos líneas
     ty = ly + (lw - bloque) / 2 - th * 0.08
@@ -226,4 +233,20 @@ for n, f in (('anverso', anverso), ('reverso', reverso)):
     open(f'{OUT}/tarjeta-{n}.svg', 'w').write(f())
     open(f'{OUT}/tarjeta-{n}-guias.svg', 'w').write(f(guias=True))
 open(f'{OUT}/juangonzalez.vcf', 'w', newline='').write(VCARD)   # subir a gofiodesign.eu/personal/
+
+# ---------- PNG (vista previa, 15 px/mm) y PDF de imprenta (2 páginas, vectorial) ----------
+CHROME = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium') or 'chromium'
+CHROME_OPC = ['--headless=new', '--no-sandbox', '--hide-scrollbars', '--disable-gpu', '--allow-file-access-from-files']
+with tempfile.TemporaryDirectory() as d:
+    caras = [open(f'{OUT}/tarjeta-{n}.svg').read() for n in ('anverso', 'reverso')]
+    for n, c in zip(('anverso', 'reverso'), caras):
+        html = os.path.join(d, n + '.html')
+        open(html, 'w').write('<!doctype html><style>html,body{margin:0;overflow:hidden}svg{display:block;width:1365px;height:915px}</style>' + c)
+        subprocess.run([CHROME, *CHROME_OPC, '--window-size=1365,915', f'--screenshot={os.path.abspath(f"{OUT}/tarjeta-{n}.png")}', 'file://' + html],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    html = os.path.join(d, 'imprenta.html')
+    open(html, 'w').write('<!doctype html><style>@page{size:91mm 61mm;margin:0}html,body{margin:0}'
+                          'svg{display:block;width:91mm;height:61mm;break-after:page}</style>' + ''.join(caras))
+    subprocess.run([CHROME, *CHROME_OPC, '--no-pdf-header-footer', f'--print-to-pdf={os.path.abspath(f"{OUT}/tarjeta-visita-imprenta.pdf")}', 'file://' + html],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 print('ok', OUT)
