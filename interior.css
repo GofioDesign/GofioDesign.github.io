@@ -110,6 +110,14 @@
 .sembrado-entrada:first-child { border-top: 0; padding-top: 0; }
 .sembrado-meta { margin: 0; font-size: 0.95rem; }
 .sembrado-proyecto { font-weight: 700; }
+/* «i» en un círculo: lleva a la ficha del proyecto */
+.sembrado-info {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 2rem; height: 2rem; margin-left: 0.25rem; border-radius: 50%; color: var(--crema);
+}
+.sembrado-info svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.sembrado-info .punto { fill: currentColor; stroke: none; }
+.sembrado-info:hover, .sembrado-info:focus-visible { background: var(--crema); color: var(--barro); }
 .sembrado-entrada h3 { margin: 0.45rem 0 0; font-size: 1.25rem; line-height: 1.3; color: var(--crema-viva); text-wrap: balance; }
 .sembrado-entrada h3 a { color: inherit; }
 .sembrado-entrada h3 + p { margin: 0.6rem 0 0; max-width: 62ch; line-height: 1.7; }
@@ -131,3 +139,13 @@
   .frente-pintadera { grid-row: auto; }
 }
 .sembrado-pintadera { display: inline-block; width: 1.6em; height: 1.6em; margin-right: 0.5em; vertical-align: -0.45em; color: var(--crema); }
+
+/* Ficha individual de proyecto (ficha-*.html, de sembrando.py) */
+.ficha-sola .ficha-vista { max-width: 44rem; margin-top: 0.5rem; }
+.ficha-sola dl { max-width: 44rem; font-size: 1.1rem; }
+.ficha-sola dl div { margin-top: 1.1rem; }
+.ficha-sola dt { display: block; }
+.ficha-sola dt::after { content: ""; }
+.ficha-sola dd { display: block; }
+.ficha-volver { margin-top: 2rem; font-weight: 700; }
+.ficha-volver a { display: inline-block; padding-block: 0.3rem; }

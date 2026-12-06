@@ -37,7 +37,7 @@ jobs:
         run: python -I herramientas/sembrando.py "$PWD"
       - name: Subir si hay cambios
         run: |
-          git add sembrando.html sowing.html aussaat.html semailles.html sembrando.xml herramientas/datos/sembrando-cache.json
+          git add sembrando.html sowing.html aussaat.html semailles.html sembrando.xml herramientas/datos/sembrando-cache.json ficha-*.html
           if git diff --cached --quiet; then
             echo "Sin novedades."
             exit 0

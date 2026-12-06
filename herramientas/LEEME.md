@@ -94,3 +94,7 @@ python -I herramientas/menu.py "$PWD"
 Para añadir una sección al menú, edita `TEXTO` y `bloque()` en `menu.py` y vuelve a ejecutar todos los generadores. El tema claro son variables en `portada.css` (`[data-tema="claro"]`) y los frisos `assets/pintaderas/*-tinta.svg`. Se activa solo si el sistema pide más contraste y la persona no ha elegido nada.
 
 Las fichas de las extensiones en Proyectos se copian de `extensiones.html` (y sus traducciones) al ejecutar `proyectos_i18n.py`: se editan allí.
+
+## Fichas individuales de proyecto
+
+`sembrando.py` escribe también `ficha-<proyecto>.html` (y `-en`, `-de`, `-fr`) por cada `<article class="ficha" id="…">` de la página de Proyectos: «Qué hemos hecho y por qué» sale de esa ficha (Problema · Idea · Concepto/Plan · Hecho) y «Cómo lo estamos mejorando», de las entradas de «Dónde sembramos» con el mismo `"ficha"` en `datos/sembrando-*.json`. En «Dónde sembramos», esas entradas llevan una «i» en un círculo que lleva a la ficha. Para dar ficha a un proyecto nuevo: ponle `id` a su artículo en `proyectos.html`, `"ficha": "<id>"` a su fuente o entradas, y añade las cuatro URL a `sitemap.xml`.
