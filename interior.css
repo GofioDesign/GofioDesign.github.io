@@ -32,7 +32,12 @@
 .ficha dd { display: inline; margin: 0; }
 .ficha dt { color: var(--crema-viva); }
 .ficha-enlace { align-self: flex-start; margin-top: auto; padding-top: 1rem; font-weight: 700; color: var(--crema-viva); }
-.ficha-enlace a { display: inline-block; padding-block: 0.3rem; }
+/* «Ver proyecto»: acción secundaria, píldora con borde como .boton-borde */
+.ficha-enlace a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.2rem;
+  border: 2px solid currentColor; border-radius: 999px; text-decoration: none;
+}
+.ficha-enlace a:hover { background: var(--crema); color: var(--barro); }
 .ficha-pronto { margin-top: auto; padding-top: 1rem; font-weight: 700; font-style: italic; }
 
 /* Kit de marca */
@@ -113,7 +118,7 @@
 /* «i» en un círculo: lleva a la ficha del proyecto */
 .sembrado-info {
   display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
-  width: 2rem; height: 2rem; margin-left: 0.25rem; border-radius: 50%; color: var(--crema);
+  width: 2.75rem; height: 2.75rem; margin: -0.375rem 0 -0.375rem 0.1rem; border-radius: 50%; color: var(--crema);  /* 44 px para el dedo */
 }
 .sembrado-info svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .sembrado-info .punto { fill: currentColor; stroke: none; }

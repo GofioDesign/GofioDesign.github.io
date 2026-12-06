@@ -158,6 +158,19 @@ img { height: auto; }
 .boton-whatsapp svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .boton-whatsapp:hover { background: #edc271; }
 .boton-whatsapp:active { transform: translateY(1px); }
+/* Bajo el botón, en pequeño: teléfono y correo para quien no usa WhatsApp */
+.accion { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+.contacto-alt { margin: 0; font-size: 0.95rem; line-height: 1.5; text-align: right; }
+.contacto-alt a { display: inline-block; padding-block: 0.35rem; font-weight: 700; }
+
+/* Jerarquía de botones: 1 relleno (contactar) · 2 borde (ver proyectos, Dónde sembramos, Ver proyecto)
+   · 3 menú en negrita · 4 enlaces subrayados · 5 utilidades (Accesibilidad, Idioma) sin borde */
+.boton-borde {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.3rem;
+  border: 2px solid currentColor; border-radius: 999px;
+  font-weight: 700; line-height: 1.2; text-decoration: none; color: var(--crema-viva);
+}
+.boton-borde:hover { background: var(--crema); color: var(--barro); }
 
 /* ---------- Tres capas: figuras base de las pintaderas ---------- */
 .capas {
@@ -172,7 +185,8 @@ img { height: auto; }
   text-decoration: none; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.35;
   border-radius: 4px;
 }
-.capas a:hover span { text-decoration: underline; text-decoration-thickness: 1px; }
+.capas a span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.capas a:hover span { text-decoration-thickness: 2px; }
 .pintadera { flex: none; width: 76px; height: 76px; color: var(--crema); }
 
 /* ---------- Proyectos ---------- */
@@ -196,9 +210,7 @@ h2 {
 .azulejo span { display: block; margin-top: 0.9rem; font-weight: 700; font-size: 1.1rem; }
 .azulejo:hover img { border-color: var(--ambar); }
 .azulejo:hover span { text-decoration: underline; }
-.ver-todos { margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 0; max-width: var(--medida); }
-.ver-todos + .ver-todos { margin-top: 0.5rem; }
-.ver-todos a { display: inline-block; padding-block: 0.4rem; font-weight: 700; color: var(--crema-viva); }
+.ver-todos { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 0; }
 
 /* ---------- Qué hacemos ---------- */
 .capas-detalle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.75rem, 5vw, 4.5rem); }
@@ -250,7 +262,8 @@ h2 {
   font: inherit; font-weight: 700; min-height: 2.75rem; min-width: 7.5rem; padding: 0.5rem 1.4rem;
   cursor: pointer; border-radius: 999px;
 }
-.cookie-accept { background: var(--crema); border: 2px solid var(--crema); color: var(--barro-hondo); }
+/* Aceptar y Rechazar con el mismo peso: rechazar tiene que ser igual de fácil */
+.cookie-accept { background: transparent; border: 2px solid var(--crema); color: var(--crema); }
 .cookie-reject { background: transparent; border: 2px solid var(--crema); color: var(--crema); }
 .cookie-actions button:hover { text-decoration: underline; }
 
@@ -270,12 +283,12 @@ h2 {
   display: inline-flex; align-items: center; gap: 0.4rem;
   min-height: 2.75rem; padding: 0.4rem 1rem; list-style: none;
   font-size: 0.95rem; font-weight: 700; line-height: 1.2;
-  color: var(--crema); border: 2px solid var(--crema); border-radius: 999px; cursor: pointer;
+  color: var(--crema); border: 2px solid transparent; border-radius: 999px; cursor: pointer;
 }
 .selector-fondo summary::-webkit-details-marker { display: none; }
 .selector-fondo summary::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.15em) rotate(45deg); }
 .selector-fondo[open] summary::after { transform: translateY(0.1em) rotate(-135deg); }
-.selector-fondo summary:hover { background: var(--crema); color: var(--barro); }
+.selector-fondo summary:hover, .selector-fondo[open] summary { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .selector-fondo-panel {
   position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20;
   width: max-content; max-width: min(30rem, calc(100vw - 2rem)); max-height: calc(100vh - 8rem); overflow-y: auto; padding: 0.4rem;
@@ -318,8 +331,6 @@ h2 {
 [data-tema="claro"] .boton-whatsapp:hover { background: #333333; }
 [data-tema="claro"] .skip-link { color: #ffffff; }
 [data-tema="claro"] .cookie-banner { border-bottom: 2px solid #1a1a1a; }
-[data-tema="claro"] .cookie-accept { color: #ffffff; }
-[data-tema="claro"] .selector-fondo summary:hover { color: #ffffff; }
 [data-tema="claro"] .selector-fondo .segmentos > label:not(:has(input:checked)):hover { background: #ededed; }
 
 /* ---------- Color «claro» (data-tema="papel"): marfil, texto en bic azul, pintaderas en bic rojo ---------- */
@@ -362,7 +373,7 @@ h2 {
 [data-tema="papel"] .ficha-vacia { border-color: var(--bic-rojo); }
 [data-tema="papel"] .boton-whatsapp { color: #f6f4ee; }
 [data-tema="papel"] .boton-whatsapp:hover { background: #0d2260; }
-[data-tema="papel"] .skip-link, [data-tema="papel"] .cookie-accept, [data-tema="papel"] .selector-fondo summary:hover { color: #f6f4ee; }
+[data-tema="papel"] .skip-link { color: #f6f4ee; }
 [data-tema="papel"] .selector-fondo .segmentos > label:not(:has(input:checked)):hover { background: #e6e2d8; }
 [data-tema="papel"] .cookie-banner { border-bottom: 2px solid var(--bic-rojo); }
 [data-tema="papel"] .pieza-vista { background: #8b421e; }
@@ -373,13 +384,13 @@ h2 {
 .lenguas-movil summary {
   display: inline-flex; align-items: center; gap: 0.4rem;
   min-height: 2.75rem; padding: 0.4rem 0.9rem; list-style: none;
-  font-size: 0.95rem; font-weight: 800; line-height: 1.2;
-  color: var(--crema); border: 2px solid var(--crema); border-radius: 999px; cursor: pointer;
+  font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+  color: var(--crema); border: 2px solid transparent; border-radius: 999px; cursor: pointer;
 }
 .lenguas-movil summary::-webkit-details-marker { display: none; }
 .lenguas-movil summary::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.15em) rotate(45deg); }
 .lenguas-movil[open] summary::after { transform: translateY(0.1em) rotate(-135deg); }
-.lenguas-movil summary:hover { background: var(--crema); color: var(--barro); }
+.lenguas-movil summary:hover, .lenguas-movil[open] summary { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .lenguas-movil-panel {
   position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20;
   min-width: 11rem; margin: 0; padding: 0.4rem; list-style: none;
@@ -392,7 +403,7 @@ h2 {
 .lenguas-movil-panel b { min-width: 1.8rem; }
 .lenguas-movil-panel a:hover { background: var(--barro-hondo); text-decoration: underline; }
 .lenguas-movil-panel a[aria-current="page"] { background: var(--crema); color: var(--barro); }
-[data-tema="papel"] .lenguas-movil summary:hover, [data-tema="papel"] .lenguas-movil-panel a[aria-current="page"] { color: #f6f4ee; }
+[data-tema="papel"] .lenguas-movil-panel a[aria-current="page"] { color: #f6f4ee; }
 [data-tema="papel"] .lenguas-movil-panel a:not([aria-current]):hover { background: #e6e2d8; }
 
 /* ---------- Modo de alto contraste del sistema ---------- */
@@ -409,7 +420,10 @@ h2 {
 @media (max-width: 48rem) {
   .nav-secciones { order: 3; flex-basis: 100%; margin-right: 0; }
   .frente { grid-template-columns: 1fr; }
-  .boton-whatsapp { justify-self: start; }
+  .accion { align-items: flex-start; }
+  .contacto-alt { text-align: left; }
+  .contacto-alt .sep { display: none; }
+  .contacto-alt a:last-child { display: block; width: fit-content; }
   .capas { grid-template-columns: 1fr; padding-block: 1rem; }
   /* :root[data-tema] para ganar a los separadores de cada tema, que si no se repiten por todo el bloque */
   .capas li + li, :root[data-tema] .capas li + li { padding-left: 0; background: none; }

@@ -8,16 +8,16 @@ TITULO_BOLI = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dat
 SYMBOLS = open(symfile, encoding="utf-8").read().strip()
 WA = "M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"
 # Versiones para saltar la caché del navegador: súbelas al cambiar portada.css o los favicons
-V_CSS = "20261206g"
+V_CSS = "20261206h"
 V_FAVICON = "20261206"
 GD_OLD = '<path d="M64 99.1887V171.876C27.0639 161.429 0 127.47 0 87.1886C0 42.6581 33.0758 5.85272 76 0V87.1886H38V99.1887H64Z"/><path d="M100 1.52588e-05C142.924 5.85274 176 42.6581 176 87.1887C176 131.719 142.924 168.525 100 174.377L100 1.52588e-05Z"/>'
 
 # Enlace a «Dónde estamos sembrando» (herramientas/sembrando.py), debajo de los proyectos
 SEMBRANDO = {
- "es": ("sembrando.html", "Dónde estamos sembrando: lo último de nuestras webs y procesos"),
- "en": ("sowing.html", "Where we are sowing: the latest from our websites and processes"),
- "de": ("aussaat.html", "Wo wir gerade säen: Neues aus unseren Websites und Prozessen"),
- "fr": ("semailles.html", "Là où nous semons : les nouveautés de nos sites et processus"),
+ "es": ("sembrando.html", "Dónde sembramos"),
+ "en": ("sowing.html", "Where we sow"),
+ "de": ("aussaat.html", "Wo wir säen"),
+ "fr": ("semailles.html", "Où nous semons"),
 }
 
 PAGES = {
@@ -28,9 +28,9 @@ PAGES = {
    skip="Saltar al contenido", home="Gofio Design, inicio", navlabel="Idiomas", pfile="proyectos.html", projects="Proyectos",
    lema="Cultivamos soluciones",
    hook="Proyectos y consultoría para la transformación ecosocial. Tecnología, diseño, agricultura y talleres, desde Tenerife.",
-   cta="Escríbeme por WhatsApp", layerslabel="Tres capas de trabajo",
+   cta="Escríbeme por WhatsApp", alt=("O llámame:", "Correo y más formas de contacto"), layerslabel="Tres capas de trabajo",
    layers=["Identidad e infraestructura digital", "Paisaje y territorio canario", "Gestión de activos y dinamización"],
-   h_proj="Proyectos reales", all="Ver todos los proyectos: publicados, en marcha y extensiones",
+   h_proj="Proyectos reales", all="Ver todos los proyectos",
    h_serv="Qué hacemos",
    items=[[("Sistemas de marca", "Logotipos y branding para empresas en Canarias que buscan proyectar profesionalidad y raíces."),
            ("Redes de datos", "Instalación técnica y certificación de redes para oficinas, alojamientos y viviendas en la isla."),
@@ -53,9 +53,9 @@ PAGES = {
    skip="Skip to content", home="Gofio Design, home", navlabel="Languages", pfile="projects.html", projects="Projects",
    lema="We grow solutions",
    hook="Projects and consultancy for eco-social change. Technology, design, farming and workshops, from Tenerife.",
-   cta="Message me on WhatsApp", layerslabel="Three layers of work",
+   cta="Message me on WhatsApp", alt=("Or call me:", "Email and other ways to reach me"), layerslabel="Three layers of work",
    layers=["Digital identity and infrastructure", "Canarian landscape and territory", "Asset management and community engagement"],
-   h_proj="Real projects", all="See all projects: published, in progress and extensions",
+   h_proj="Real projects", all="See all projects",
    h_serv="What we do",
    items=[[("Brand systems", "Logos and branding for companies in the Canary Islands that want to project professionalism and roots."),
            ("Data networks", "Technical installation and certification of networks for offices, holiday lets and homes on the island."),
@@ -78,9 +78,9 @@ PAGES = {
    skip="Zum Inhalt springen", home="Gofio Design, Startseite", navlabel="Sprachen", pfile="projekte.html", projects="Projekte",
    lema="Wir lassen Lösungen wachsen",
    hook="Projekte und Beratung für den sozial-ökologischen Wandel. Technologie, Gestaltung, Landwirtschaft und Workshops, von Teneriffa aus.",
-   cta="Schreiben Sie mir auf WhatsApp", layerslabel="Drei Arbeitsbereiche",
+   cta="Schreiben Sie mir auf WhatsApp", alt=("Oder rufen Sie mich an:", "E-Mail und weitere Kontaktwege"), layerslabel="Drei Arbeitsbereiche",
    layers=["Digitale Identität und Infrastruktur", "Kanarische Landschaft und Territorium", "Asset Management und Community-Engagement"],
-   h_proj="Echte Projekte", all="Alle Projekte ansehen: veröffentlicht, laufend und Erweiterungen",
+   h_proj="Echte Projekte", all="Alle Projekte ansehen",
    h_serv="Was wir machen",
    items=[[("Markensysteme", "Logos und Branding für Unternehmen auf den Kanaren, die Professionalität und Verwurzelung zeigen wollen."),
            ("Datennetzwerke", "Technische Installation und Zertifizierung von Netzwerken für Büros, Ferienunterkünfte und Wohnungen auf der Insel."),
@@ -103,9 +103,9 @@ PAGES = {
    skip="Aller au contenu", home="Gofio Design, accueil", navlabel="Langues", pfile="projets.html", projects="Projets",
    lema="Nous cultivons des solutions",
    hook="Projets et conseil pour la transformation écosociale. Technologie, design, agriculture et ateliers, depuis Tenerife.",
-   cta="Écrivez-moi sur WhatsApp", layerslabel="Trois domaines de travail",
+   cta="Écrivez-moi sur WhatsApp", alt=("Ou appelez-moi :", "E-mail et autres moyens de contact"), layerslabel="Trois domaines de travail",
    layers=["Identité numérique et infrastructure", "Paysage et territoire canarien", "Gestion d’actifs et dynamisation sociale"],
-   h_proj="Projets réels", all="Voir tous les projets : publiés, en cours et extensions",
+   h_proj="Projets réels", all="Voir tous les projets",
    h_serv="Ce que nous faisons",
    items=[[("Systèmes de marque", "Logos et image de marque pour les entreprises des Canaries qui veulent affirmer leur professionnalisme et leurs racines."),
            ("Réseaux de données", "Installation technique et certification de réseaux pour bureaux, hébergements touristiques et logements sur l’île."),
@@ -235,7 +235,11 @@ def page(lang):
                '<svg viewBox="22 19 636 82" aria-hidden="true" focusable="false">%s</svg></h1>' % TITULO_BOLI)
     out.append('        <p class="lema">%s</p>' % p["lema"])
     out.append('        <p class="gancho">%s</p>' % p["hook"].replace(". ", ".<br />\n          ", 1))
-    out.append('        ' + btn)
+    # Acción principal (WhatsApp) y, debajo y en pequeño, las alternativas para quien no usa WhatsApp
+    out.append('        <div class="accion">')
+    out.append('          ' + btn.replace("\n", "\n  "))
+    out.append('          <p class="contacto-alt">%s <a href="tel:+34623760960">+34 623 760 960</a><span class="sep" aria-hidden="true"> · </span><a href="#contacto">%s</a></p>' % p["alt"])
+    out.append('        </div>')
     out.append('      </div>')
     out.append('')
     out.append('      <div class="friso-fino" aria-hidden="true"></div>')
@@ -251,8 +255,9 @@ def page(lang):
     out.append('        <ul class="azulejos">')
     out.append("\n".join(tiles))
     out.append('        </ul>')
-    out.append('        <p class="ver-todos"><a href="%s">%s</a></p>' % (p["pfile"], p["all"]))
-    out.append('        <p class="ver-todos"><a href="%s">%s</a></p>' % SEMBRANDO[lang])
+    # Acciones secundarias: píldora con borde
+    out.append('        <p class="ver-todos"><a class="boton-borde" href="%s">%s</a> <a class="boton-borde" href="%s">%s</a></p>'
+               % ((p["pfile"], p["all"]) + SEMBRANDO[lang]))
     out.append('      </section>')
     out.append('')
     out.append('      <div class="friso-fino" aria-hidden="true"></div>')
