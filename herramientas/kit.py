@@ -57,7 +57,11 @@ files["icono-app.svg"] = svg("0 0 512 512",
 # El mismo dibujo sirve para favicon.ico, apple-touch-icon e icon-192/512.
 FAVICON = ('<rect width="120" height="120" fill="%s"/>'
            '<svg x="-1.5" y="-1.5" width="123" height="123" viewBox="0 0 120 120">%s</svg>' % (BARRO, LOGO16))
-files["favicon.svg"] = svg("0 0 120 120", FAVICON, "Gofio Design", CREMA)
+# Favicon de la pestaña: la pintadera sola, sin cuadrado (fondo transparente). Barro sobre pestañas claras,
+# crema sobre pestañas oscuras. Los iconos de app (apple-touch-icon, icon-192/512) siguen con el barro a sangre.
+FAVICON_TAB = ('<style>svg{color:%s}@media (prefers-color-scheme:dark){svg{color:%s}}</style>'
+               '<svg width="120" height="120" viewBox="0 0 120 120">%s</svg>' % (BARRO, CREMA, LOGO16))
+files["favicon.svg"] = svg("0 0 120 120", FAVICON_TAB, "Gofio Design")
 # Imagen para redes 1200x630: barro, frisos arriba y abajo, pintadera y título
 tile = re.sub(r'^<svg[^>]*>|</svg>\s*$', "", FRISO.strip())
 og = ('<defs><pattern id="friso" width="192" height="44" patternUnits="userSpaceOnUse">%s</pattern></defs>'
@@ -86,5 +90,6 @@ write(os.path.join(R, "og.html"), page(1200, 630, inline("0 0 1200 630", og, CRE
 for size in (180, 192, 512):
     write(os.path.join(R, "icon-%d.html" % size), page(size, size, inline("0 0 120 120", FAVICON, CREMA)))
 for size in (16, 32, 48):
-    write(os.path.join(R, "fav-%d.html" % size), page(size, size, inline("0 0 120 120", FAVICON, CREMA)))
+    write(os.path.join(R, "fav-%d.html" % size), page(size, size, inline("0 0 120 120",
+          '<svg width="120" height="120" viewBox="0 0 120 120">%s</svg>' % LOGO16, BARRO)))
 print("ok", len(files))
