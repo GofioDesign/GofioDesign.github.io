@@ -53,13 +53,14 @@ NOMBRE_LENGUA = {"es": "Español", "en": "English", "de": "Deutsch", "fr": "Fran
 # Las pintaderas (símbolos SVG) salen de datos/symbols.txt, que escribe pintaderas.py
 SIMBOLOS = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "symbols.txt"), encoding="utf-8").read().strip()
 # Fondo en dos ejes, guardados en localStorage: «color» (oscuro | claro) y «textura» (arrugado | liso).
-# Por defecto, claro y arrugado; si el sistema pide más contraste y no se ha elegido nada, liso.
+# Por defecto, claro y arrugado; si el sistema pide más contraste o es una pantalla táctil (móvil, tablet)
+# y no se ha elegido nada, liso: el filtro del papel hace muy lento el scroll en el móvil.
 # Claro = data-tema="papel" (marfil, bic azul y rojo); liso = data-liso. ?color= y ?textura= en la URL
 # mandan sobre lo guardado, sin guardarlo. «texto» (normal | grande | muy-grande) escala la letra.
 CABEZA = ("<script>/*tema*/try{var r=document.documentElement,q=location.search,"
           "c=(/[?&]color=(oscuro|claro)/.exec(q)||[])[1]||localStorage.getItem(\"color\")||\"claro\","
           "x=(/[?&]textura=(arrugado|liso)/.exec(q)||[])[1]||localStorage.getItem(\"textura\")||"
-          "(matchMedia(\"(prefers-contrast: more)\").matches?\"liso\":\"arrugado\");"
+          "(matchMedia(\"(prefers-contrast: more), (pointer: coarse)\").matches?\"liso\":\"arrugado\");"
           "if(c===\"claro\")r.dataset.tema=\"papel\";if(x===\"liso\")r.dataset.liso=\"\";"
           "var z=localStorage.getItem(\"texto\");if(z&&z!==\"normal\")r.dataset.texto=z}catch(e){}</script>")
 
