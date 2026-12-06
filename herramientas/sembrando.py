@@ -41,28 +41,28 @@ TEXTOS = {
                hook="Lo último de las webs y los procesos que tenemos en marcha. Lo más reciente, arriba.",
                h_lista="Últimas novedades", idioma="", vacio="Todavía no hay novedades.",
                h_seguir="Síguelo", seguir='Toda esta lista también está en un <a href="sembrando.xml" type="application/rss+xml">feed RSS</a> para tu lector de noticias.',
-               nueva=" (se abre en otra pestaña)", rss="Dónde estamos sembrando (RSS)"),
+               nueva=" (se abre en otra pestaña)", rss="Dónde estamos sembrando (RSS)", ficha="Ficha del proyecto %s"),
     "en": dict(file="sowing.html", title="Where we are sowing",
                desc="The latest from Gofio Design’s websites and processes: Macaronesico, Diez Claves, AYAREA, art and work on the land.",
                hook="The latest from the websites and processes we have under way. Newest first.",
                h_lista="Latest news", idioma="Most entries are in Spanish, the language they were published in.",
                vacio="No news yet.",
                h_seguir="Follow along", seguir='This whole list is also available as an <a href="sembrando.xml" type="application/rss+xml">RSS feed</a> for your news reader.',
-               nueva=" (opens in a new tab)", rss="Where we are sowing (RSS)"),
+               nueva=" (opens in a new tab)", rss="Where we are sowing (RSS)", ficha="About the project %s"),
     "de": dict(file="aussaat.html", title="Wo wir gerade säen",
                desc="Neues aus den Websites und Prozessen von Gofio Design: Macaronesico, Diez Claves, AYAREA, Kunst und Arbeit vor Ort.",
                hook="Neues aus den Websites und Prozessen, die gerade laufen. Das Neueste zuerst.",
                h_lista="Neueste Einträge", idioma="Die meisten Einträge sind auf Spanisch, in der Sprache, in der sie erschienen sind.",
                vacio="Noch keine Einträge.",
                h_seguir="Dranbleiben", seguir='Die ganze Liste gibt es auch als <a href="sembrando.xml" type="application/rss+xml">RSS-Feed</a> für deinen Feedreader.',
-               nueva=" (öffnet in neuem Tab)", rss="Wo wir gerade säen (RSS)"),
+               nueva=" (öffnet in neuem Tab)", rss="Wo wir gerade säen (RSS)", ficha="Projektsteckbrief %s"),
     "fr": dict(file="semailles.html", title="Là où nous semons",
                desc="Les nouveautés des sites et des processus de Gofio Design : Macaronesico, Diez Claves, AYAREA, l’art et le travail sur le terrain.",
                hook="Les nouveautés des sites et des processus en cours. Les plus récentes en premier.",
                h_lista="Dernières nouveautés", idioma="La plupart des entrées sont en espagnol, la langue dans laquelle elles ont été publiées.",
                vacio="Pas encore de nouveautés.",
                h_seguir="Suivre", seguir='Toute cette liste existe aussi en <a href="sembrando.xml" type="application/rss+xml">flux RSS</a> pour votre lecteur.',
-               nueva=" (s’ouvre dans un nouvel onglet)", rss="Là où nous semons (RSS)"),
+               nueva=" (s’ouvre dans un nouvel onglet)", rss="Là où nous semons (RSS)", ficha="Fiche du projet %s"),
 }
 EN_IDIOMA = {  # etiqueta visible cuando la entrada no está en el idioma de la página
     "es": {"en": "en inglés", "pt": "en portugués", "de": "en alemán", "fr": "en francés"},
@@ -197,7 +197,7 @@ def recoger():
     todas = []
     for f in fuentes:
         for e in nueva_cache.get(f["id"], []):
-            todas.append(dict(e, proyecto=f["proyecto"], web=f["web"], pintadera=f.get("pintadera", "cuadrado")))
+            todas.append(dict(e, proyecto=f["proyecto"], web=f["web"], pintadera=f.get("pintadera", "cuadrado"), ficha=f.get("ficha")))
     for e in leer_json("sembrando-manual.json", []):
         if e.get("publicado", True):
             todas.append(e)
@@ -225,7 +225,7 @@ def fecha_legible(iso, lang):
     return "%d %s %d" % (d, mes, a)
 
 
-def lista(entradas, lang):
+def lista(entradas, lang, con_info=True):
     t = TEXTOS[lang]
     if not entradas:
         return ['        <p>%s</p>' % t["vacio"]]
@@ -241,6 +241,12 @@ def lista(entradas, lang):
             e.get("pintadera", "cuadrado"), e["fecha"], fecha_legible(e["fecha"], lang), html.escape(e["proyecto"]))
         if etiqueta:
             meta += ' · <span class="sembrado-idioma">%s</span>' % etiqueta
+        if e.get("ficha") and con_info:
+            # «i» en un círculo que lleva a la ficha del proyecto en la página de Proyectos
+            meta += (' <a class="sembrado-info" href="%s" aria-label="%s" title="%s">'
+                     '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/>'
+                     '<path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" class="punto"/></svg></a>') % (
+                archivo_ficha(e["ficha"], lang), t["ficha"] % html.escape(e["proyecto"]), t["ficha"] % html.escape(e["proyecto"]))
         L.append('          <li class="sembrado-entrada">')
         L.append('            <p class="sembrado-meta">%s</p>' % meta)
         if e.get("url"):
@@ -300,6 +306,86 @@ def pagina(entradas, lang):
     return menu.aplicar(cab + "</head>" + resto, t["file"])
 
 
+# --- Fichas individuales de proyecto (una por cada <article class="ficha" id="…"> de Proyectos) ---
+# Qué hemos hecho y por qué sale de la ficha de Proyectos (Problema · Idea · Concepto/Plan · Hecho);
+# cómo lo estamos mejorando, de las entradas de «Dónde sembramos» de ese proyecto. Nada se escribe a mano aquí.
+SLUG_FICHA = {"ext-1": "ia-a-pdf", "ext-2": "dezombify"}
+SUFIJO = {"es": "", "en": "-en", "de": "-de", "fr": "-fr"}
+TEXTOS_FICHA = {
+    "es": dict(h_hecho="Qué hemos hecho y por qué", h_mejora="Cómo lo estamos mejorando",
+               sin="Todavía no hay novedades publicadas de este proyecto.", volver="Volver a Proyectos",
+               todas="Todas las novedades en Dónde sembramos"),
+    "en": dict(h_hecho="What we did and why", h_mejora="How we are improving it",
+               sin="No updates published for this project yet.", volver="Back to Projects",
+               todas="All updates in Where we sow"),
+    "de": dict(h_hecho="Was wir gemacht haben und warum", h_mejora="Wie wir es verbessern",
+               sin="Zu diesem Projekt gibt es noch keine Neuigkeiten.", volver="Zurück zu den Projekten",
+               todas="Alle Neuigkeiten unter Wo wir säen"),
+    "fr": dict(h_hecho="Ce que nous avons fait et pourquoi", h_mejora="Comment nous l’améliorons",
+               sin="Pas encore de nouveautés publiées pour ce projet.", volver="Retour aux projets",
+               todas="Toutes les nouveautés dans Là où nous semons"),
+}
+
+
+def archivo_ficha(fid, lang):
+    return "ficha-%s%s.html" % (SLUG_FICHA.get(fid, fid), SUFIJO[lang])
+
+
+def fichas_de(lang):
+    s = io.open(os.path.join(root, PROYECTOS[lang]), encoding="utf-8").read()
+    return {m.group(1): m.group(0) for m in re.finditer(r'<article class="ficha" id="([^"]+)">.*?</article>', s, flags=re.S)}
+
+
+def pagina_ficha(fid, art, entradas, lang):
+    t, tf = TEXTOS[lang], TEXTOS_FICHA[lang]
+    nombre = re.search(r"<h3>(.*?)</h3>", art).group(1)
+    etiqueta = re.search(r'<span class="ficha-etiqueta">(.*?)</span>', art).group(1)
+    dl = re.search(r"<dl>.*?</dl>", art, flags=re.S).group(0)
+    enlace = re.search(r'<p class="ficha-enlace[^"]*">.*?</p>', art, flags=re.S).group(0)
+    img = re.search(r"<img [^>]*/>", art).group(0).replace(' loading="lazy"', "")
+    vista = re.search(r'<a class="ficha-vista".*?</a>', art, flags=re.S).group(0)
+    vista = re.sub(r"<img [^>]*/>", img, vista)
+    desc = html.unescape(re.sub(r"<[^>]+>", "", re.findall(r"<dd>(.*?)</dd>", dl, flags=re.S)[-1])).strip()
+    archivo = archivo_ficha(fid, lang)
+    s = io.open(os.path.join(root, PROYECTOS[lang]), encoding="utf-8").read()
+    cab, resto = s.split("</head>", 1)
+    cab = re.sub(r"<title>.*?</title>", "<title>%s | Gofio Design</title>" % nombre, cab)
+    cab = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(desc), cab)
+    for l in ORDEN:
+        cab = cab.replace("https://gofiodesign.eu/%s\"" % PROYECTOS[l], "https://gofiodesign.eu/%s\"" % archivo_ficha(fid, l))
+    blk = seo_lib.block(lang, archivo, nombre + " | Gofio Design", html.escape(desc),
+                        "assets/og/inicio-%s.png" % lang, seo_lib.ALT_HOME[lang])
+    cab = seo_lib.poner_bloque(cab, blk)
+    nav_ini = resto.index('<nav class="nav-lenguas"')
+    nav_fin = resto.index("</nav>", nav_ini)
+    nav = resto[nav_ini:nav_fin]
+    for l in ORDEN:
+        nav = nav.replace('href="%s"' % PROYECTOS[l], 'href="%s"' % archivo_ficha(fid, l))
+    resto = resto[:nav_ini] + nav + resto[nav_fin:]
+    resto = re.sub(r'<h1 class="titulo">.*?</h1>', '<h1 class="titulo">%s</h1>' % nombre, resto, count=1)
+    resto = re.sub(r'(<div class="frente frente-interior contenedor">.*?<p class="gancho">).*?(</p>)',
+                   lambda m: m.group(1) + etiqueta + m.group(2), resto, count=1, flags=re.S)
+    propias = [e for e in entradas if e.get("ficha") == fid]
+    main = ['    <main id="principal">',
+            '      <section class="contenedor ficha ficha-sola" aria-labelledby="h-hecho">',
+            '        <h2 id="h-hecho">%s</h2>' % tf["h_hecho"],
+            '        ' + vista,
+            '        ' + dl,
+            '        ' + enlace,
+            '      </section>', '',
+            '      <div class="friso-fino" aria-hidden="true"></div>', '',
+            '      <section class="contenedor" aria-labelledby="h-mejora">',
+            '        <h2 id="h-mejora">%s</h2>' % tf["h_mejora"]]
+    main += lista(propias, lang, con_info=False) if propias else ['        <p>%s</p>' % tf["sin"]]
+    main += ['        <p class="ficha-volver"><a href="%s">%s</a> · <a href="%s">%s</a></p>' % (
+                 PROYECTOS[lang], tf["volver"], t["file"], tf["todas"]),
+             '      </section>',
+             '    </main>']
+    resto = re.sub(r"    <main id=\"principal\">.*?</main>", lambda m: "\n".join(main), resto, count=1, flags=re.S)
+    menu.PAGINAS[archivo] = (lang, "proyectos")
+    return menu.aplicar(cab + "</head>" + resto, archivo)
+
+
 def rss(entradas):
     t = TEXTOS["es"]
     def x(s):
@@ -338,6 +424,10 @@ cambios = []
 for l in ORDEN:
     if escribir(os.path.join(root, TEXTOS[l]["file"]), pagina(entradas, l)):
         cambios.append(TEXTOS[l]["file"])
+for l in ORDEN:
+    for fid, art in fichas_de(l).items():
+        if escribir(os.path.join(root, archivo_ficha(fid, l)), pagina_ficha(fid, art, entradas, l)):
+            cambios.append(archivo_ficha(fid, l))
 if escribir(os.path.join(root, "sembrando.xml"), rss(entradas)):
     cambios.append("sembrando.xml")
 print("%d entradas; cambian: %s" % (len(entradas), ", ".join(cambios) or "nada"))
