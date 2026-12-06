@@ -36,7 +36,7 @@ TEXTO = {
                lead="Dites-moi ce dont vous avez besoin. Je réponds en personne, depuis Tenerife.", wa="Écrivez-moi sur WhatsApp",
                tel="Téléphone", correo="E-mail", lugar="Tenerife, îles Canaries. Je parle espagnol, anglais, allemand et français."),
 }
-V_JS = "20261205f"
+V_JS = "20261206a"
 # Prueba «papel y bic»: desplaza un poco lo que hay en la página según la inclinación de cada faceta
 # del papel (assets/papel/papel-relieve.svg, de papel.py). Solo se usa con [data-tema="papel"].
 FILTRO_PAPEL = ('<filter id="papel-pliegue" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" '
@@ -60,7 +60,23 @@ CABEZA = ("<script>/*tema*/try{var r=document.documentElement,q=location.search,
           "var z=localStorage.getItem(\"texto\");if(z&&z!==\"normal\")r.dataset.texto=z}catch(e){}</script>")
 
 
-def bloque(lang, actual, sangria="        "):
+IDIOMA = {"es": "Idioma", "en": "Language", "de": "Sprache", "fr": "Langue"}
+
+
+def lenguas_movil(lang, enlaces):
+    """Desplegable de idiomas para el móvil, con los mismos enlaces que .nav-lenguas (que en el móvil se oculta).
+    enlaces: [(código, href, es_actual)]. Sin banderas: un idioma no es un país."""
+    L = ['<details class="lenguas-movil">',
+         '  <summary><span class="solo-lector">%s: </span>%s</summary>' % (IDIOMA[lang], lang.upper()),
+         '  <ul class="lenguas-movil-panel">']
+    for cod, href, actual in enlaces:
+        cur = ' aria-current="page"' if actual else ""
+        L.append('    <li><a href="%s" hreflang="%s" lang="%s"%s><b>%s</b> %s</a></li>' % (href, cod, cod, cur, cod.upper(), NOMBRE_LENGUA[cod]))
+    L += ["  </ul>", "</details>"]
+    return L
+
+
+def bloque(lang, actual, sangria="        ", enlaces=()):
     t = TEXTO[lang]
     items = [("inicio", INICIO[lang], t["inicio"]), ("proyectos", PROY[lang], t["proyectos"]),
              ("servicios", INICIO[lang] + "#h-servicios", t["servicios"]), ("sembrando", SEMB[lang], t["sembrando"]),
@@ -80,8 +96,10 @@ def bloque(lang, actual, sangria="        "):
         for valor, txt in zip(valores, textos):
             L.append('      <label><input type="radio" name="%s" value="%s"><span>%s</span></label>' % (nombre, valor, txt))
         L.append('    </fieldset>')
-    L += ["  </div>", "</details>",
-          "<!-- /menu -->"]
+    L += ["  </div>", "</details>"]
+    if enlaces:
+        L += lenguas_movil(lang, enlaces)
+    L += ["<!-- /menu -->"]
     return "\n".join(sangria + x for x in L) + "\n"
 
 
@@ -115,8 +133,11 @@ def aplicar(s, archivo):
     s = re.sub(r"[ \t]*<!-- menu -->.*?<!-- /menu -->\n", "", s, flags=re.S)
     s = re.sub(r'[ \t]*<a class="volver"[^\n]*</a>\n', "", s)
     i = s.index('<nav class="nav-lenguas"')
+    nav = s[i:s.index("</nav>", i)]
+    enlaces = [(m.group(2), m.group(1), "aria-current" in m.group(0))
+               for m in re.finditer(r'<a href="([^"]*)" hreflang="(es|en|de|fr)"[^>]*>', nav)]
     i = s.rindex("\n", 0, i) + 1
-    s = s[:i] + bloque(lang, actual) + s[i:]
+    s = s[:i] + bloque(lang, actual, enlaces=enlaces) + s[i:]
     # contacto al principio del pie (el correo lo escribe script.js)
     s = re.sub(r"[ \t]*<!-- contacto -->.*?<!-- /contacto -->\n", "", s, flags=re.S)
     s = re.sub(r'[ \t]*<div id="email-placeholder"></div>\n', "", s)
