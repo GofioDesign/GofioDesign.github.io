@@ -14,18 +14,17 @@ document.addEventListener("DOMContentLoaded", function () {
     container.innerHTML = `<a href="mailto:${email}" class="contact-link">${email}</a>`;
   }
 
-  // 3. ACCESIBILIDAD: color (oscuro | claro), textura (arrugado | liso) y tamaño del texto. Se aplica en <head> antes de pintar;
+  // 3. ACCESIBILIDAD: color (oscuro | claro) y tamaño del texto. Se aplica en <head> antes de pintar;
   // aquí solo el selector, que lo cambia y lo guarda
   const selectorFondo = document.querySelector(".selector-fondo");
   if (selectorFondo) {
     const raiz = document.documentElement;
-    const actual = { color: raiz.dataset.tema === "papel" ? "claro" : "oscuro", textura: "liso" in raiz.dataset ? "liso" : "arrugado", texto: raiz.dataset.texto || "normal" };
+    const actual = { color: raiz.dataset.tema === "papel" ? "claro" : "oscuro", texto: raiz.dataset.texto || "normal" };
     selectorFondo.querySelectorAll('input[type="radio"]').forEach(function (r) {
       r.checked = actual[r.name] === r.value;
       r.addEventListener("change", function () {
         if (r.name === "color") { if (r.value === "claro") raiz.dataset.tema = "papel"; else delete raiz.dataset.tema; }
         else if (r.name === "texto") { if (r.value === "normal") delete raiz.dataset.texto; else raiz.dataset.texto = r.value; }
-        else if (r.value === "liso") raiz.dataset.liso = ""; else delete raiz.dataset.liso;
         try { localStorage.setItem(r.name, r.value); } catch (e) {}
       });
     });
