@@ -10,7 +10,8 @@ from fontTools.svgLib.path import parse_path
 
 repo, S = sys.argv[1], sys.argv[2]
 f = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
-LOGO = io.open(os.path.join(S, "logo-prop.txt"), encoding="utf-8").read().strip()
+# Pintadera del sol en tinta plena (logo_sol.py): a 44 px el rayado no se leería. El título va plano por lo mismo.
+LOGO = io.open(os.path.join(S, "logo-sol-plano.txt"), encoding="utf-8").read().strip()
 src = io.open(os.path.join(repo, "assets", "marca", "titulo-crema.svg"), encoding="utf-8").read()
 TITLE_D = re.findall(r'<path d="([^"]+)"', src)[0]
 

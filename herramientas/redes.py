@@ -1,7 +1,9 @@
 """Lema, logotipos en PNG y piezas para redes sociales de Gofio Design.
 
-Uso (desde la raíz del repositorio, con fonttools, brotli y cairosvg instalados):
+Uso (desde la raíz del repositorio, con fonttools y brotli instalados y Chrome o Chromium):
     python -I herramientas/redes.py "$PWD"
+Los PNG se rasterizan con Chrome sin ventana (variable CHROME, por defecto google-chrome): cairosvg no
+pinta bien las máscaras del rayado a bolígrafo.
 
 Escribe:
 - assets/marca/vertical-lema-{crema,marron}.svg: pintadera, título y lema «Cultivamos soluciones».
@@ -16,7 +18,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
-import cairosvg
+import shutil, subprocess, tempfile
 
 repo = sys.argv[1]
 MARCA = os.path.join(repo, "assets", "marca")
@@ -37,7 +39,8 @@ def cuerpo(svg):
 
 
 LOGO = cuerpo(leer("logotipo-crema.svg"))            # caja 120x120, currentColor
-TITULO = cuerpo(leer("titulo-crema.svg"))            # caja 682x120, línea base en y=96
+# «GOFIO DESIGN» rayado a bolígrafo (titulo_boli.py): mismo sistema de coordenadas que la caja 682x120
+TITULO = cuerpo(leer("titulo-boli-crema.svg"))
 FRISO = cuerpo(io.open(os.path.join(repo, "assets", "pintaderas", "friso.svg"), encoding="utf-8").read())  # 192x44
 
 nunito = TTFont(os.path.join(repo, "assets", "fonts", "nunito-latin.woff2"))
@@ -86,11 +89,29 @@ def friso(y, w, alto):
             '<rect y="%.1f" width="%d" height="%.1f" fill="url(#f%d)"/>' % (int(y), y, k, FRISO, y, w, alto, int(y)))
 
 
+CHROME = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium") or "chromium"
+
+
+def a_png(texto_svg, ruta_png, ancho=None):
+    """Rasteriza un SVG con Chrome sin ventana, con fondo transparente. ancho: píxeles de salida."""
+    vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', texto_svg).group(1).split()]
+    w = int(ancho or vb[2]); h = round(w * vb[3] / vb[2])
+    with tempfile.TemporaryDirectory() as d:
+        html = os.path.join(d, "r.html")
+        io.open(html, "w", encoding="utf-8").write(
+            '<!doctype html><html><head><style>html,body{margin:0;background:transparent;overflow:hidden}'
+            'svg{display:block;width:%dpx;height:%dpx}</style></head><body>%s</body></html>' % (w, h, texto_svg))
+        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--hide-scrollbars", "--disable-gpu",
+                        "--default-background-color=00000000", "--window-size=%d,%d" % (w, h),
+                        "--screenshot=%s" % os.path.abspath(ruta_png), "file://" + html],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def escribe(nombre, texto_svg, png=True, ancho=None):
     ruta = os.path.join(REDES if not nombre.startswith("png/") else MARCA, nombre)
     io.open(ruta + ".svg", "w", encoding="utf-8", newline="\n").write(texto_svg)
     if png:
-        cairosvg.svg2png(bytestring=texto_svg.encode(), write_to=ruta + ".png", output_width=ancho)
+        a_png(texto_svg, ruta + ".png", ancho)
 
 
 # ---------- Vertical con lema (kit) ----------
@@ -112,7 +133,7 @@ for n in sorted(os.listdir(MARCA)):
         s = leer(n)
         vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', s).group(1).split()]
         ancho = 1024 if vb[2] <= vb[3] * 1.2 else 2000
-        cairosvg.svg2png(bytestring=s.encode(), write_to=os.path.join(PNG, n[:-4] + ".png"), output_width=ancho)
+        a_png(s, os.path.join(PNG, n[:-4] + ".png"), ancho)
 
 # ---------- Avatar: sirve para LinkedIn, X, WhatsApp, Instagram, Dribbble y Google ----------
 # El círculo de recorte de las redes deja libre el 70 % central: la pintadera ocupa el 60 %.
