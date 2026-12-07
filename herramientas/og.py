@@ -10,7 +10,7 @@ body{background:#8b421e;color:#efe4cf;font-family:Nunito,sans-serif;position:rel
 .friso{position:absolute;left:0;right:0;height:44px;background:url(assets/pintaderas/friso.svg) repeat-x left center}
 .arriba{top:40px}.abajo{bottom:40px}
 .caja{position:absolute;inset:84px 0;display:flex;align-items:center;gap:56px;padding:0 96px}
-.titulo{font-family:"GD Glifos","Poiret One",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:#f7ede9;line-height:1.02;margin:0}
+.titulo{font-family:"GD Magec",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;color:#f7ede9;line-height:1.02;margin:0}
 .sub{margin:18px 0 0;font-weight:800;font-size:34px;line-height:1.25;color:#f7ede9}
 .linea{margin:12px 0 0;font-size:27px;line-height:1.35;max-width:24em}
 .web{position:absolute;right:96px;bottom:100px;font-size:22px;font-weight:700;letter-spacing:.04em}

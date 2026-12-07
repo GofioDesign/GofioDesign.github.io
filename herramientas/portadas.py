@@ -193,7 +193,7 @@ def page(lang):
     out.append('    <meta name="geo.region" content="ES-CN" />')
     out.append('    <meta name="geo.placename" content="Tenerife" />')
     out.append(seo_lib.block(lang, p["file"], p["title"], p["ogdesc"], "assets/og/inicio-%s.png" % lang, seo_lib.ALT_HOME[lang]))
-    out.append('    <link rel="preload" href="assets/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin />')
+    out.append('    <link rel="preload" href="assets/fonts/gd-magec.woff2" as="font" type="font/woff2" crossorigin />')
     out.append('    <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />')
     out.append('    <link rel="stylesheet" href="portada.css?v=%s" />' % V_CSS)
     out.append('    <link rel="icon" href="/favicon.ico?v=%s" sizes="any" />' % V_FAVICON)

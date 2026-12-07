@@ -45,6 +45,13 @@ chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-
 
 ## Marca
 
+- `gd_magec.py` (7 dic 2026): genera la fuente de titulares `assets/fonts/gd-magec.woff2` (Julius Sans One con diez letras en forma tifinagh, a partir de Noto Sans Tifinagh). Licencia en `assets/fonts/LEEME-gd-magec.txt`; no se puede llamar «Julius» (nombre reservado).
+  ```sh
+  python -I herramientas/gd_magec.py JuliusSansOne-Regular.ttf NotoSansTifinagh-Regular.ttf assets/fonts/gd-magec.woff2
+  ```
+- `nombre_magec.py`: «GOFIO DESIGN» en GD Magec a trazos (`datos/nombre-magec.txt`), para kit.py y sello.py. Ejecútalo antes que ellos si cambia la fuente.
+- Orden para rehacer el kit: `logo_sol.py` → `nombre_magec.py` → `kit.py` → `sello.py` → `redes.py` → `tarjeta.py` → `og.py` (+ Chrome) → zip. `titulo_boli.py` queda como archivo: desde el 7 dic 2026 kit.py escribe `titulo-boli-*.svg` con el nombre en GD Magec.
+
 - `logo_sistema.py`: geometría del logotipo pintadera. Escribe `datos/logo-prop.txt` (principal) y `datos/logo-16.txt` (solo el GD) y una página de vista previa. Si cambia el logotipo, copia `logo-prop.txt` sobre `logo-inner.txt`.
   ```sh
   python -I herramientas/logo_sistema.py vista.html herramientas/datos/logo-prop.txt herramientas/datos/logo-16.txt
