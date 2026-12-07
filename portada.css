@@ -3,14 +3,14 @@
    Contraste comprobado (WCAG 2.2 AA): crema sobre barro 5,8:1 · crema viva sobre barro 6,3:1 ·
    barro hondo sobre ámbar 6,6:1 · ámbar sobre barro 3,8:1 (foco y borde del botón). */
 
-/* GD Magec (7 dic 2026): Julius Sans One con diez letras en su forma tifinagh más parecida
+/* Latin Tifinagh (7 dic 2026): Julius Sans One con diez letras en su forma tifinagh más parecida
    (A ⴷ · C ⵎ · E ⵟ · H ⴼ · I ⵊ · K ⴽ · O ⵙ · Q ⵕ · U ⵡ · X ⵅ), adelgazadas a su trazo.
-   Generador: herramientas/gd_magec.py · Licencia OFL: assets/fonts/LEEME-gd-magec.txt */
+   Generador: herramientas/latin_tifinagh.py · Licencia OFL: assets/fonts/LEEME-latin-tifinagh.txt */
 @font-face {
-  font-family: "GD Magec";
+  font-family: "Latin Tifinagh";
   font-style: normal;
   font-weight: 400;
-  src: url("assets/fonts/gd-magec.woff2") format("woff2");
+  src: url("assets/fonts/latin-tifinagh.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
@@ -60,7 +60,7 @@
   --ambar: #e6b458;        /* sello de acción y foco, nunca texto */
   --marron: #554242;       /* marrón del kit, texto sobre crema */
   --font-brand: "Nunito", "Segoe UI", system-ui, sans-serif;
-  --font-display: "GD Magec", var(--font-brand);
+  --font-display: "Latin Tifinagh", var(--font-brand);
   --ancho: 76rem;
   --margen: clamp(20px, 5vw, 64px);
   --medida: 66ch;          /* ancho cómodo de lectura */
@@ -148,7 +148,7 @@ img { height: auto; }
   letter-spacing: 0.02em; color: var(--crema-viva);
   text-transform: uppercase;
 }
-/* «GOFIO DESIGN» en GD Magec, texto real (antes SVG rayado a bolígrafo) */
+/* «GOFIO DESIGN» en Latin Tifinagh, texto real (antes SVG rayado a bolígrafo) */
 .titulo { letter-spacing: 0.06em; }
 .lema {
   grid-column: 1 / -1; margin: -0.6rem 0 0;

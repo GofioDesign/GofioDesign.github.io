@@ -1,11 +1,11 @@
-"""«GOFIO DESIGN» en GD Magec convertido a trazados (7 dic 2026).
+"""«GOFIO DESIGN» en Latin Tifinagh convertido a trazados (7 dic 2026).
 
-Escribe herramientas/datos/nombre-magec.txt: un <path> en currentColor con la mayúscula de
+Escribe herramientas/datos/nombre-tifinagh.txt: un <path> en currentColor con la mayúscula de
 100 unidades de alto, la línea de base en y=100 y el nombre empezando en x=0. En la primera
 línea va el ancho: «ANCHO 1234.5». Lo usan kit.py (logotipos) y titulo_magec() de este mismo
 módulo para las piezas que antes llevaban el título rayado.
 
-  python -I herramientas/nombre_magec.py "$PWD"
+  python -I herramientas/nombre_tifinagh.py "$PWD"
 """
 import io, os, sys
 from fontTools.ttLib import TTFont
@@ -31,7 +31,7 @@ def nombre(fuente, texto=TEXTO, tracking=TRACKING):
 
 if __name__ == "__main__":
     repo = sys.argv[1]
-    ancho, d = nombre(os.path.join(repo, "assets", "fonts", "gd-magec.woff2"))
-    io.open(os.path.join(repo, "herramientas", "datos", "nombre-magec.txt"), "w", encoding="utf-8", newline="\n").write(
+    ancho, d = nombre(os.path.join(repo, "assets", "fonts", "latin-tifinagh.woff2"))
+    io.open(os.path.join(repo, "herramientas", "datos", "nombre-tifinagh.txt"), "w", encoding="utf-8", newline="\n").write(
         "ANCHO %.1f\n<path d=\"%s\" fill=\"currentColor\"/>\n" % (ancho, d))
     print("ok", round(ancho, 1))

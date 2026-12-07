@@ -8,8 +8,8 @@ BARRO, HONDO, CREMA, MARRON, AMBAR = "#8b421e", "#59220d", "#efe4cf", "#554242",
 # Pintadera del sol (logo_sol.py): en tinta plena en todas partes desde el 7 dic 2026
 LOGO = io.open(os.path.join(S, "logo-sol.txt"), encoding="utf-8").read().strip().replace("@ID@", "k-")   # 120x120, currentColor
 LOGO16 = io.open(os.path.join(S, "logo-sol-plano.txt"), encoding="utf-8").read().strip()
-# «GOFIO DESIGN» en GD Magec (nombre_magec.py): mayúscula 100, base en y=100, empieza en x=0
-_nm = io.open(os.path.join(S, "nombre-magec.txt"), encoding="utf-8").read().split("\n", 1)
+# «GOFIO DESIGN» en Latin Tifinagh (nombre_tifinagh.py): mayúscula 100, base en y=100, empieza en x=0
+_nm = io.open(os.path.join(S, "nombre-tifinagh.txt"), encoding="utf-8").read().split("\n", 1)
 NOMBRE_W = float(_nm[0].split()[1]); NOMBRE = _nm[1].strip()
 
 
@@ -61,7 +61,7 @@ for tone, col in (("crema", CREMA), ("marron", MARRON)):
 for tone, col in (("crema", CREMA), ("marron", MARRON)):
     files["titulo-%s.svg" % tone] = svg("0 0 682 120", nombre_en_caja(20, 0, 642, 120), "GOFIO DESIGN", col)
 # Las piezas que antes llevaban el título rayado (redes.py, tarjeta.py, og.py) leen titulo-boli-*.svg con la
-# caja 22 19 636 82: desde el 7 dic 2026 llevan el nombre en GD Magec (titulo_boli.py queda como archivo).
+# caja 22 19 636 82: desde el 7 dic 2026 llevan el nombre en Latin Tifinagh (titulo_boli.py queda como archivo).
 for tone, col in (("crema", CREMA), ("marron", MARRON), ("bic", "#17327e")):
     files["titulo-boli-%s.svg" % tone] = svg("22 19 636 82", nombre_en_caja(22, 19, 636, 82), "GOFIO DESIGN", col)
 # Logotipo horizontal: pintadera y título en línea

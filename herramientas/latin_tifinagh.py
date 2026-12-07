@@ -1,10 +1,10 @@
-"""GD Magec (7 dic 2026): Julius Sans One con diez letras en su forma tifinagh más parecida.
+"""Latin Tifinagh (7 dic 2026): Julius Sans One con diez letras en su forma tifinagh más parecida.
 
 A ⴷ · C ⵎ · E ⵟ · H ⴼ · I ⵊ · K ⴽ · O ⵙ · Q ⵕ · U ⵡ · X ⵅ (también versalitas y con acento).
 Las formas salen de Noto Sans Tifinagh, escaladas a la altura de Julius y adelgazadas a su trazo.
-Las dos fuentes son OFL; «Julius» es nombre reservado, por eso la derivada se llama GD Magec.
+Las dos fuentes son OFL; «Julius» es nombre reservado, por eso la derivada se llama Latin Tifinagh.
 
-  python -I herramientas/gd_magec.py Julius-Sans-One.ttf NotoSansTifinagh.ttf assets/fonts/gd-magec.woff2
+  python -I herramientas/latin_tifinagh.py Julius-Sans-One.ttf NotoSansTifinagh.ttf assets/fonts/latin-tifinagh.woff2
 
 Las .ttf de origen se bajan de Google Fonts (no se versionan).
 """
@@ -111,5 +111,5 @@ def crear(mapa, salida, nombre, punto_o=True):
     f.flavor='woff2'; f.save(salida)
 
 MAPA={'A':'ⴷ','C':'ⵎ','E':'ⵟ','H':'ⴼ','I':'ⵊ','K':'ⴽ','O':'ⵙ','Q':'ⵕ','U':'ⵡ','X':'ⵅ'}
-crear(MAPA, sys.argv[3], 'GD Magec')
+crear(MAPA, sys.argv[3], 'Latin Tifinagh')
 print('ok')

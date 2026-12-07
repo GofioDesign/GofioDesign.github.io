@@ -193,7 +193,7 @@ def page(lang):
     out.append('    <meta name="geo.region" content="ES-CN" />')
     out.append('    <meta name="geo.placename" content="Tenerife" />')
     out.append(seo_lib.block(lang, p["file"], p["title"], p["ogdesc"], "assets/og/inicio-%s.png" % lang, seo_lib.ALT_HOME[lang]))
-    out.append('    <link rel="preload" href="assets/fonts/gd-magec.woff2" as="font" type="font/woff2" crossorigin />')
+    out.append('    <link rel="preload" href="assets/fonts/latin-tifinagh.woff2" as="font" type="font/woff2" crossorigin />')
     out.append('    <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />')
     out.append('    <link rel="stylesheet" href="portada.css?v=%s" />' % V_CSS)
     out.append('    <link rel="icon" href="/favicon.ico?v=%s" sizes="any" />' % V_FAVICON)
@@ -231,7 +231,7 @@ def page(lang):
     out.append('      <div class="friso" aria-hidden="true"></div>')
     out.append('')
     out.append('      <div class="frente contenedor">')
-    out.append('        <h1 class="titulo">GOFIO DESIGN</h1>')  # GD Magec (7 dic 2026)
+    out.append('        <h1 class="titulo">GOFIO DESIGN</h1>')  # Latin Tifinagh (7 dic 2026)
     out.append('        <p class="lema">%s</p>' % p["lema"])
     out.append('        <p class="gancho">%s</p>' % p["hook"].replace(". ", ".<br />\n          ", 1))
     # Acción principal (WhatsApp) y, debajo y en pequeño, las alternativas para quien no usa WhatsApp

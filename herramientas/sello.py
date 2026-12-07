@@ -12,8 +12,8 @@ repo, S = sys.argv[1], sys.argv[2]
 f = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
 # Pintadera del sol en tinta plena (logo_sol.py): a 44 px el rayado no se leería. El título va plano por lo mismo.
 LOGO = io.open(os.path.join(S, "logo-sol-plano.txt"), encoding="utf-8").read().strip()
-# «GOFIO DESIGN» en GD Magec (nombre_magec.py, 7 dic 2026)
-src = io.open(os.path.join(S, "nombre-magec.txt"), encoding="utf-8").read()
+# «GOFIO DESIGN» en Latin Tifinagh (nombre_tifinagh.py, 7 dic 2026)
+src = io.open(os.path.join(S, "nombre-tifinagh.txt"), encoding="utf-8").read()
 TITLE_D = re.findall(r'<path d="([^"]+)"', src)[0]
 
 # Bounding box real del título
