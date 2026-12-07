@@ -1,4 +1,5 @@
 """Logotipo: la pintadera del sol (Magec), sin letras (6 dic 2026, versión 1 «con marco»).
+Desde el 7 dic 2026 va en TINTA PLENA en todas partes (logo-sol.txt = plano).
 
 Marco en línea fina; estrella de ocho puntas con los círculos concéntricos calados,
 rellena con rayado de bolígrafo y un contorno fino por dentro del borde (como el título,
@@ -63,6 +64,8 @@ rayado = (MARCO_SVG +
           % (SOL, rayas(), SOL, f(2 * CONTORNO)))
 plano = MARCO_SVG.replace('stroke-width="%s"' % f(MARCO), 'stroke-width="3"') + '<path d="%s" fill="currentColor" fill-rule="evenodd"/>' % SOL
 
-io.open(os.path.join(DATOS, "logo-sol.txt"), "w", encoding="utf-8", newline="\n").write(rayado)
+# 7 dic 2026: el logo pasa a tinta plena en todas partes; el rayado queda solo como referencia.
+io.open(os.path.join(DATOS, "logo-sol.txt"), "w", encoding="utf-8", newline="\n").write(plano)
+io.open(os.path.join(DATOS, "logo-sol-rayado.txt"), "w", encoding="utf-8", newline="\n").write(rayado)
 io.open(os.path.join(DATOS, "logo-sol-plano.txt"), "w", encoding="utf-8", newline="\n").write(plano)
 print("ok")
