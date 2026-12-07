@@ -51,6 +51,19 @@ CABEZA = ("<script>/*tema*/try{var r=document.documentElement,q=location.search,
           "var z=localStorage.getItem(\"texto\");if(z&&z!==\"normal\")r.dataset.texto=z}catch(e){}</script>")
 
 
+# Enlace discreto al laboratorio en el pie, tras el kit de marca: para mandar a un cliente cuando haga falta
+LAB = {"es": "Laboratorio", "en": "Lab", "de": "Labor", "fr": "Laboratoire"}
+
+
+def pie_laboratorio(s, lang):
+    s = re.sub(r'\n[ \t]*\| <a href="https://playground\.gofiodesign\.eu/"[^\n]*</a>', "", s)
+    m = re.search(r'\n([ \t]*)\| <a href="marca\.html">[^<]*</a>', s)
+    if not m:
+        return s
+    linea = '\n%s| <a href="https://playground.gofiodesign.eu/">%s</a>' % (m.group(1), LAB[lang])
+    return s[:m.end()] + linea + s[m.end():]
+
+
 IDIOMA = {"es": "Idioma", "en": "Language", "de": "Sprache", "fr": "Langue"}
 
 
@@ -133,6 +146,7 @@ def aplicar(s, archivo):
     s = re.sub(r"[ \t]*<!-- contacto -->.*?<!-- /contacto -->\n", "", s, flags=re.S)
     s = re.sub(r'[ \t]*<div id="email-placeholder"></div>\n', "", s)
     s = s.replace('<footer class="pie">\n', '<footer class="pie">\n' + contacto(lang), 1)
+    s = pie_laboratorio(s, lang)
     # idiomas: «ES, Español» para lectores de pantalla, sin perder el texto visible en el nombre
     for l, nombre in NOMBRE_LENGUA.items():
         s = re.sub(r'(<a href="[^"]*" hreflang="%s"[^>]*?)(?: aria-label="[^"]*")?>%s</a>' % (l, l.upper()),

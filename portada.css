@@ -361,6 +361,8 @@ h2 {
 [data-tema="papel"] .pintadera, [data-tema="papel"] .sello-gd, [data-tema="papel"] .sello-pie,
 [data-tema="papel"] .ficha-vacia svg, [data-tema="papel"] .sembrado-pintadera { color: var(--bic-rojo); }
 [data-tema="papel"] .ficha-vacia { border-color: var(--bic-rojo); }
+/* Titulares en Latin Tifinagh: rojo bic sobre claro (5,6:1, AA); en oscuro siguen en crema viva */
+[data-tema="papel"] :is(.titulo, h2, .ficha h3) { color: var(--bic-rojo); }
 [data-tema="papel"] .boton-whatsapp { color: #f6f4ee; }
 [data-tema="papel"] .boton-whatsapp:hover { background: #0d2260; }
 [data-tema="papel"] .skip-link { color: #f6f4ee; }

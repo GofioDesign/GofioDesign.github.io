@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Latin Tifinagh · una tipografía de Gofio Design</title>
+    <meta name="description" content="Latin Tifinagh: Julius Sans One con diez letras tifinagh dibujadas a su trazo. Muestra, probador, navegador de caracteres y descarga libre con licencia OFL." />
+    <link rel="canonical" href="https://gofiodesign.eu/latin-tifinagh/" />
+    <meta property="og:title" content="Latin Tifinagh · una tipografía de Gofio Design" />
+    <meta property="og:description" content="Julius Sans One con diez letras tifinagh. Libre con licencia OFL." />
+    <meta property="og:url" content="https://gofiodesign.eu/latin-tifinagh/" />
+    <meta property="og:image" content="https://gofiodesign.eu/assets/projects/latin-tifinagh.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/latin-tifinagh.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{if((localStorage.getItem("color")||"claro")==="claro")document.documentElement.dataset.tema="claro"}catch(e){}</script>
+    <style>
+      @font-face { font-family: "Latin Tifinagh"; src: url("../assets/fonts/latin-tifinagh.woff2?v=20261207") format("woff2"); font-display: swap; }
+      @font-face { font-family: "Nunito"; src: url("../assets/fonts/nunito-latin.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+      :root {
+        --fondo: #8b421e; --tinta: #efe4cf; --titular: #f7ede9; --acento: #e6b458; --hondo: #59220d;
+        --linea: color-mix(in srgb, var(--tinta) 35%, var(--fondo));
+        --suave: color-mix(in srgb, var(--tinta) 85%, var(--fondo));
+        --muestra: "Latin Tifinagh", "Nunito", sans-serif;
+        color-scheme: dark;
+      }
+      :root[data-tema="claro"] {
+        --fondo: #f6f4ee; --tinta: #17327e; --titular: #c0182a; --acento: #c0182a; --hondo: #f6f4ee;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--fondo); }
+      body { margin: 0; font-family: "Nunito", system-ui, sans-serif; font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.1875rem); line-height: 1.7; color: var(--tinta); background: var(--fondo); }
+      a { color: inherit; text-underline-offset: 0.2em; }
+      :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+      .salto { position: absolute; left: -999px; }
+      .salto:focus { left: 1rem; top: 1rem; background: var(--tinta); color: var(--fondo); padding: .5rem 1rem; z-index: 9; }
+      .caja { max-width: 76rem; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
+      .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+      header.cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; border-bottom: 2px solid var(--linea); }
+      .marca { display: inline-flex; align-items: center; gap: .7rem; font-weight: 800; text-decoration: none; }
+      .marca svg { width: 40px; height: 40px; }
+      .tono { font: inherit; font-weight: 700; color: inherit; background: none; border: 2px solid currentColor; border-radius: 999px; min-height: 2.75rem; padding: .3rem 1rem; cursor: pointer; }
+
+      h1, h2 { font-family: var(--muestra); font-weight: 400; color: var(--titular); letter-spacing: .06em; line-height: 1.1; margin: 0; text-wrap: balance; }
+      .portada { padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem); }
+      .antetitulo { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--suave); margin: 0 0 1rem; }
+      h1 { font-size: clamp(3rem, 12vw, 9rem); }
+      .entrada { max-width: 40rem; font-size: 1.15em; margin: 1.5rem 0 2rem; }
+      .botones { display: flex; flex-wrap: wrap; gap: .8rem; }
+      .boton { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.3rem; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid var(--tinta); }
+      .boton.lleno { background: var(--tinta); color: var(--fondo); }
+      .boton:hover { background: var(--tinta); color: var(--fondo); }
+
+      section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 2px solid var(--linea); }
+      h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 1.5rem; }
+      .nota { color: var(--suave); max-width: 46rem; }
+
+      /* Probador */
+      .probador-ctl { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-bottom: 1rem; }
+      .probador-ctl label { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; }
+      input[type="range"] { accent-color: var(--acento); width: 12rem; }
+      .probador { width: 100%; min-height: 3em; font-family: var(--muestra); font-size: var(--tam, 72px); line-height: 1.15; letter-spacing: .06em; color: var(--titular); background: transparent; border: 2px dashed var(--linea); border-radius: 12px; padding: .3em .4em; resize: vertical; text-transform: var(--caja, none); }
+
+      /* Las diez */
+      .diez { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+      .diez li { border: 2px solid var(--linea); border-radius: 12px; padding: 1rem 1.1rem; display: grid; gap: .4rem; }
+      .par { display: flex; align-items: baseline; gap: .6rem; font-size: 3rem; line-height: 1; color: var(--titular); }
+      .par .lat { font-family: "Nunito", sans-serif; font-weight: 300; }
+      .par .tif { font-family: var(--muestra); }
+      .par .flecha { font-size: 1.2rem; color: var(--suave); }
+      .dato { font-size: .95rem; }
+
+      /* Navegador de caracteres */
+      .navegador { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 2rem; align-items: start; }
+      @media (max-width: 52rem) { .navegador { grid-template-columns: 1fr; } .detalle { order: -1; position: static !important; } }
+      .filtros { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+      .filtros label { position: relative; }
+      .filtros input { position: absolute; opacity: 0; inset: 0; }
+      .filtros span { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .3rem .95rem; border: 2px solid var(--linea); border-radius: 999px; font-weight: 700; font-size: .95rem; cursor: pointer; }
+      .filtros input:checked + span { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+      .filtros input:focus-visible + span { outline: 3px solid var(--acento); outline-offset: 2px; }
+      .buscar { display: flex; gap: .6rem; align-items: center; margin-bottom: 1rem; font-weight: 700; }
+      .buscar input { font: inherit; color: inherit; background: transparent; border: 2px solid var(--linea); border-radius: 999px; padding: .35rem 1rem; min-height: 2.75rem; width: min(22rem, 100%); }
+      .rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); gap: .4rem; }
+      .rejilla button { width: 100%; aspect-ratio: 1; display: grid; place-items: center; font-family: var(--muestra); font-size: 2rem; color: inherit; background: transparent; border: 2px solid var(--linea); border-radius: 10px; cursor: pointer; position: relative; }
+      .rejilla button[data-t]::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
+      .rejilla button:hover { border-color: var(--tinta); }
+      .rejilla button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+      .cuenta { color: var(--suave); font-size: .95rem; margin: .8rem 0 0; }
+      .detalle { position: sticky; top: 1rem; border: 2px solid var(--linea); border-radius: 16px; padding: 1.2rem; }
+      .detalle .grande { font-family: var(--muestra); font-size: clamp(7rem, 16vw, 11rem); line-height: 1.2; text-align: center; color: var(--titular); border-bottom: 2px solid var(--linea); margin-bottom: 1rem; }
+      .detalle dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; font-size: .95rem; }
+      .detalle dt { font-weight: 800; }
+      .detalle dd { margin: 0; overflow-wrap: anywhere; }
+      .detalle .tifi { margin: 1rem 0 0; font-size: .95rem; }
+      .copiar { margin-top: 1rem; font: inherit; font-weight: 800; color: var(--fondo); background: var(--tinta); border: 0; border-radius: 999px; min-height: 2.75rem; padding: .4rem 1.2rem; cursor: pointer; }
+
+      /* Uso */
+      pre { background: color-mix(in srgb, var(--tinta) 10%, var(--fondo)); border-radius: 10px; padding: 1rem; overflow-x: auto; font-size: .9rem; line-height: 1.5; }
+      .lista { padding-left: 1.2rem; max-width: 50rem; }
+      footer { border-top: 2px solid var(--linea); padding-block: 2rem 3rem; font-size: .95rem; }
+    </style>
+  </head>
+  <body>
+    <a class="salto" href="#principal">Saltar al contenido</a>
+    <div class="caja">
+      <header class="cab">
+        <a class="marca" href="../"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="56.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M60 9Q65.22 24.958 71.863 31.36Q81.087 31.531 96.062 23.938Q88.469 38.913 88.64 48.137Q95.042 54.78 111 60Q95.042 65.22 88.64 71.863Q88.469 81.087 96.062 96.062Q81.087 88.469 71.863 88.64Q65.22 95.042 60 111Q54.78 95.042 48.137 88.64Q38.913 88.469 23.938 96.062Q31.531 81.087 31.36 71.863Q24.958 65.22 9 60Q24.958 54.78 31.36 48.137Q31.531 38.913 23.938 23.938Q38.913 31.531 48.137 31.36Q54.78 24.958 60 9ZM32 60A28 28 0 1 0 88 60A28 28 0 1 0 32 60ZM44.5 60A15.5 15.5 0 1 0 75.5 60A15.5 15.5 0 1 0 44.5 60ZM53 60A7 7 0 1 0 67 60A7 7 0 1 0 53 60Z" fill="currentColor" fill-rule="evenodd"/></svg>Gofio Design</a>
+        <button class="tono" type="button" id="tono" aria-pressed="false">Fondo oscuro</button>
+      </header>
+
+      <main id="principal">
+        <div class="portada">
+          <p class="antetitulo">Tipografía libre · Gofio Design</p>
+          <h1>Latin Tifinagh</h1>
+          <p class="entrada">Una letra latina con diez letras del alfabeto tifinagh dentro. Parte de Julius Sans One y cambia la A, la C, la E, la H, la I, la K, la O, la Q, la U y la X por la letra tifinagh que más se les parece, dibujada a su mismo trazo.</p>
+          <div class="botones">
+            <a class="boton lleno" href="latin-tifinagh.zip" download>Descargar la fuente (.zip, 41 KB)</a>
+            <a class="boton" href="#caracteres">Ver los 223 caracteres</a>
+          </div>
+        </div>
+
+        <section aria-labelledby="h-probar">
+          <h2 id="h-probar">Pruébala</h2>
+          <div class="probador-ctl">
+            <label>Tamaño <input type="range" id="tam" min="24" max="160" value="72" /> <output id="tam-v" for="tam">72 px</output></label>
+            <label><input type="checkbox" id="mayus" /> Todo en mayúsculas</label>
+          </div>
+          <label class="solo-lector" for="texto">Texto de prueba</label>
+          <textarea class="probador" id="texto" rows="2" spellcheck="false">Cultivamos soluciones</textarea>
+        </section>
+
+        <section aria-labelledby="h-diez">
+          <h2 id="h-diez">Las diez letras</h2>
+          <p class="nota">Cada letra tifinagh tiene su propio sonido, distinto del de la latina a la que sustituye. Por eso Latin Tifinagh es un homenaje gráfico al alfabeto amazigh y se usa para titulares, no para escribir en tamazight.</p>
+          <ul class="diez">
+          <li><span class="par" aria-hidden="true"><span class="lat">A</span><span class="flecha">→</span><span class="tif">A</span></span><span class="dato"><strong>A</strong>: letra tifinagh <em>yad</em> (U+2D37), que suena d</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">C</span><span class="flecha">→</span><span class="tif">C</span></span><span class="dato"><strong>C</strong>: letra tifinagh <em>yam</em> (U+2D4E), que suena m</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">E</span><span class="flecha">→</span><span class="tif">E</span></span><span class="dato"><strong>E</strong>: letra tifinagh <em>yaṭ</em> (U+2D5F), que suena ṭ (t enfática)</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">H</span><span class="flecha">→</span><span class="tif">H</span></span><span class="dato"><strong>H</strong>: letra tifinagh <em>yaf</em> (U+2D3C), que suena f</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">I</span><span class="flecha">→</span><span class="tif">I</span></span><span class="dato"><strong>I</strong>: letra tifinagh <em>yaj</em> (U+2D4A), que suena j (como la j francesa)</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">K</span><span class="flecha">→</span><span class="tif">K</span></span><span class="dato"><strong>K</strong>: letra tifinagh <em>yak</em> (U+2D3D), que suena k</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">O</span><span class="flecha">→</span><span class="tif">O</span></span><span class="dato"><strong>O</strong>: letra tifinagh <em>yas</em> (U+2D59), que suena s</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">Q</span><span class="flecha">→</span><span class="tif">Q</span></span><span class="dato"><strong>Q</strong>: letra tifinagh <em>yaṛ</em> (U+2D55), que suena ṛ (r enfática)</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">U</span><span class="flecha">→</span><span class="tif">U</span></span><span class="dato"><strong>U</strong>: letra tifinagh <em>yaw</em> (U+2D61), que suena w</span></li>
+          <li><span class="par" aria-hidden="true"><span class="lat">X</span><span class="flecha">→</span><span class="tif">X</span></span><span class="dato"><strong>X</strong>: letra tifinagh <em>yax</em> (U+2D45), que suena x (como la j española)</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="caracteres">
+          <h2 id="caracteres">Navegador de caracteres</h2>
+          <div class="navegador">
+            <div>
+              <fieldset class="filtros">
+                <legend class="solo-lector">Mostrar</legend>
+            <label><input type="radio" name="grupo" value="todos" checked><span>Todos</span></label>
+            <label><input type="radio" name="grupo" value="tifinagh"><span>Las diez tifinagh</span></label>
+            <label><input type="radio" name="grupo" value="mayusculas"><span>Mayúsculas</span></label>
+            <label><input type="radio" name="grupo" value="minusculas"><span>Minúsculas</span></label>
+            <label><input type="radio" name="grupo" value="otras"><span>Con acento y otras</span></label>
+            <label><input type="radio" name="grupo" value="cifras"><span>Cifras</span></label>
+            <label><input type="radio" name="grupo" value="signos"><span>Signos</span></label>
+              </fieldset>
+              <div class="buscar"><label for="buscar">Buscar</label><input id="buscar" type="search" placeholder="letra, nombre o U+0041" autocomplete="off" /></div>
+              <ul class="rejilla" id="rejilla"></ul>
+              <p class="cuenta" id="cuenta" aria-live="polite"></p>
+              <p class="nota">El punto marca las letras que llevan forma tifinagh.</p>
+            </div>
+            <aside class="detalle" aria-labelledby="h-detalle" id="detalle">
+              <h3 class="solo-lector" id="h-detalle">Carácter elegido</h3>
+              <div class="grande" id="d-grande" aria-hidden="true">O</div>
+              <dl>
+                <dt>Carácter</dt><dd id="d-car">O</dd>
+                <dt>Nombre</dt><dd id="d-nom"></dd>
+                <dt>Unicode</dt><dd id="d-uni"></dd>
+                <dt>HTML</dt><dd><code id="d-html"></code></dd>
+              </dl>
+              <p class="tifi" id="d-tif" hidden></p>
+              <button class="copiar" type="button" id="copiar">Copiar el carácter</button>
+              <span class="solo-lector" id="copiado" aria-live="polite"></span>
+            </aside>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-uso">
+          <h2 id="h-uso">Uso y licencia</h2>
+          <ul class="lista">
+            <li>Libre con la <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>: puedes usarla, incrustarla y modificarla, también en trabajos comerciales. Las derivadas no pueden llamarse «Julius», que es un nombre reservado de la fuente original.</li>
+            <li>El .zip trae la fuente en TTF (para instalar en el ordenador) y en WOFF2 (para la web), la licencia y unas notas.</li>
+            <li>Funciona mejor en titulares, a partir de unos 24 px, con algo de espacio entre letras.</li>
+            <li>Créditos: Julius Sans One, de LatinoType (Luciano Vergara), y Noto Sans Tifinagh, del proyecto Noto. Diez letras redibujadas por Gofio Design.</li>
+          </ul>
+          <pre><code>@font-face {
+  font-family: "Latin Tifinagh";
+  src: url("LatinTifinagh-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+h1 { font-family: "Latin Tifinagh", sans-serif; letter-spacing: .06em; }</code></pre>
+        </section>
+      </main>
+
+      <footer>
+        <p>Un proyecto de <a href="../">Gofio Design</a>, Tenerife · <a href="../proyectos.html">Más proyectos</a> · <a href="../privacy.html">Legal y privacidad</a></p>
+      </footer>
+    </div>
+
+    <script>
+      const GLIFOS = [{"c":"!","u":"0021","n":"EXCLAMATION MARK","g":"signos"},{"c":"\"","u":"0022","n":"QUOTATION MARK","g":"signos"},{"c":"#","u":"0023","n":"NUMBER SIGN","g":"signos"},{"c":"$","u":"0024","n":"DOLLAR SIGN","g":"signos"},{"c":"%","u":"0025","n":"PERCENT SIGN","g":"signos"},{"c":"&","u":"0026","n":"AMPERSAND","g":"signos"},{"c":"'","u":"0027","n":"APOSTROPHE","g":"signos"},{"c":"(","u":"0028","n":"LEFT PARENTHESIS","g":"signos"},{"c":")","u":"0029","n":"RIGHT PARENTHESIS","g":"signos"},{"c":"*","u":"002A","n":"ASTERISK","g":"signos"},{"c":"+","u":"002B","n":"PLUS SIGN","g":"signos"},{"c":",","u":"002C","n":"COMMA","g":"signos"},{"c":"-","u":"002D","n":"HYPHEN-MINUS","g":"signos"},{"c":".","u":"002E","n":"FULL STOP","g":"signos"},{"c":"/","u":"002F","n":"SOLIDUS","g":"signos"},{"c":"0","u":"0030","n":"DIGIT ZERO","g":"cifras"},{"c":"1","u":"0031","n":"DIGIT ONE","g":"cifras"},{"c":"2","u":"0032","n":"DIGIT TWO","g":"cifras"},{"c":"3","u":"0033","n":"DIGIT THREE","g":"cifras"},{"c":"4","u":"0034","n":"DIGIT FOUR","g":"cifras"},{"c":"5","u":"0035","n":"DIGIT FIVE","g":"cifras"},{"c":"6","u":"0036","n":"DIGIT SIX","g":"cifras"},{"c":"7","u":"0037","n":"DIGIT SEVEN","g":"cifras"},{"c":"8","u":"0038","n":"DIGIT EIGHT","g":"cifras"},{"c":"9","u":"0039","n":"DIGIT NINE","g":"cifras"},{"c":":","u":"003A","n":"COLON","g":"signos"},{"c":";","u":"003B","n":"SEMICOLON","g":"signos"},{"c":"<","u":"003C","n":"LESS-THAN SIGN","g":"signos"},{"c":"=","u":"003D","n":"EQUALS SIGN","g":"signos"},{"c":">","u":"003E","n":"GREATER-THAN SIGN","g":"signos"},{"c":"?","u":"003F","n":"QUESTION MARK","g":"signos"},{"c":"@","u":"0040","n":"COMMERCIAL AT","g":"signos"},{"c":"A","u":"0041","n":"LATIN CAPITAL LETTER A","g":"mayusculas","t":"ⴷ"},{"c":"B","u":"0042","n":"LATIN CAPITAL LETTER B","g":"mayusculas"},{"c":"C","u":"0043","n":"LATIN CAPITAL LETTER C","g":"mayusculas","t":"ⵎ"},{"c":"D","u":"0044","n":"LATIN CAPITAL LETTER D","g":"mayusculas"},{"c":"E","u":"0045","n":"LATIN CAPITAL LETTER E","g":"mayusculas","t":"ⵟ"},{"c":"F","u":"0046","n":"LATIN CAPITAL LETTER F","g":"mayusculas"},{"c":"G","u":"0047","n":"LATIN CAPITAL LETTER G","g":"mayusculas"},{"c":"H","u":"0048","n":"LATIN CAPITAL LETTER H","g":"mayusculas","t":"ⴼ"},{"c":"I","u":"0049","n":"LATIN CAPITAL LETTER I","g":"mayusculas","t":"ⵊ"},{"c":"J","u":"004A","n":"LATIN CAPITAL LETTER J","g":"mayusculas"},{"c":"K","u":"004B","n":"LATIN CAPITAL LETTER K","g":"mayusculas","t":"ⴽ"},{"c":"L","u":"004C","n":"LATIN CAPITAL LETTER L","g":"mayusculas"},{"c":"M","u":"004D","n":"LATIN CAPITAL LETTER M","g":"mayusculas"},{"c":"N","u":"004E","n":"LATIN CAPITAL LETTER N","g":"mayusculas"},{"c":"O","u":"004F","n":"LATIN CAPITAL LETTER O","g":"mayusculas","t":"ⵙ"},{"c":"P","u":"0050","n":"LATIN CAPITAL LETTER P","g":"mayusculas"},{"c":"Q","u":"0051","n":"LATIN CAPITAL LETTER Q","g":"mayusculas","t":"ⵕ"},{"c":"R","u":"0052","n":"LATIN CAPITAL LETTER R","g":"mayusculas"},{"c":"S","u":"0053","n":"LATIN CAPITAL LETTER S","g":"mayusculas"},{"c":"T","u":"0054","n":"LATIN CAPITAL LETTER T","g":"mayusculas"},{"c":"U","u":"0055","n":"LATIN CAPITAL LETTER U","g":"mayusculas","t":"ⵡ"},{"c":"V","u":"0056","n":"LATIN CAPITAL LETTER V","g":"mayusculas"},{"c":"W","u":"0057","n":"LATIN CAPITAL LETTER W","g":"mayusculas"},{"c":"X","u":"0058","n":"LATIN CAPITAL LETTER X","g":"mayusculas","t":"ⵅ"},{"c":"Y","u":"0059","n":"LATIN CAPITAL LETTER Y","g":"mayusculas"},{"c":"Z","u":"005A","n":"LATIN CAPITAL LETTER Z","g":"mayusculas"},{"c":"[","u":"005B","n":"LEFT SQUARE BRACKET","g":"signos"},{"c":"\\","u":"005C","n":"REVERSE SOLIDUS","g":"signos"},{"c":"]","u":"005D","n":"RIGHT SQUARE BRACKET","g":"signos"},{"c":"^","u":"005E","n":"CIRCUMFLEX ACCENT","g":"signos"},{"c":"_","u":"005F","n":"LOW LINE","g":"signos"},{"c":"`","u":"0060","n":"GRAVE ACCENT","g":"signos"},{"c":"a","u":"0061","n":"LATIN SMALL LETTER A","g":"minusculas","t":"ⴷ"},{"c":"b","u":"0062","n":"LATIN SMALL LETTER B","g":"minusculas"},{"c":"c","u":"0063","n":"LATIN SMALL LETTER C","g":"minusculas","t":"ⵎ"},{"c":"d","u":"0064","n":"LATIN SMALL LETTER D","g":"minusculas"},{"c":"e","u":"0065","n":"LATIN SMALL LETTER E","g":"minusculas","t":"ⵟ"},{"c":"f","u":"0066","n":"LATIN SMALL LETTER F","g":"minusculas"},{"c":"g","u":"0067","n":"LATIN SMALL LETTER G","g":"minusculas"},{"c":"h","u":"0068","n":"LATIN SMALL LETTER H","g":"minusculas","t":"ⴼ"},{"c":"i","u":"0069","n":"LATIN SMALL LETTER I","g":"minusculas","t":"ⵊ"},{"c":"j","u":"006A","n":"LATIN SMALL LETTER J","g":"minusculas"},{"c":"k","u":"006B","n":"LATIN SMALL LETTER K","g":"minusculas","t":"ⴽ"},{"c":"l","u":"006C","n":"LATIN SMALL LETTER L","g":"minusculas"},{"c":"m","u":"006D","n":"LATIN SMALL LETTER M","g":"minusculas"},{"c":"n","u":"006E","n":"LATIN SMALL LETTER N","g":"minusculas"},{"c":"o","u":"006F","n":"LATIN SMALL LETTER O","g":"minusculas","t":"ⵙ"},{"c":"p","u":"0070","n":"LATIN SMALL LETTER P","g":"minusculas"},{"c":"q","u":"0071","n":"LATIN SMALL LETTER Q","g":"minusculas","t":"ⵕ"},{"c":"r","u":"0072","n":"LATIN SMALL LETTER R","g":"minusculas"},{"c":"s","u":"0073","n":"LATIN SMALL LETTER S","g":"minusculas"},{"c":"t","u":"0074","n":"LATIN SMALL LETTER T","g":"minusculas"},{"c":"u","u":"0075","n":"LATIN SMALL LETTER U","g":"minusculas","t":"ⵡ"},{"c":"v","u":"0076","n":"LATIN SMALL LETTER V","g":"minusculas"},{"c":"w","u":"0077","n":"LATIN SMALL LETTER W","g":"minusculas"},{"c":"x","u":"0078","n":"LATIN SMALL LETTER X","g":"minusculas","t":"ⵅ"},{"c":"y","u":"0079","n":"LATIN SMALL LETTER Y","g":"minusculas"},{"c":"z","u":"007A","n":"LATIN SMALL LETTER Z","g":"minusculas"},{"c":"{","u":"007B","n":"LEFT CURLY BRACKET","g":"signos"},{"c":"|","u":"007C","n":"VERTICAL LINE","g":"signos"},{"c":"}","u":"007D","n":"RIGHT CURLY BRACKET","g":"signos"},{"c":"~","u":"007E","n":"TILDE","g":"signos"},{"c":"¡","u":"00A1","n":"INVERTED EXCLAMATION MARK","g":"signos"},{"c":"¢","u":"00A2","n":"CENT SIGN","g":"signos"},{"c":"£","u":"00A3","n":"POUND SIGN","g":"signos"},{"c":"¤","u":"00A4","n":"CURRENCY SIGN","g":"signos"},{"c":"¥","u":"00A5","n":"YEN SIGN","g":"signos"},{"c":"¦","u":"00A6","n":"BROKEN BAR","g":"signos"},{"c":"§","u":"00A7","n":"SECTION SIGN","g":"signos"},{"c":"¨","u":"00A8","n":"DIAERESIS","g":"signos"},{"c":"©","u":"00A9","n":"COPYRIGHT SIGN","g":"signos"},{"c":"ª","u":"00AA","n":"FEMININE ORDINAL INDICATOR","g":"otras"},{"c":"«","u":"00AB","n":"LEFT-POINTING DOUBLE ANGLE QUOTATION MARK","g":"signos"},{"c":"¬","u":"00AC","n":"NOT SIGN","g":"signos"},{"c":"®","u":"00AE","n":"REGISTERED SIGN","g":"signos"},{"c":"¯","u":"00AF","n":"MACRON","g":"signos"},{"c":"°","u":"00B0","n":"DEGREE SIGN","g":"signos"},{"c":"±","u":"00B1","n":"PLUS-MINUS SIGN","g":"signos"},{"c":"²","u":"00B2","n":"SUPERSCRIPT TWO","g":"cifras"},{"c":"³","u":"00B3","n":"SUPERSCRIPT THREE","g":"cifras"},{"c":"´","u":"00B4","n":"ACUTE ACCENT","g":"signos"},{"c":"µ","u":"00B5","n":"MICRO SIGN","g":"otras"},{"c":"¶","u":"00B6","n":"PILCROW SIGN","g":"signos"},{"c":"·","u":"00B7","n":"MIDDLE DOT","g":"signos"},{"c":"¸","u":"00B8","n":"CEDILLA","g":"signos"},{"c":"¹","u":"00B9","n":"SUPERSCRIPT ONE","g":"cifras"},{"c":"º","u":"00BA","n":"MASCULINE ORDINAL INDICATOR","g":"otras"},{"c":"»","u":"00BB","n":"RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK","g":"signos"},{"c":"¼","u":"00BC","n":"VULGAR FRACTION ONE QUARTER","g":"cifras"},{"c":"½","u":"00BD","n":"VULGAR FRACTION ONE HALF","g":"cifras"},{"c":"¾","u":"00BE","n":"VULGAR FRACTION THREE QUARTERS","g":"cifras"},{"c":"¿","u":"00BF","n":"INVERTED QUESTION MARK","g":"signos"},{"c":"À","u":"00C0","n":"LATIN CAPITAL LETTER A WITH GRAVE","g":"otras","t":"ⴷ"},{"c":"Á","u":"00C1","n":"LATIN CAPITAL LETTER A WITH ACUTE","g":"otras","t":"ⴷ"},{"c":"Â","u":"00C2","n":"LATIN CAPITAL LETTER A WITH CIRCUMFLEX","g":"otras","t":"ⴷ"},{"c":"Ã","u":"00C3","n":"LATIN CAPITAL LETTER A WITH TILDE","g":"otras","t":"ⴷ"},{"c":"Ä","u":"00C4","n":"LATIN CAPITAL LETTER A WITH DIAERESIS","g":"otras","t":"ⴷ"},{"c":"Å","u":"00C5","n":"LATIN CAPITAL LETTER A WITH RING ABOVE","g":"otras","t":"ⴷ"},{"c":"Æ","u":"00C6","n":"LATIN CAPITAL LETTER AE","g":"otras"},{"c":"Ç","u":"00C7","n":"LATIN CAPITAL LETTER C WITH CEDILLA","g":"otras","t":"ⵎ"},{"c":"È","u":"00C8","n":"LATIN CAPITAL LETTER E WITH GRAVE","g":"otras","t":"ⵟ"},{"c":"É","u":"00C9","n":"LATIN CAPITAL LETTER E WITH ACUTE","g":"otras","t":"ⵟ"},{"c":"Ê","u":"00CA","n":"LATIN CAPITAL LETTER E WITH CIRCUMFLEX","g":"otras","t":"ⵟ"},{"c":"Ë","u":"00CB","n":"LATIN CAPITAL LETTER E WITH DIAERESIS","g":"otras","t":"ⵟ"},{"c":"Ì","u":"00CC","n":"LATIN CAPITAL LETTER I WITH GRAVE","g":"otras","t":"ⵊ"},{"c":"Í","u":"00CD","n":"LATIN CAPITAL LETTER I WITH ACUTE","g":"otras","t":"ⵊ"},{"c":"Î","u":"00CE","n":"LATIN CAPITAL LETTER I WITH CIRCUMFLEX","g":"otras","t":"ⵊ"},{"c":"Ï","u":"00CF","n":"LATIN CAPITAL LETTER I WITH DIAERESIS","g":"otras","t":"ⵊ"},{"c":"Ð","u":"00D0","n":"LATIN CAPITAL LETTER ETH","g":"otras"},{"c":"Ñ","u":"00D1","n":"LATIN CAPITAL LETTER N WITH TILDE","g":"otras"},{"c":"Ò","u":"00D2","n":"LATIN CAPITAL LETTER O WITH GRAVE","g":"otras","t":"ⵙ"},{"c":"Ó","u":"00D3","n":"LATIN CAPITAL LETTER O WITH ACUTE","g":"otras","t":"ⵙ"},{"c":"Ô","u":"00D4","n":"LATIN CAPITAL LETTER O WITH CIRCUMFLEX","g":"otras","t":"ⵙ"},{"c":"Õ","u":"00D5","n":"LATIN CAPITAL LETTER O WITH TILDE","g":"otras","t":"ⵙ"},{"c":"Ö","u":"00D6","n":"LATIN CAPITAL LETTER O WITH DIAERESIS","g":"otras","t":"ⵙ"},{"c":"×","u":"00D7","n":"MULTIPLICATION SIGN","g":"signos"},{"c":"Ø","u":"00D8","n":"LATIN CAPITAL LETTER O WITH STROKE","g":"otras"},{"c":"Ù","u":"00D9","n":"LATIN CAPITAL LETTER U WITH GRAVE","g":"otras","t":"ⵡ"},{"c":"Ú","u":"00DA","n":"LATIN CAPITAL LETTER U WITH ACUTE","g":"otras","t":"ⵡ"},{"c":"Û","u":"00DB","n":"LATIN CAPITAL LETTER U WITH CIRCUMFLEX","g":"otras","t":"ⵡ"},{"c":"Ü","u":"00DC","n":"LATIN CAPITAL LETTER U WITH DIAERESIS","g":"otras","t":"ⵡ"},{"c":"Ý","u":"00DD","n":"LATIN CAPITAL LETTER Y WITH ACUTE","g":"otras"},{"c":"Þ","u":"00DE","n":"LATIN CAPITAL LETTER THORN","g":"otras"},{"c":"ß","u":"00DF","n":"LATIN SMALL LETTER SHARP S","g":"otras"},{"c":"à","u":"00E0","n":"LATIN SMALL LETTER A WITH GRAVE","g":"otras","t":"ⴷ"},{"c":"á","u":"00E1","n":"LATIN SMALL LETTER A WITH ACUTE","g":"otras","t":"ⴷ"},{"c":"â","u":"00E2","n":"LATIN SMALL LETTER A WITH CIRCUMFLEX","g":"otras","t":"ⴷ"},{"c":"ã","u":"00E3","n":"LATIN SMALL LETTER A WITH TILDE","g":"otras","t":"ⴷ"},{"c":"ä","u":"00E4","n":"LATIN SMALL LETTER A WITH DIAERESIS","g":"otras","t":"ⴷ"},{"c":"å","u":"00E5","n":"LATIN SMALL LETTER A WITH RING ABOVE","g":"otras","t":"ⴷ"},{"c":"æ","u":"00E6","n":"LATIN SMALL LETTER AE","g":"otras"},{"c":"ç","u":"00E7","n":"LATIN SMALL LETTER C WITH CEDILLA","g":"otras","t":"ⵎ"},{"c":"è","u":"00E8","n":"LATIN SMALL LETTER E WITH GRAVE","g":"otras","t":"ⵟ"},{"c":"é","u":"00E9","n":"LATIN SMALL LETTER E WITH ACUTE","g":"otras","t":"ⵟ"},{"c":"ê","u":"00EA","n":"LATIN SMALL LETTER E WITH CIRCUMFLEX","g":"otras","t":"ⵟ"},{"c":"ë","u":"00EB","n":"LATIN SMALL LETTER E WITH DIAERESIS","g":"otras","t":"ⵟ"},{"c":"ì","u":"00EC","n":"LATIN SMALL LETTER I WITH GRAVE","g":"otras","t":"ⵊ"},{"c":"í","u":"00ED","n":"LATIN SMALL LETTER I WITH ACUTE","g":"otras","t":"ⵊ"},{"c":"î","u":"00EE","n":"LATIN SMALL LETTER I WITH CIRCUMFLEX","g":"otras","t":"ⵊ"},{"c":"ï","u":"00EF","n":"LATIN SMALL LETTER I WITH DIAERESIS","g":"otras","t":"ⵊ"},{"c":"ð","u":"00F0","n":"LATIN SMALL LETTER ETH","g":"otras"},{"c":"ñ","u":"00F1","n":"LATIN SMALL LETTER N WITH TILDE","g":"otras"},{"c":"ò","u":"00F2","n":"LATIN SMALL LETTER O WITH GRAVE","g":"otras","t":"ⵙ"},{"c":"ó","u":"00F3","n":"LATIN SMALL LETTER O WITH ACUTE","g":"otras","t":"ⵙ"},{"c":"ô","u":"00F4","n":"LATIN SMALL LETTER O WITH CIRCUMFLEX","g":"otras","t":"ⵙ"},{"c":"õ","u":"00F5","n":"LATIN SMALL LETTER O WITH TILDE","g":"otras","t":"ⵙ"},{"c":"ö","u":"00F6","n":"LATIN SMALL LETTER O WITH DIAERESIS","g":"otras","t":"ⵙ"},{"c":"÷","u":"00F7","n":"DIVISION SIGN","g":"signos"},{"c":"ø","u":"00F8","n":"LATIN SMALL LETTER O WITH STROKE","g":"otras"},{"c":"ù","u":"00F9","n":"LATIN SMALL LETTER U WITH GRAVE","g":"otras","t":"ⵡ"},{"c":"ú","u":"00FA","n":"LATIN SMALL LETTER U WITH ACUTE","g":"otras","t":"ⵡ"},{"c":"û","u":"00FB","n":"LATIN SMALL LETTER U WITH CIRCUMFLEX","g":"otras","t":"ⵡ"},{"c":"ü","u":"00FC","n":"LATIN SMALL LETTER U WITH DIAERESIS","g":"otras","t":"ⵡ"},{"c":"ý","u":"00FD","n":"LATIN SMALL LETTER Y WITH ACUTE","g":"otras"},{"c":"þ","u":"00FE","n":"LATIN SMALL LETTER THORN","g":"otras"},{"c":"ÿ","u":"00FF","n":"LATIN SMALL LETTER Y WITH DIAERESIS","g":"otras"},{"c":"ı","u":"0131","n":"LATIN SMALL LETTER DOTLESS I","g":"otras","t":"ⵊ"},{"c":"Ł","u":"0141","n":"LATIN CAPITAL LETTER L WITH STROKE","g":"otras"},{"c":"ł","u":"0142","n":"LATIN SMALL LETTER L WITH STROKE","g":"otras"},{"c":"Œ","u":"0152","n":"LATIN CAPITAL LIGATURE OE","g":"otras"},{"c":"œ","u":"0153","n":"LATIN SMALL LIGATURE OE","g":"otras"},{"c":"Š","u":"0160","n":"LATIN CAPITAL LETTER S WITH CARON","g":"otras"},{"c":"š","u":"0161","n":"LATIN SMALL LETTER S WITH CARON","g":"otras"},{"c":"Ÿ","u":"0178","n":"LATIN CAPITAL LETTER Y WITH DIAERESIS","g":"otras"},{"c":"Ž","u":"017D","n":"LATIN CAPITAL LETTER Z WITH CARON","g":"otras"},{"c":"ž","u":"017E","n":"LATIN SMALL LETTER Z WITH CARON","g":"otras"},{"c":"ƒ","u":"0192","n":"LATIN SMALL LETTER F WITH HOOK","g":"otras"},{"c":"ˆ","u":"02C6","n":"MODIFIER LETTER CIRCUMFLEX ACCENT","g":"signos"},{"c":"ˇ","u":"02C7","n":"CARON","g":"signos"},{"c":"˚","u":"02DA","n":"RING ABOVE","g":"signos"},{"c":"˜","u":"02DC","n":"SMALL TILDE","g":"signos"},{"c":"–","u":"2013","n":"EN DASH","g":"signos"},{"c":"—","u":"2014","n":"EM DASH","g":"signos"},{"c":"‘","u":"2018","n":"LEFT SINGLE QUOTATION MARK","g":"signos"},{"c":"’","u":"2019","n":"RIGHT SINGLE QUOTATION MARK","g":"signos"},{"c":"‚","u":"201A","n":"SINGLE LOW-9 QUOTATION MARK","g":"signos"},{"c":"“","u":"201C","n":"LEFT DOUBLE QUOTATION MARK","g":"signos"},{"c":"”","u":"201D","n":"RIGHT DOUBLE QUOTATION MARK","g":"signos"},{"c":"„","u":"201E","n":"DOUBLE LOW-9 QUOTATION MARK","g":"signos"},{"c":"†","u":"2020","n":"DAGGER","g":"signos"},{"c":"‡","u":"2021","n":"DOUBLE DAGGER","g":"signos"},{"c":"•","u":"2022","n":"BULLET","g":"signos"},{"c":"…","u":"2026","n":"HORIZONTAL ELLIPSIS","g":"signos"},{"c":"‰","u":"2030","n":"PER MILLE SIGN","g":"signos"},{"c":"‹","u":"2039","n":"SINGLE LEFT-POINTING ANGLE QUOTATION MARK","g":"signos"},{"c":"›","u":"203A","n":"SINGLE RIGHT-POINTING ANGLE QUOTATION MARK","g":"signos"},{"c":"€","u":"20AC","n":"EURO SIGN","g":"signos"},{"c":"™","u":"2122","n":"TRADE MARK SIGN","g":"signos"},{"c":"−","u":"2212","n":"MINUS SIGN","g":"signos"},{"c":"ﬁ","u":"FB01","n":"LATIN SMALL LIGATURE FI","g":"otras"},{"c":"ﬂ","u":"FB02","n":"LATIN SMALL LIGATURE FL","g":"otras"}];
+      const $ = (id) => document.getElementById(id);
+      const raiz = document.documentElement;
+
+      // Tono claro (por defecto, como gofiodesign.eu) u oscuro, compartido con la web
+      const tono = $("tono");
+      const pintaTono = () => {
+        const claro = raiz.dataset.tema === "claro";
+        tono.textContent = claro ? "Fondo oscuro" : "Fondo claro";
+        tono.setAttribute("aria-pressed", String(!claro));
+      };
+      tono.addEventListener("click", () => {
+        const claro = raiz.dataset.tema !== "claro";
+        if (claro) raiz.dataset.tema = "claro"; else delete raiz.dataset.tema;
+        try { localStorage.setItem("color", claro ? "claro" : "oscuro"); } catch (e) {}
+        pintaTono();
+      });
+      pintaTono();
+
+      // Probador
+      const tam = $("tam"), texto = $("texto");
+      tam.addEventListener("input", () => { texto.style.setProperty("--tam", tam.value + "px"); $("tam-v").value = tam.value + " px"; });
+      $("mayus").addEventListener("change", (e) => texto.style.setProperty("--caja", e.target.checked ? "uppercase" : "none"));
+
+      // Navegador
+      const rejilla = $("rejilla");
+      let elegido = null;
+      const NOMBRES = { tifinagh: "tifinagh" };
+      function elegir(g, boton) {
+        if (elegido) elegido.setAttribute("aria-pressed", "false");
+        elegido = boton; if (boton) boton.setAttribute("aria-pressed", "true");
+        $("d-grande").textContent = g.c; $("d-car").textContent = g.c;
+        $("d-nom").textContent = g.n || "—"; $("d-uni").textContent = "U+" + g.u;
+        $("d-html").textContent = "&#x" + g.u + ";";
+        const t = $("d-tif");
+        if (g.t) { t.hidden = false; t.textContent = "Forma tomada de la letra tifinagh " + g.t + "."; } else t.hidden = true;
+      }
+      function pinta() {
+        const grupo = document.querySelector('input[name="grupo"]:checked').value;
+        const q = $("buscar").value.trim().toLowerCase().replace(/^u\+/, "");
+        rejilla.textContent = "";
+        let n = 0;
+        for (const g of GLIFOS) {
+          if (grupo === "tifinagh" ? !g.t : grupo !== "todos" && g.g !== grupo) continue;
+          if (q && !(g.c.toLowerCase() === q || g.n.toLowerCase().includes(q) || g.u.toLowerCase() === q.padStart(4, "0"))) continue;
+          const li = document.createElement("li"), b = document.createElement("button");
+          b.type = "button"; b.textContent = g.c; b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", (g.n || g.c) + (g.t ? ", forma tifinagh" : ""));
+          if (g.t) b.dataset.t = "1";
+          b.addEventListener("click", () => elegir(g, b));
+          li.append(b); rejilla.append(li); n++;
+        }
+        $("cuenta").textContent = n + (n === 1 ? " carácter" : " caracteres");
+      }
+      document.querySelectorAll('input[name="grupo"]').forEach((r) => r.addEventListener("change", pinta));
+      $("buscar").addEventListener("input", pinta);
+      $("copiar").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText($("d-car").textContent); $("copiado").textContent = "Copiado"; } catch (e) { $("copiado").textContent = "No se pudo copiar"; }
+      });
+      pinta();
+      elegir(GLIFOS.find((g) => g.c === "O"), [...rejilla.querySelectorAll("button")].find((b) => b.textContent === "O"));
+    </script>
+  </body>
+</html>

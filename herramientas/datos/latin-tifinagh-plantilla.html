@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Latin Tifinagh · una tipografía de Gofio Design</title>
+    <meta name="description" content="Latin Tifinagh: Julius Sans One con diez letras tifinagh dibujadas a su trazo. Muestra, probador, navegador de caracteres y descarga libre con licencia OFL." />
+    <link rel="canonical" href="https://gofiodesign.eu/latin-tifinagh/" />
+    <meta property="og:title" content="Latin Tifinagh · una tipografía de Gofio Design" />
+    <meta property="og:description" content="Julius Sans One con diez letras tifinagh. Libre con licencia OFL." />
+    <meta property="og:url" content="https://gofiodesign.eu/latin-tifinagh/" />
+    <meta property="og:image" content="https://gofiodesign.eu/assets/projects/latin-tifinagh.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/latin-tifinagh.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>try{if((localStorage.getItem("color")||"claro")==="claro")document.documentElement.dataset.tema="claro"}catch(e){}</script>
+    <style>
+      @font-face { font-family: "Latin Tifinagh"; src: url("../assets/fonts/latin-tifinagh.woff2?v={{V}}") format("woff2"); font-display: swap; }
+      @font-face { font-family: "Nunito"; src: url("../assets/fonts/nunito-latin.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+      :root {
+        --fondo: #8b421e; --tinta: #efe4cf; --titular: #f7ede9; --acento: #e6b458; --hondo: #59220d;
+        --linea: color-mix(in srgb, var(--tinta) 35%, var(--fondo));
+        --suave: color-mix(in srgb, var(--tinta) 85%, var(--fondo));
+        --muestra: "Latin Tifinagh", "Nunito", sans-serif;
+        color-scheme: dark;
+      }
+      :root[data-tema="claro"] {
+        --fondo: #f6f4ee; --tinta: #17327e; --titular: #c0182a; --acento: #c0182a; --hondo: #f6f4ee;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--fondo); }
+      body { margin: 0; font-family: "Nunito", system-ui, sans-serif; font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.1875rem); line-height: 1.7; color: var(--tinta); background: var(--fondo); }
+      a { color: inherit; text-underline-offset: 0.2em; }
+      :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+      .salto { position: absolute; left: -999px; }
+      .salto:focus { left: 1rem; top: 1rem; background: var(--tinta); color: var(--fondo); padding: .5rem 1rem; z-index: 9; }
+      .caja { max-width: 76rem; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
+      .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+      header.cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; border-bottom: 2px solid var(--linea); }
+      .marca { display: inline-flex; align-items: center; gap: .7rem; font-weight: 800; text-decoration: none; }
+      .marca svg { width: 40px; height: 40px; }
+      .tono { font: inherit; font-weight: 700; color: inherit; background: none; border: 2px solid currentColor; border-radius: 999px; min-height: 2.75rem; padding: .3rem 1rem; cursor: pointer; }
+
+      h1, h2 { font-family: var(--muestra); font-weight: 400; color: var(--titular); letter-spacing: .06em; line-height: 1.1; margin: 0; text-wrap: balance; }
+      .portada { padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem); }
+      .antetitulo { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--suave); margin: 0 0 1rem; }
+      h1 { font-size: clamp(3rem, 12vw, 9rem); }
+      .entrada { max-width: 40rem; font-size: 1.15em; margin: 1.5rem 0 2rem; }
+      .botones { display: flex; flex-wrap: wrap; gap: .8rem; }
+      .boton { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.3rem; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid var(--tinta); }
+      .boton.lleno { background: var(--tinta); color: var(--fondo); }
+      .boton:hover { background: var(--tinta); color: var(--fondo); }
+
+      section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 2px solid var(--linea); }
+      h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 1.5rem; }
+      .nota { color: var(--suave); max-width: 46rem; }
+
+      /* Probador */
+      .probador-ctl { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-bottom: 1rem; }
+      .probador-ctl label { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; }
+      input[type="range"] { accent-color: var(--acento); width: 12rem; }
+      .probador { width: 100%; min-height: 3em; font-family: var(--muestra); font-size: var(--tam, 72px); line-height: 1.15; letter-spacing: .06em; color: var(--titular); background: transparent; border: 2px dashed var(--linea); border-radius: 12px; padding: .3em .4em; resize: vertical; text-transform: var(--caja, none); }
+
+      /* Las diez */
+      .diez { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+      .diez li { border: 2px solid var(--linea); border-radius: 12px; padding: 1rem 1.1rem; display: grid; gap: .4rem; }
+      .par { display: flex; align-items: baseline; gap: .6rem; font-size: 3rem; line-height: 1; color: var(--titular); }
+      .par .lat { font-family: "Nunito", sans-serif; font-weight: 300; }
+      .par .tif { font-family: var(--muestra); }
+      .par .flecha { font-size: 1.2rem; color: var(--suave); }
+      .dato { font-size: .95rem; }
+
+      /* Navegador de caracteres */
+      .navegador { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 2rem; align-items: start; }
+      @media (max-width: 52rem) { .navegador { grid-template-columns: 1fr; } .detalle { order: -1; position: static !important; } }
+      .filtros { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+      .filtros label { position: relative; }
+      .filtros input { position: absolute; opacity: 0; inset: 0; }
+      .filtros span { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .3rem .95rem; border: 2px solid var(--linea); border-radius: 999px; font-weight: 700; font-size: .95rem; cursor: pointer; }
+      .filtros input:checked + span { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+      .filtros input:focus-visible + span { outline: 3px solid var(--acento); outline-offset: 2px; }
+      .buscar { display: flex; gap: .6rem; align-items: center; margin-bottom: 1rem; font-weight: 700; }
+      .buscar input { font: inherit; color: inherit; background: transparent; border: 2px solid var(--linea); border-radius: 999px; padding: .35rem 1rem; min-height: 2.75rem; width: min(22rem, 100%); }
+      .rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); gap: .4rem; }
+      .rejilla button { width: 100%; aspect-ratio: 1; display: grid; place-items: center; font-family: var(--muestra); font-size: 2rem; color: inherit; background: transparent; border: 2px solid var(--linea); border-radius: 10px; cursor: pointer; position: relative; }
+      .rejilla button[data-t]::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
+      .rejilla button:hover { border-color: var(--tinta); }
+      .rejilla button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+      .cuenta { color: var(--suave); font-size: .95rem; margin: .8rem 0 0; }
+      .detalle { position: sticky; top: 1rem; border: 2px solid var(--linea); border-radius: 16px; padding: 1.2rem; }
+      .detalle .grande { font-family: var(--muestra); font-size: clamp(7rem, 16vw, 11rem); line-height: 1.2; text-align: center; color: var(--titular); border-bottom: 2px solid var(--linea); margin-bottom: 1rem; }
+      .detalle dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; font-size: .95rem; }
+      .detalle dt { font-weight: 800; }
+      .detalle dd { margin: 0; overflow-wrap: anywhere; }
+      .detalle .tifi { margin: 1rem 0 0; font-size: .95rem; }
+      .copiar { margin-top: 1rem; font: inherit; font-weight: 800; color: var(--fondo); background: var(--tinta); border: 0; border-radius: 999px; min-height: 2.75rem; padding: .4rem 1.2rem; cursor: pointer; }
+
+      /* Uso */
+      pre { background: color-mix(in srgb, var(--tinta) 10%, var(--fondo)); border-radius: 10px; padding: 1rem; overflow-x: auto; font-size: .9rem; line-height: 1.5; }
+      .lista { padding-left: 1.2rem; max-width: 50rem; }
+      footer { border-top: 2px solid var(--linea); padding-block: 2rem 3rem; font-size: .95rem; }
+    </style>
+  </head>
+  <body>
+    <a class="salto" href="#principal">Saltar al contenido</a>
+    <div class="caja">
+      <header class="cab">
+        <a class="marca" href="../"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">{{SOL}}</svg>Gofio Design</a>
+        <button class="tono" type="button" id="tono" aria-pressed="false">Fondo oscuro</button>
+      </header>
+
+      <main id="principal">
+        <div class="portada">
+          <p class="antetitulo">Tipografía libre · Gofio Design</p>
+          <h1>Latin Tifinagh</h1>
+          <p class="entrada">Una letra latina con diez letras del alfabeto tifinagh dentro. Parte de Julius Sans One y cambia la A, la C, la E, la H, la I, la K, la O, la Q, la U y la X por la letra tifinagh que más se les parece, dibujada a su mismo trazo.</p>
+          <div class="botones">
+            <a class="boton lleno" href="latin-tifinagh.zip" download>Descargar la fuente (.zip, {{KB}} KB)</a>
+            <a class="boton" href="#caracteres">Ver los {{N}} caracteres</a>
+          </div>
+        </div>
+
+        <section aria-labelledby="h-probar">
+          <h2 id="h-probar">Pruébala</h2>
+          <div class="probador-ctl">
+            <label>Tamaño <input type="range" id="tam" min="24" max="160" value="72" /> <output id="tam-v" for="tam">72 px</output></label>
+            <label><input type="checkbox" id="mayus" /> Todo en mayúsculas</label>
+          </div>
+          <label class="solo-lector" for="texto">Texto de prueba</label>
+          <textarea class="probador" id="texto" rows="2" spellcheck="false">Cultivamos soluciones</textarea>
+        </section>
+
+        <section aria-labelledby="h-diez">
+          <h2 id="h-diez">Las diez letras</h2>
+          <p class="nota">Cada letra tifinagh tiene su propio sonido, distinto del de la latina a la que sustituye. Por eso Latin Tifinagh es un homenaje gráfico al alfabeto amazigh y se usa para titulares, no para escribir en tamazight.</p>
+          <ul class="diez">
+{{DIEZ}}
+          </ul>
+        </section>
+
+        <section aria-labelledby="caracteres">
+          <h2 id="caracteres">Navegador de caracteres</h2>
+          <div class="navegador">
+            <div>
+              <fieldset class="filtros">
+                <legend class="solo-lector">Mostrar</legend>
+{{FILTROS}}
+              </fieldset>
+              <div class="buscar"><label for="buscar">Buscar</label><input id="buscar" type="search" placeholder="letra, nombre o U+0041" autocomplete="off" /></div>
+              <ul class="rejilla" id="rejilla"></ul>
+              <p class="cuenta" id="cuenta" aria-live="polite"></p>
+              <p class="nota">El punto marca las letras que llevan forma tifinagh.</p>
+            </div>
+            <aside class="detalle" aria-labelledby="h-detalle" id="detalle">
+              <h3 class="solo-lector" id="h-detalle">Carácter elegido</h3>
+              <div class="grande" id="d-grande" aria-hidden="true">O</div>
+              <dl>
+                <dt>Carácter</dt><dd id="d-car">O</dd>
+                <dt>Nombre</dt><dd id="d-nom"></dd>
+                <dt>Unicode</dt><dd id="d-uni"></dd>
+                <dt>HTML</dt><dd><code id="d-html"></code></dd>
+              </dl>
+              <p class="tifi" id="d-tif" hidden></p>
+              <button class="copiar" type="button" id="copiar">Copiar el carácter</button>
+              <span class="solo-lector" id="copiado" aria-live="polite"></span>
+            </aside>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-uso">
+          <h2 id="h-uso">Uso y licencia</h2>
+          <ul class="lista">
+            <li>Libre con la <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>: puedes usarla, incrustarla y modificarla, también en trabajos comerciales. Las derivadas no pueden llamarse «Julius», que es un nombre reservado de la fuente original.</li>
+            <li>El .zip trae la fuente en TTF (para instalar en el ordenador) y en WOFF2 (para la web), la licencia y unas notas.</li>
+            <li>Funciona mejor en titulares, a partir de unos 24 px, con algo de espacio entre letras.</li>
+            <li>Créditos: Julius Sans One, de LatinoType (Luciano Vergara), y Noto Sans Tifinagh, del proyecto Noto. Diez letras redibujadas por Gofio Design.</li>
+          </ul>
+          <pre><code>@font-face {
+  font-family: "Latin Tifinagh";
+  src: url("LatinTifinagh-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+h1 { font-family: "Latin Tifinagh", sans-serif; letter-spacing: .06em; }</code></pre>
+        </section>
+      </main>
+
+      <footer>
+        <p>Un proyecto de <a href="../">Gofio Design</a>, Tenerife · <a href="../proyectos.html">Más proyectos</a> · <a href="../privacy.html">Legal y privacidad</a></p>
+      </footer>
+    </div>
+
+    <script>
+      const GLIFOS = {{GLIFOS}};
+      const $ = (id) => document.getElementById(id);
+      const raiz = document.documentElement;
+
+      // Tono claro (por defecto, como gofiodesign.eu) u oscuro, compartido con la web
+      const tono = $("tono");
+      const pintaTono = () => {
+        const claro = raiz.dataset.tema === "claro";
+        tono.textContent = claro ? "Fondo oscuro" : "Fondo claro";
+        tono.setAttribute("aria-pressed", String(!claro));
+      };
+      tono.addEventListener("click", () => {
+        const claro = raiz.dataset.tema !== "claro";
+        if (claro) raiz.dataset.tema = "claro"; else delete raiz.dataset.tema;
+        try { localStorage.setItem("color", claro ? "claro" : "oscuro"); } catch (e) {}
+        pintaTono();
+      });
+      pintaTono();
+
+      // Probador
+      const tam = $("tam"), texto = $("texto");
+      tam.addEventListener("input", () => { texto.style.setProperty("--tam", tam.value + "px"); $("tam-v").value = tam.value + " px"; });
+      $("mayus").addEventListener("change", (e) => texto.style.setProperty("--caja", e.target.checked ? "uppercase" : "none"));
+
+      // Navegador
+      const rejilla = $("rejilla");
+      let elegido = null;
+      const NOMBRES = { tifinagh: "tifinagh" };
+      function elegir(g, boton) {
+        if (elegido) elegido.setAttribute("aria-pressed", "false");
+        elegido = boton; if (boton) boton.setAttribute("aria-pressed", "true");
+        $("d-grande").textContent = g.c; $("d-car").textContent = g.c;
+        $("d-nom").textContent = g.n || "—"; $("d-uni").textContent = "U+" + g.u;
+        $("d-html").textContent = "&#x" + g.u + ";";
+        const t = $("d-tif");
+        if (g.t) { t.hidden = false; t.textContent = "Forma tomada de la letra tifinagh " + g.t + "."; } else t.hidden = true;
+      }
+      function pinta() {
+        const grupo = document.querySelector('input[name="grupo"]:checked').value;
+        const q = $("buscar").value.trim().toLowerCase().replace(/^u\+/, "");
+        rejilla.textContent = "";
+        let n = 0;
+        for (const g of GLIFOS) {
+          if (grupo === "tifinagh" ? !g.t : grupo !== "todos" && g.g !== grupo) continue;
+          if (q && !(g.c.toLowerCase() === q || g.n.toLowerCase().includes(q) || g.u.toLowerCase() === q.padStart(4, "0"))) continue;
+          const li = document.createElement("li"), b = document.createElement("button");
+          b.type = "button"; b.textContent = g.c; b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", (g.n || g.c) + (g.t ? ", forma tifinagh" : ""));
+          if (g.t) b.dataset.t = "1";
+          b.addEventListener("click", () => elegir(g, b));
+          li.append(b); rejilla.append(li); n++;
+        }
+        $("cuenta").textContent = n + (n === 1 ? " carácter" : " caracteres");
+      }
+      document.querySelectorAll('input[name="grupo"]').forEach((r) => r.addEventListener("change", pinta));
+      $("buscar").addEventListener("input", pinta);
+      $("copiar").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText($("d-car").textContent); $("copiado").textContent = "Copiado"; } catch (e) { $("copiado").textContent = "No se pudo copiar"; }
+      });
+      pinta();
+      elegir(GLIFOS.find((g) => g.c === "O"), [...rejilla.querySelectorAll("button")].find((b) => b.textContent === "O"));
+    </script>
+  </body>
+</html>
