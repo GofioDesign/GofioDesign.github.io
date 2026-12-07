@@ -12,13 +12,13 @@ repo, S = sys.argv[1], sys.argv[2]
 f = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
 # Pintadera del sol en tinta plena (logo_sol.py): a 44 px el rayado no se leería. El título va plano por lo mismo.
 LOGO = io.open(os.path.join(S, "logo-sol-plano.txt"), encoding="utf-8").read().strip()
-src = io.open(os.path.join(repo, "assets", "marca", "titulo-crema.svg"), encoding="utf-8").read()
+# «GOFIO DESIGN» en Latin Tifinagh (nombre_tifinagh.py, 7 dic 2026)
+src = io.open(os.path.join(S, "nombre-tifinagh.txt"), encoding="utf-8").read()
 TITLE_D = re.findall(r'<path d="([^"]+)"', src)[0]
 
-# Bounding box real del título (en su caja 682x120, desplazado translate(20 96))
+# Bounding box real del título
 bp = BoundsPen(None); parse_path(TITLE_D, bp)
 tx0, ty0, tx1, ty1 = bp.bounds
-tx0 += 20; tx1 += 20; ty0 += 96; ty1 += 96
 
 # «UN PROYECTO» en Nunito 800, en trazos
 font = instantiateVariableFont(TTFont(os.path.join(repo, "assets", "fonts", "nunito-latin.woff2")), {"wght": 800})
@@ -55,7 +55,7 @@ title_y = top + small_cap + gap
 W = round(TX + max(title_w, small_end - TX) + PAD + 6)
 
 title = ('<g transform="translate(%s %s) scale(%s) translate(%s %s)"><path d="%s"/></g>'
-         % (f(TX), f(title_y), ("%.5f" % ks), f(-tx0 + 20), f(-ty0 + 96), TITLE_D))
+         % (f(TX), f(title_y), ("%.5f" % ks), f(-tx0), f(-ty0), TITLE_D))
 
 
 def sello(bg, ink, line):

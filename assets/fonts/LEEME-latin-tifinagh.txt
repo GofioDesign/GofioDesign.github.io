@@ -1,0 +1,15 @@
+Latin Tifinagh (latin-tifinagh.woff2) · 7 dic 2026
+
+Fuente derivada para Gofio Design: Julius Sans One con diez letras sustituidas por su forma
+tifinagh más parecida (A ⴷ, C ⵎ, E ⵟ, H ⴼ, I ⵊ, K ⴽ, O ⵙ, Q ⵕ, U ⵡ, X ⵅ), tomadas de
+Noto Sans Tifinagh y adelgazadas al trazo de Julius. Generador: herramientas/latin_tifinagh.py
+
+Es un homenaje gráfico al alfabeto tifinagh: cada letra tifinagh tiene su propio sonido
+(ⵙ es s, ⵎ es m...), así que la fuente se usa solo en titulares y no como escritura amazigh.
+
+Fuentes de origen, ambas con licencia SIL Open Font License 1.1 (https://openfontlicense.org):
+- Julius Sans One: Copyright (c) 2012, LatinoType (www.latinotype.com),
+  with Reserved Font Name 'Julius'. Por ese nombre reservado la derivada no se llama Julius.
+- Noto Sans Tifinagh: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tifinagh)
+
+Latin Tifinagh se distribuye también bajo la SIL Open Font License 1.1.

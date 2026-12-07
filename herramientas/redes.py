@@ -39,7 +39,7 @@ def cuerpo(svg):
 
 
 LOGO = cuerpo(leer("logotipo-crema.svg"))            # caja 120x120, currentColor
-# «GOFIO DESIGN» rayado a bolígrafo (titulo_boli.py): mismo sistema de coordenadas que la caja 682x120
+# «GOFIO DESIGN» en Latin Tifinagh (kit.py escribe titulo-boli-*.svg desde el 7 dic 2026): mismo sistema que la caja 682x120
 TITULO = cuerpo(leer("titulo-boli-crema.svg"))
 FRISO = cuerpo(io.open(os.path.join(repo, "assets", "pintaderas", "friso.svg"), encoding="utf-8").read())  # 192x44
 

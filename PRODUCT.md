@@ -45,7 +45,7 @@ El método Problema · Idea · Plan · Hecho es el procedimiento que une los cua
 
 ## Capabilities and Constraints
 
-- Stack existente: HTML, CSS y JavaScript sin framework ni proceso de build; Google Fonts (Nunito, Poiret One), Font Awesome 6 por CDN, fuente propia `gd-glifos.woff2` solo para la G y la D.
+- Stack existente: HTML, CSS y JavaScript sin framework ni proceso de build; fuentes autoalojadas (Nunito para texto y Latin Tifinagh para titulares, en `assets/fonts/`).
 - Cuatro versiones de idioma como archivos independientes (`index.html`, `en.html`, `de.html`, `fr.html`) con `hreflang` cruzado; cualquier cambio en la portada debe replicarse en los cuatro.
 - Páginas: portada, proyectos, kit de marca, legal/privacidad. Sitemap y robots mantenidos a mano.
 - Compromiso de accesibilidad WCAG 2.2 AA ya trabajado (contraste, landmarks, encabezados, foco).
@@ -60,7 +60,7 @@ El método Problema · Idea · Plan · Hecho es el procedimiento que une los cua
 - Nombre: Gofio Design. Lema: «Cultivamos soluciones». Descriptor: «Proyectos y consultoría para la transformación ecosocial» (traducciones en Capabilities and Constraints). «Curiosidad natural» queda retirado.
 - Kit de marca publicado en `marca.html` y `assets/marca/`, con normas de uso explícitas que el usuario ha hecho públicas y por tanto vinculantes: monograma GD en relieve sobre fondo claro y en hueco sobre fondo oscuro; título «GOFIO DESIGN» en hueco sobre claro y en relieve sobre oscuro; versiones planas o tinta marrón cuando el nombre tenga que leerse como texto.
 - Paleta oficial: crema #EFE4CF (fondo), beige #E6D7BA (capas), arena #C9AE80 (líneas y relieve), marrón #554242 (títulos, nav, pie), ámbar #E6B458 (acento, nunca para texto), texto #4A3F35.
-- Tipografía oficial: Poiret One con los glifos propios G y D para títulos; Nunito para texto.
+- Tipografía oficial (7 dic 2026): Latin Tifinagh para titulares y el nombre (Julius Sans One con diez letras en forma tifinagh, `herramientas/latin_tifinagh.py`); Nunito para texto. Logo: pintadera del sol en tinta plena.
 - Activos: `assets/brand/` (favicons, sello, OG image) y `assets/marca/` (logotipos horizontales y verticales, vertical con lema, monogramas, título, icono de app, OG en SVG, `png/` con todos los logotipos en PNG, `redes/` con avatar y portadas para LinkedIn, X, Facebook, Google, Instagram y Dribbble, zip completo).
 - Voz: castellano directo, frases cortas, sin anglicismos innecesarios; tono cercano y profesional.
 
