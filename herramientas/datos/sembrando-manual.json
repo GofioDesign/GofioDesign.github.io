@@ -1,5 +1,25 @@
 [
  {
+  "fecha": "2026-12-13",
+  "proyecto": "Extensiones para Chrome",
+  "web": "https://gofiodesign.eu/extensiones.html",
+  "url": "https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap",
+  "titulo": {
+   "es": "IA → PDF · MD · IA: tus chats en PDF, Markdown o en otra IA",
+   "en": "AI → PDF · MD · AI: your chats as PDF, Markdown or in another AI",
+   "de": "KI → PDF · MD · KI: deine Chats als PDF, Markdown oder in einer anderen KI",
+   "fr": "IA → PDF · MD · IA : vos chats en PDF, en Markdown ou dans une autre IA"
+  },
+  "resumen": {
+   "es": "La extensión cambia de nombre: ahora también guarda en Markdown y pasa el chat entero a otra IA o a otro modo, como Codex o Claude Code, con un clic y sin enviar nada por su cuenta.",
+   "en": "The extension has a new name: it now also saves to Markdown and passes the whole chat to another AI or mode, such as Codex or Claude Code, in one click and without sending anything on its own.",
+   "de": "Die Erweiterung hat einen neuen Namen: Sie speichert jetzt auch als Markdown und gibt den ganzen Chat mit einem Klick an eine andere KI oder einen anderen Modus wie Codex oder Claude Code weiter, ohne selbst etwas zu senden.",
+   "fr": "L’extension change de nom : elle enregistre aussi en Markdown et passe tout le chat à une autre IA ou à un autre mode, comme Codex ou Claude Code, en un clic et sans rien envoyer d’elle-même."
+  },
+  "pintadera": "mariposa",
+  "ficha": "ext-1"
+ },
+ {
   "fecha": "2026-12-02",
   "proyecto": "AYAREA",
   "web": "https://ayarea.com/",

@@ -6,7 +6,15 @@
 <atom:link href="https://gofiodesign.eu/sembrando.xml" rel="self" type="application/rss+xml" />
 <description>Lo último de las webs y los procesos de Gofio Design: Macaronesico, Diez Claves, AYAREA, arte y trabajos en el territorio.</description>
 <language>es</language>
-<lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>Extensiones para Chrome · IA → PDF · MD · IA: tus chats en PDF, Markdown o en otra IA</title>
+<link>https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap</link>
+<guid isPermaLink="false">https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap#2026-12-13</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+<category>Extensiones para Chrome</category>
+<description>La extensión cambia de nombre: ahora también guarda en Markdown y pasa el chat entero a otra IA o a otro modo, como Codex o Claude Code, con un clic y sin enviar nada por su cuenta.</description>
+</item>
 <item>
 <title>Diez Claves · Diez claves: verificación en dos pasos y phishing</title>
 <link>https://diezclaves.com/articulos/fraudes/verificacion-dos-pasos-phishing.html</link>
