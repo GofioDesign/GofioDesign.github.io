@@ -55,6 +55,16 @@
  ],
  "macaronesico": [
   {
+   "fecha": "2026-12-15",
+   "resumen": {
+    "es": "El Ayuntamiento quiere cambiar su plan urbanístico para que 400.000 metros cuadrados de terreno guardado para la universidad en Anchieta, Guajara y Geneto dejen de estarlo, y multiplica por más de cuatro lo que se…"
+   },
+   "titulo": {
+    "es": "El suelo reservado a la universidad en La Laguna se reduce casi a la mitad"
+   },
+   "url": "https://macaronesico.com/canarias/suelo-universitario-la-laguna/"
+  },
+  {
    "fecha": "2026-11-30",
    "resumen": {
     "es": "Hemos cruzado el voto al Congreso de 2023 y de 2026 en las 1.420 secciones censales de Canarias con la renta y la población que publica el INE. La derecha ganó terreno en casi todas, pero más en los barrios con menos…"
@@ -97,22 +107,22 @@
   {
    "fecha": "2026-09-26",
    "resumen": {
-    "es": "La encuesta oficial del ISTAC incluye 18 frases a favor del turismo. Más de la mitad de los mayores de 55 años apoya 14; de los jóvenes de 18 a 34, solo 7. Detrás hay algo más que una opinión sobre el turismo: una…"
-   },
-   "titulo": {
-    "es": "El turismo suspende entre los jóvenes de Canarias"
-   },
-   "url": "https://macaronesico.com/canarias/fractura-generacional-encuesta-turismo-canarias/"
-  },
-  {
-   "fecha": "2026-09-26",
-   "resumen": {
     "es": "La primera encuesta oficial del ISTAC sobre el turismo, de 2024, ya mostraba la brecha entre generaciones. De 18 frases a favor del turismo, más de la mitad de los mayores de 55 años apoyaba 14; de los jóvenes de 18 a…"
    },
    "titulo": {
     "es": "En 2024 el turismo ya suspendía entre los jóvenes de Canarias"
    },
    "url": "https://macaronesico.com/canarias/encuesta-turismo-2024-istac/"
+  },
+  {
+   "fecha": "2026-09-26",
+   "resumen": {
+    "es": "La encuesta oficial del ISTAC incluye 18 frases a favor del turismo. Más de la mitad de los mayores de 55 años apoya 14; de los jóvenes de 18 a 34, solo 7. Detrás hay algo más que una opinión sobre el turismo: una…"
+   },
+   "titulo": {
+    "es": "El turismo suspende entre los jóvenes de Canarias"
+   },
+   "url": "https://macaronesico.com/canarias/fractura-generacional-encuesta-turismo-canarias/"
   },
   {
    "fecha": "2026-03-18",
@@ -123,16 +133,6 @@
     "es": "El derecho al contexto: la Conquista, vista desde Canarias"
    },
    "url": "https://macaronesico.com/internacional/el-derecho-al-contexto-historico-o-como-se-fabrica-la-inocencia-desde-arriba/"
-  },
-  {
-   "fecha": "2026-01-04",
-   "resumen": {
-    "es": "Un taller para hacer en casa o en clase. Abrimos el congelador, leemos las etiquetas y convertimos lo que hay dentro en un mapa o un collage. Así se ve la cadena global que llega hasta una cocina de Canarias, y qué…"
-   },
-   "titulo": {
-    "es": "Retrato de la máquina extractivista: el mapa del congelador"
-   },
-   "url": "https://macaronesico.com/taller/retrato-de-la-maquina-extractivista/"
   }
  ]
 }

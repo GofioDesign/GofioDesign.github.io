@@ -6,7 +6,15 @@
 <atom:link href="https://gofiodesign.eu/sembrando.xml" rel="self" type="application/rss+xml" />
 <description>Lo último de las webs y los procesos de Gofio Design: Macaronesico, Diez Claves, AYAREA, arte y trabajos en el territorio.</description>
 <language>es</language>
-<lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>Macaronesico · El suelo reservado a la universidad en La Laguna se reduce casi a la mitad</title>
+<link>https://macaronesico.com/canarias/suelo-universitario-la-laguna/</link>
+<guid isPermaLink="false">https://macaronesico.com/canarias/suelo-universitario-la-laguna/#2026-12-15</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+<category>Macaronesico</category>
+<description>El Ayuntamiento quiere cambiar su plan urbanístico para que 400.000 metros cuadrados de terreno guardado para la universidad en Anchieta, Guajara y Geneto dejen de estarlo, y multiplica por más de cuatro lo que se…</description>
+</item>
 <item>
 <title>Extensiones para Chrome · IA → PDF · MD · IA: tus chats en PDF, Markdown o en otra IA</title>
 <link>https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap</link>
@@ -134,14 +142,6 @@
 <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
 <category>Macaronesico</category>
 <description>En marzo, Felipe VI reconoció que en la conquista de América «hubo mucho abuso». Feijóo respondió que examinar hoy el siglo XV «es un disparate». En Canarias, donde la conquista empezó antes, el contexto no sirve para…</description>
-</item>
-<item>
-<title>Macaronesico · Retrato de la máquina extractivista: el mapa del congelador</title>
-<link>https://macaronesico.com/taller/retrato-de-la-maquina-extractivista/</link>
-<guid isPermaLink="false">https://macaronesico.com/taller/retrato-de-la-maquina-extractivista/#2026-01-04</guid>
-<pubDate>Sun, 04 Jan 2026 00:00:00 +0000</pubDate>
-<category>Macaronesico</category>
-<description>Un taller para hacer en casa o en clase. Abrimos el congelador, leemos las etiquetas y convertimos lo que hay dentro en un mapa o un collage. Así se ve la cadena global que llega hasta una cocina de Canarias, y qué…</description>
 </item>
 </channel>
 </rss>
